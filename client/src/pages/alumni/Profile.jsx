@@ -24,9 +24,30 @@ const YEARS = Array.from({ length: 15 }, (_, i) => String(2010 + i));
 const LANGUAGES_OPTIONS = ["Arabic", "English", "French", "Other"];
 
 const EMPTY_PROFILE = {
-    full_name: "", email: "", bio: "", city: "", country: "", phone: "",
-    course: "ICF – Not yet", completion_year: "", languages: [],
+    full_name: "", email: "", bio: "", linkedin: "", city: "", country: "", phone: "",
+    contact_preference: "email", current_role: "", current_organisation: "",
+    preferred_language: "English", course: "ICF – Not yet", completion_year: "",
+    cohort: "", languages: [], learning_interests: [], learning_interests_other: "",
+    contribution_interests: [],
+    consents: {
+        directory_visibility: false,
+        communication_updates: false,
+        profile_publication: false,
+    },
 };
+
+const LEARNING_INTEREST_OPTIONS = [
+    { value: "coaching", label: "Coaching" },
+    { value: "mentoring", label: "Mentoring" },
+    { value: "leadership", label: "Leadership" },
+    { value: "other", label: "Other" },
+];
+
+const CONTRIBUTION_INTEREST_OPTIONS = [
+    { value: "speaker", label: "Speaker" },
+    { value: "article", label: "Article" },
+    { value: "peer discussion", label: "Peer discussion" },
+];
 
 // Build full avatar URL from relative path stored in DB
 function avatarUrl(path) {
@@ -183,18 +204,33 @@ export default function ProfileEdit() {
             const res  = await API.get("/auth/profile");
             const data = res.data?.data;
             if (!data) throw new Error("No data");
-            setProfileData(data);
-            setForm({
-                full_name:       data.full_name       || "",
-                email:           data.email           || "",
-                phone:           data.phone           || "",
-                bio:             data.bio             || "",
-                city:            data.city            || "",
-                country:         data.country         || "",
-                course:          data.course          || "Other - Developer",
-                completion_year: data.completion_year || "",
-                languages:       data.languages       || [],
+            const mapProfile = (d) => ({
+                full_name:                d.full_name                || "",
+                email:                    d.email                    || "",
+                phone:                    d.phone                    || "",
+                contact_preference:       d.contact_preference       || "email",
+                bio:                      d.bio                      || "",
+                linkedin:                 d.linkedin                 || "",
+                city:                     d.city                     || "",
+                country:                  d.country                  || "",
+                current_role:             d.current_role             || "",
+                current_organisation:     d.current_organisation     || "",
+                preferred_language:       d.preferred_language       || "English",
+                course:                   d.course                   || "Other - Developer",
+                completion_year:          d.completion_year          || "",
+                cohort:                   d.cohort                   || "",
+                languages:                d.languages                || [],
+                learning_interests:       d.learning_interests       || [],
+                learning_interests_other: d.learning_interests_other || "",
+                contribution_interests:   d.contribution_interests   || [],
+                consents: {
+                    directory_visibility:  Boolean(d.consents?.directory_visibility),
+                    communication_updates: Boolean(d.consents?.communication_updates),
+                    profile_publication:   Boolean(d.consents?.profile_publication),
+                },
             });
+            setProfileData(data);
+            setForm(mapProfile(data));
         } catch {
             toast.error("Failed to load profile");
         } finally {
@@ -216,18 +252,52 @@ export default function ProfileEdit() {
         }));
     }
 
+    function toggleArrayField(field, val) {
+        setForm(f => {
+            const list = Array.isArray(f[field]) ? f[field] : [];
+            return {
+                ...f,
+                [field]: list.includes(val) ? list.filter(item => item !== val) : [...list, val],
+            };
+        });
+    }
+
+    function toggleConsent(key) {
+        setForm(f => ({
+            ...f,
+            consents: {
+                ...(f.consents || {}),
+                [key]: !f.consents?.[key],
+            },
+        }));
+    }
+
     function discardChanges() {
         if (!profileData) return;
         setForm({
-            full_name:       profileData.full_name       || "",
-            email:           profileData.email           || "",
-            phone:           profileData.phone           || "",
-            bio:             profileData.bio             || "",
-            city:            profileData.city            || "",
-            country:         profileData.country         || "",
-            course:          profileData.course          || "Other - Developer",
-            completion_year: profileData.completion_year || "",
-            languages:       profileData.languages       || [],
+            full_name:                profileData.full_name                || "",
+            email:                    profileData.email                    || "",
+            phone:                    profileData.phone                    || "",
+            contact_preference:       profileData.contact_preference       || "email",
+            bio:                      profileData.bio                      || "",
+            linkedin:                 profileData.linkedin                 || "",
+            city:                     profileData.city                     || "",
+            country:                  profileData.country                  || "",
+            current_role:             profileData.current_role             || "",
+            current_organisation:     profileData.current_organisation     || "",
+            preferred_language:       profileData.preferred_language       || "English",
+            course:                   profileData.course                   || "Other - Developer",
+            completion_year:          profileData.completion_year          || "",
+            cohort:                   profileData.cohort                   || "",
+            languages:                profileData.languages                || [],
+            learning_interests:       profileData.learning_interests       || [],
+            learning_interests_other: profileData.learning_interests_other || "",
+            contribution_interests:   profileData.contribution_interests   || [],
+            consents: {
+                directory_visibility:  Boolean(profileData.consents?.directory_visibility),
+                communication_updates: Boolean(profileData.consents?.communication_updates),
+                profile_publication:   Boolean(profileData.consents?.profile_publication),
+            },
         });
         setAvatarFile(null);
         setRemoveAvatar(false);
@@ -241,7 +311,10 @@ export default function ProfileEdit() {
             const fd = new FormData();
 
             Object.entries(form).forEach(([key, val]) => {
-                fd.append(key, Array.isArray(val) ? JSON.stringify(val) : val ?? "");
+                const serialized = (Array.isArray(val) || (val && typeof val === "object"))
+                    ? JSON.stringify(val)
+                    : (val ?? "");
+                fd.append(key, serialized);
             });
 
             if (avatarFile) {
@@ -380,8 +453,30 @@ export default function ProfileEdit() {
                             <Field label="Country">
                                 <input className="pf-input" value={form.country} onChange={e => set("country", e.target.value)} placeholder="Country" />
                             </Field>
-                            <Field label="Phone">
-                                <input className="pf-input" value={form.phone} onChange={e => set("phone", e.target.value)} placeholder="Phone number" />
+                            <Field label="Phone or WhatsApp">
+                                <input className="pf-input" value={form.phone} onChange={e => set("phone", e.target.value)} placeholder="Phone or WhatsApp number" />
+                            </Field>
+                            <Field label="Preferred Contact Method">
+                                <select className="pf-select" value={form.contact_preference} onChange={e => set("contact_preference", e.target.value)}>
+                                    <option value="email">Email</option>
+                                    <option value="phone">Phone</option>
+                                    <option value="whatsapp">WhatsApp</option>
+                                </select>
+                            </Field>
+                            <Field label="Current Role">
+                                <input className="pf-input" value={form.current_role} onChange={e => set("current_role", e.target.value)} placeholder="e.g. Executive Coach" />
+                            </Field>
+                            <Field label="Current Organisation">
+                                <input className="pf-input" value={form.current_organisation} onChange={e => set("current_organisation", e.target.value)} placeholder="Organisation or Independent" />
+                            </Field>
+                            <Field label="Preferred Language">
+                                <select className="pf-select" value={form.preferred_language} onChange={e => set("preferred_language", e.target.value)}>
+                                    <option value="English">English</option>
+                                    <option value="Arabic">Arabic</option>
+                                </select>
+                            </Field>
+                            <Field label="LinkedIn Profile URL">
+                                <input className="pf-input" value={form.linkedin} onChange={e => set("linkedin", e.target.value)} placeholder="https://linkedin.com/in/..." />
                             </Field>
                         </div>
 
@@ -436,9 +531,101 @@ export default function ProfileEdit() {
                             </Field>
                             <Field label="Completion Year">
                                 <select className="pf-select" value={form.completion_year} onChange={e => set("completion_year", e.target.value)}>
-                                    {["", ...YEARS].map(o => <option key={o} value={o}>{o || "— Select —"}</option>)}
+                                    {["", ...YEARS, "Not sure"].map(o => <option key={o} value={o}>{o || "— Select —"}</option>)}
                                 </select>
                             </Field>
+                            <Field label="Cohort (Optional)">
+                                <input className="pf-input" value={form.cohort} onChange={e => set("cohort", e.target.value)} placeholder="e.g. Spring 2024" />
+                            </Field>
+                        </div>
+                    </Section>
+
+                    {/* ── INTERESTS & ENGAGEMENT ── */}
+                    <Section title="Interests & Engagement">
+                        <Field label="Learning Interests" hint="Private — helps tailor alumni learning resources">
+                            <div style={{ display: "flex", flexWrap: "wrap", gap: 7, marginTop: 4 }}>
+                                {LEARNING_INTEREST_OPTIONS.map(opt => {
+                                    const active = form.learning_interests.includes(opt.value);
+                                    return (
+                                        <button
+                                            type="button" key={opt.value}
+                                            onClick={() => toggleArrayField("learning_interests", opt.value)}
+                                            style={{
+                                                padding: "5px 13px", borderRadius: 20,
+                                                background: active ? NAVY : NAVY_50,
+                                                color: active ? "#fff" : TB,
+                                                fontSize: 12.5, fontWeight: 600, cursor: "pointer",
+                                                border: active ? "none" : `1px solid ${NAVY_100}`,
+                                                transition: "all .15s",
+                                            }}
+                                        >{opt.label}</button>
+                                    );
+                                })}
+                            </div>
+                            {form.learning_interests.includes("other") && (
+                                <input
+                                    className="pf-input"
+                                    style={{ marginTop: 10 }}
+                                    value={form.learning_interests_other}
+                                    onChange={e => set("learning_interests_other", e.target.value)}
+                                    placeholder="Specify other learning interest"
+                                />
+                            )}
+                        </Field>
+
+                        <Field label="Contribution Interests" hint="Private — how you may like to contribute">
+                            <div style={{ display: "flex", flexWrap: "wrap", gap: 7, marginTop: 4 }}>
+                                {CONTRIBUTION_INTEREST_OPTIONS.map(opt => {
+                                    const active = form.contribution_interests.includes(opt.value);
+                                    return (
+                                        <button
+                                            type="button" key={opt.value}
+                                            onClick={() => toggleArrayField("contribution_interests", opt.value)}
+                                            style={{
+                                                padding: "5px 13px", borderRadius: 20,
+                                                background: active ? NAVY : NAVY_50,
+                                                color: active ? "#fff" : TB,
+                                                fontSize: 12.5, fontWeight: 600, cursor: "pointer",
+                                                border: active ? "none" : `1px solid ${NAVY_100}`,
+                                                transition: "all .15s",
+                                            }}
+                                        >{opt.label}</button>
+                                    );
+                                })}
+                            </div>
+                        </Field>
+                    </Section>
+
+                    {/* ── PRIVACY & CONSENT PREFERENCES ── */}
+                    <Section title="Privacy & Consent Preferences">
+                        <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+                            <label style={{ display: "flex", alignItems: "flex-start", gap: 10, cursor: "pointer", fontSize: 13, color: TB }}>
+                                <input
+                                    type="checkbox"
+                                    checked={Boolean(form.consents?.directory_visibility)}
+                                    onChange={() => toggleConsent("directory_visibility")}
+                                    style={{ marginTop: 3, accentColor: NAVY }}
+                                />
+                                <span>Include my profile in the Mashar Alumni Directory</span>
+                            </label>
+                            <label style={{ display: "flex", alignItems: "flex-start", gap: 10, cursor: "pointer", fontSize: 13, color: TB }}>
+                                <input
+                                    type="checkbox"
+                                    checked={Boolean(form.consents?.profile_publication)}
+                                    onChange={() => toggleConsent("profile_publication")}
+                                    style={{ marginTop: 3, accentColor: NAVY }}
+                                />
+                                <span>Allow publishing my biography, photo, and LinkedIn profile</span>
+                            </label>
+                            <label style={{ display: "flex", alignItems: "flex-start", gap: 10, cursor: "pointer", fontSize: 13, color: TB }}>
+                                <input
+                                    type="checkbox"
+                                    checked={Boolean(form.consents?.communication_updates)}
+                                    onChange={() => toggleConsent("communication_updates")}
+                                    style={{ marginTop: 3, accentColor: NAVY }}
+                                />
+                                <span>Receive Mashar alumni updates, events, and community communications</span>
+                            </label>
                         </div>
                     </Section>
 

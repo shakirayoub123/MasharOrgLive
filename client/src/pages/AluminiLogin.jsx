@@ -15,6 +15,8 @@ export default function AlumniLogin() {
     const [password, setPassword] = useState("");
     const [isLoading, setIsLoading] = useState(false);
     const [showPassword, setShowPassword] = useState(false);
+    const [needsVerification, setNeedsVerification] = useState(false);
+    const [resendingVerification, setResendingVerification] = useState(false);
 
     // Forgot password state
     const [showForgot, setShowForgot] = useState(false);
@@ -29,6 +31,7 @@ export default function AlumniLogin() {
     const handleSubmit = async (e) => {
         e.preventDefault();
         setIsLoading(true);
+        setNeedsVerification(false);
         try {
             const res = await login(email, password);
             const name = res?.data?.alumni?.name || "Welcome back!";
@@ -37,9 +40,29 @@ export default function AlumniLogin() {
                 navigate("/alumni", { replace: true });
             }, 2000);
         } catch (err) {
-            toast.error(err.response?.data?.message || "Login failed. Please try again.");
+            const msg = err.response?.data?.message || "Login failed. Please try again.";
+            if (err.response?.status === 403 || msg.toLowerCase().includes("verify your email")) {
+                setNeedsVerification(true);
+            }
+            toast.error(msg);
         } finally {
             setIsLoading(false);
+        }
+    };
+
+    const handleResendVerification = async () => {
+        if (!email) {
+            toast.error("Please enter your email address first.");
+            return;
+        }
+        setResendingVerification(true);
+        try {
+            const res = await axios.post("/api/auth/resend-verification", { email });
+            toast.success(res.data?.message || "Verification email resent!");
+        } catch (err) {
+            toast.error(err.response?.data?.message || "Failed to resend verification email.");
+        } finally {
+            setResendingVerification(false);
         }
     };
 
@@ -210,6 +233,22 @@ export default function AlumniLogin() {
                                 </button>
                             </div>
                         </div>
+
+                        {needsVerification && (
+                            <div className="bg-amber-50 border border-amber-300 rounded-xl px-4 py-3 flex items-center justify-between gap-3">
+                                <span className="font-poppins text-[13px] text-amber-800">
+                                    Email not verified yet.
+                                </span>
+                                <button
+                                    type="button"
+                                    onClick={handleResendVerification}
+                                    disabled={resendingVerification}
+                                    className="font-poppins text-[13px] font-semibold text-[#0F1C80] hover:underline disabled:opacity-50"
+                                >
+                                    {resendingVerification ? "Sending..." : "Resend verification email"}
+                                </button>
+                            </div>
+                        )}
 
                         <button
                             type="submit"

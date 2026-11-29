@@ -63,7 +63,7 @@ export default function AlumniDashboard() {
               pointerEvents: "none",
             }}
           />
-          <div style={{ position: "relative", zIndex: 1, maxWidth: 680 }}>
+          <div style={{ position: "relative", zIndex: 1, maxWidth: 920 }}>
             <div
               style={{
                 display: "inline-flex",
@@ -96,30 +96,44 @@ export default function AlumniDashboard() {
                 Your Lifelong Coaching Home
               </span>
             </div>
-            <p
+            <h3
+              className="font-spartan"
               style={{
-                fontSize: "clamp(14px, 2vw, 16px)",
+                fontSize: "clamp(17px, 2vw, 20px)",
                 fontWeight: 700,
                 color: "#0D1240",
-                lineHeight: 1.55,
-                margin: "0 0 10px",
+                lineHeight: 1.35,
+                margin: "0 0 8px",
               }}
             >
-              Welcome to Mashar Alumni Network
-              <br />
-              The region's most vibrant community of certified coaches, mentors, and professionals.
+              Welcome to the Mashar Alumni Network.
+            </h3>
+            <p
+              className="font-poppins"
+              style={{
+                fontSize: 14,
+                fontWeight: 400,
+                color: "#4B5563",
+                lineHeight: 1.75,
+                margin: "0 0 14px",
+              }}
+            >
+              Whether you&rsquo;ve recently graduated or have been in practice for years, this is your space to keep learning, connect with fellow alumni, and explore resources for coaching, mentoring, and leadership. Bring a question, find someone to collaborate with, or share what you&rsquo;ve learned along the way.
             </p>
             <p
+              className="font-poppins"
               style={{
-                fontSize: 13,
-                color: "#6B7280",
-                lineHeight: 1.7,
+                fontSize: 13.5,
+                color: "#0F1C80",
+                fontStyle: "italic",
+                fontWeight: 600,
+                lineHeight: 1.6,
                 margin: 0,
+                borderLeft: "3px solid #F39300",
+                paddingLeft: 12,
               }}
             >
-              Whether you're looking to collaborate, ask a question, explore opportunities, or give back: This is your space.
-              <br /><br />
-              <span style={{ fontStyle: "italic", fontWeight: 600 }}>“The Mashar Alumni Community is shaped by how its members show up for others.”</span>
+              &ldquo;The Mashar Alumni Community is shaped by how its members show up for others.&rdquo;
             </p>
           </div>
         </section>

@@ -297,7 +297,18 @@ export default function AdminAlumniApproval() {
                                                 </td>
 
                                                 {/* Status */}
-                                                <td className="px-6 py-4"><StatusBadge status={a.account_status} /></td>
+                                                <td className="px-6 py-4">
+                                                    <div className="flex flex-col items-start gap-1.5">
+                                                        <StatusBadge status={a.account_status} />
+                                                        <span className={`inline-flex items-center whitespace-nowrap px-2 py-0.5 rounded-full text-[10px] font-bold tracking-wide border ${
+                                                            a.email_verified
+                                                                ? "bg-emerald-50 text-emerald-700 border-emerald-200"
+                                                                : "bg-amber-50 text-amber-700 border-amber-200"
+                                                        }`}>
+                                                            {a.email_verified ? "Email Verified" : "Email Unverified"}
+                                                        </span>
+                                                    </div>
+                                                </td>
 
                                                 {/* Actions */}
                                                 <td className="px-6 py-4" onClick={e => e.stopPropagation()}>
@@ -344,16 +355,50 @@ export default function AdminAlumniApproval() {
                                                             {[
                                                                 { label: "Full Name", value: a.full_name },
                                                                 { label: "Email", value: a.email },
+                                                                {
+                                                                    label: "Email Verification",
+                                                                    value: a.email_verified
+                                                                        ? `Verified${a.email_verified_at ? ` · ${new Date(a.email_verified_at).toLocaleDateString()}` : ""}`
+                                                                        : "Unverified",
+                                                                },
+                                                                { label: "Phone / WhatsApp", value: a.phone || "—" },
+                                                                { label: "Contact Preference", value: a.contact_preference ? a.contact_preference.toUpperCase() : "EMAIL" },
                                                                 { label: "Course", value: a.course },
-                                                                { label: "Completion", value: a.completion_status ? `${a.completion_status} · ${a.completion_year}` : "—" },
-                                                                { label: "City", value: a.city },
-                                                                { label: "Country", value: a.country },
+                                                                { label: "Completion", value: [a.completion_status, a.completion_year, a.cohort].filter(Boolean).join(" · ") || "—" },
+                                                                { label: "Role & Organisation", value: [a.current_role, a.current_organisation].filter(Boolean).join(" at ") || "—" },
+                                                                { label: "Preferred Language", value: a.preferred_language || "English" },
+                                                                { label: "City", value: a.city || "—" },
+                                                                { label: "Country", value: a.country || "—" },
+                                                                { label: "LinkedIn", value: a.linkedin || "—" },
                                                                 { label: "Registered", value: new Date(a.createdAt).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }) },
-                                                                { label: "Last Updated", value: new Date(a.updatedAt).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }) },
+                                                                {
+                                                                    label: "Learning Interests",
+                                                                    value: a.learning_interests?.length
+                                                                        ? `${a.learning_interests.join(", ")}${a.learning_interests_other ? ` (${a.learning_interests_other})` : ""}`
+                                                                        : "—",
+                                                                },
+                                                                {
+                                                                    label: "Contribution Interests",
+                                                                    value: a.contribution_interests?.length ? a.contribution_interests.join(", ") : "—",
+                                                                },
+                                                                {
+                                                                    label: "Community Guidelines",
+                                                                    value: a.community_guidelines?.accepted
+                                                                        ? `Accepted (${a.community_guidelines.version || "v1.0"})${a.community_guidelines.acceptedAt ? ` · ${new Date(a.community_guidelines.acceptedAt).toLocaleDateString()}` : ""}`
+                                                                        : "Not recorded",
+                                                                },
+                                                                {
+                                                                    label: "Consent Choices",
+                                                                    value: [
+                                                                        `Directory: ${a.consents?.directory_visibility ? "Yes" : "No"}`,
+                                                                        `Publish Profile: ${a.consents?.profile_publication ? "Yes" : "No"}`,
+                                                                        `Comms: ${a.consents?.communication_updates ? "Yes" : "No"}`,
+                                                                    ].join(" · "),
+                                                                },
                                                             ].map(({ label, value }) => (
                                                                 <div key={label} className="bg-white rounded-xl px-3.5 py-3 border border-slate-100 shadow-sm">
                                                                     <p className="text-[9px] font-extrabold uppercase tracking-widest text-slate-400 mb-1">{label}</p>
-                                                                    <p className="text-[12px] font-bold text-slate-700 truncate">{value || "—"}</p>
+                                                                    <p className="text-[12px] font-bold text-slate-700 break-words">{value || "—"}</p>
                                                                 </div>
                                                             ))}
                                                             {a.bio && (

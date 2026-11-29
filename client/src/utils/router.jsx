@@ -28,6 +28,7 @@ import AdminLogin from "../pages/admin/AdminLogin.jsx";
 import AlumniLogin from "../pages/AluminiLogin.jsx";
 import AlumniRegister from "../pages/AlumniRegister.jsx";
 import SetPassword from "../pages/SetPassword.jsx";
+import VerifyEmail from "../pages/VerifyEmail.jsx";
 
 // ── Admin Pages ──
 import AdminDashboard from "../pages/admin/AdminDashboard.jsx";
@@ -111,6 +112,7 @@ const browserRoutes = createBrowserRouter([
   { path: "/admin-login", element: <AdminLogin /> },
   { path: "/alumni-login", element: <AlumniLogin /> },
   { path: "/alumni-register", element: <AlumniRegister /> },
+  { path: "/verify-email", element: <VerifyEmail /> },
   { path: "/set-password", element: <SetPassword /> },
 
   // ── 🛡️ Admin Panel ─────────────────────────

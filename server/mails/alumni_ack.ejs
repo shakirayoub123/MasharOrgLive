@@ -327,15 +327,25 @@
                 We have received your submission and will review your eligibility based on your completed program and certification status.
             </p>
 
-            <p class="body-text">
-                You will receive a confirmation email once your alumni access has been activated.
-            </p>
+            <% if (typeof verify_url !== "undefined" && verify_url) { %>
+                <div style="background-color: #F4F6FF; border: 1.5px solid #D0D7F7; border-radius: 12px; padding: 20px 24px; margin: 24px 0; text-align: center;">
+                    <p style="font-size: 14px; color: #1A237E; font-weight: 600; margin-bottom: 14px;">
+                        Step 1: Please verify your email address
+                    </p>
+                    <a href="<%= verify_url %>" style="display: inline-block; background-color: #F39300; color: #FFFFFF; font-size: 14px; font-weight: 700; text-decoration: none; padding: 12px 28px; border-radius: 8px;">
+                        Verify Email Address
+                    </a>
+                    <p style="font-size: 12px; color: #6B7280; margin-top: 12px;">
+                        Email verification is separate from membership approval.
+                    </p>
+                </div>
+            <% } %>
 
             <h3 style="font-size: 18px; color: #1A237E; margin: 28px 0 16px;">What Happens Next?</h3>
             <ul style="color: #555; line-height: 1.75; font-size: 15px; margin-bottom: 20px; padding-left: 20px;">
-                <li style="margin-bottom: 8px;">Our team verifies your program completion and year.</li>
-                <li style="margin-bottom: 8px;">Your alumni status and badge level are confirmed.</li>
-                <li style="margin-bottom: 8px;">You will receive login access and guidance to complete your profile.</li>
+                <li style="margin-bottom: 8px;">Verify your email address using the button above.</li>
+                <li style="margin-bottom: 8px;">Our team checks your Mashar program records and approves your membership.</li>
+                <li style="margin-bottom: 8px;">Once approved, you will receive login access and can complete optional profile fields.</li>
             </ul>
 
             <p class="body-text">

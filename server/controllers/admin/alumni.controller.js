@@ -265,10 +265,27 @@ class AlumniController extends BaseController {
 
     getMembers = async (req, res) => {
         try {
-            const alumni = await Alumni.find({ account_status: "approved" })
-                .select("-password -remember_token")
-                .sort({ full_name: 1 });
-            return this.success(res, "", alumni);
+            const alumni = await Alumni.find({
+                account_status: "approved",
+                "consents.directory_visibility": true,
+            })
+                .select("full_name course completion_year cohort country city current_role current_organisation bio avatar linkedin badges isOnline lastSeen consents.profile_publication")
+                .sort({ full_name: 1 })
+                .lean();
+
+            const sanitized = alumni.map((member) => {
+                const canPublishProfile = Boolean(member.consents?.profile_publication);
+                const result = {
+                    ...member,
+                    bio: canPublishProfile ? member.bio : "",
+                    avatar: canPublishProfile ? member.avatar : "",
+                    linkedin: canPublishProfile ? member.linkedin : "",
+                };
+                delete result.consents;
+                return result;
+            });
+
+            return this.success(res, "", sanitized);
         } catch (error) {
             console.error(error);
             return this.error(res, "Server error");

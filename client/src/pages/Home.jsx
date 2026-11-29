@@ -383,42 +383,65 @@ const Home = () => {
                 <NewsletterPopup isOpen={showPopup} onClose={handleClosePopup} />
             )}
             {/* ══ HERO SECTION ══ */}
-            <section className="relative bg-white pt-2 sm:pt-4 md:pt-6 lg:pt-8 pb-6 sm:pb-8 overflow-hidden">
+            <section className="relative bg-white pt-4 sm:pt-6 md:pt-8 lg:pt-10 pb-8 sm:pb-10 overflow-hidden">
                 <div className="max-w-[1380px] mx-auto px-6 md:px-10 lg:px-16">
                     {/* Top Hero Row */}
                     <div className="grid grid-cols-1 lg:grid-cols-[1.15fr_1fr] gap-8 lg:gap-12 items-center">
                         {/* LEFT CONTENT */}
                         <div className="text-center lg:text-left">
-                            <h1 className="font-spartan font-bold tracking-tight leading-[1.15] text-[32px] sm:text-[40px] md:text-[46px] lg:text-[50px] text-[#222b60]">
-                                <span>Leadership Development</span>
+                            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FFF9EB] border border-[#f39300]/30 text-[#222b60] font-poppins text-[12px] sm:text-[13px] font-medium tracking-wide mb-4 sm:mb-5">
+                                <span className="w-1.5 h-1.5 rounded-full bg-[#f39300]" />
+                                <span>17+ years of experience</span>
+                            </div>
+
+                            <h1 className="font-spartan font-bold tracking-tight leading-[1.12] text-[34px] sm:text-[44px] md:text-[50px] lg:text-[54px] text-[#222b60]">
+                                <span>Leadership development</span>
                                 <br />
-                                <span className="sm:whitespace-nowrap">That Is Globally Accredited.</span>
-                                <br />
-                                <span className="text-[#f39300]">Culturally Grounded.</span>
+                                <span className="text-[#f39300]">built for our region</span>
                             </h1>
 
-                            <p className="mt-4 md:mt-5 font-poppins text-[15px] sm:text-[16px] leading-[1.65] text-gray-600 max-w-[560px] mx-auto lg:mx-0">
-                                Since 2013, Mashar has supported leaders and teams with accredited coach and mentor education, leadership programs, and team assessments, all offered in Arabic and English.
+                            <p className="mt-4 md:mt-5 font-poppins text-[15px] sm:text-[16px] leading-[1.7] text-gray-600 max-w-[520px] mx-auto lg:mx-0">
+                                Our bilingual programs help leaders navigate change with confidence and build teams that adapt.
                             </p>
+
+                            <div className="mt-5 flex justify-center lg:justify-start">
+                                <button
+                                    type="button"
+                                    onClick={() => {
+                                        navigate("/explorePrograms", {
+                                            state: { targetTab: "mentoring", scrollToId: "executive-mentoring" },
+                                        });
+                                    }}
+                                    className="group inline-flex items-center gap-2 text-left font-poppins text-[13px] sm:text-[14px] text-gray-600 hover:text-[#222b60] transition-colors cursor-pointer"
+                                >
+                                    <span className="font-bold text-[#222b60]">New at Mashar</span>
+                                    <span className="text-[#f39300] font-bold">&middot;</span>
+                                    <span className="group-hover:underline">Executive Mentoring for Succession Planning</span>
+                                    <span className="text-[#f39300] font-semibold group-hover:translate-x-1 transition-transform">&rarr;</span>
+                                </button>
+                            </div>
 
                             <div className="mt-6 md:mt-7 flex flex-wrap items-center justify-center lg:justify-start gap-3.5">
                                 <button
                                     type="button"
                                     onClick={() => setOpenCalendarModal(true)}
-                                    className="flex items-center gap-2 bg-[#f39300] hover:bg-[#d97f00] transition-colors duration-200 text-white font-poppins font-semibold text-[14px] sm:text-[15px] px-6 sm:px-7 py-3 rounded-full shadow-sm whitespace-nowrap cursor-pointer hover:shadow-md"
+                                    className="flex items-center justify-center gap-2 bg-[#f39300] border-2 border-[#f39300] hover:bg-[#d97f00] hover:border-[#d97f00] transition-colors duration-200 text-white font-poppins font-semibold text-[14px] sm:text-[15px] px-6 sm:px-7 py-3 rounded-full shadow-sm whitespace-nowrap cursor-pointer hover:shadow-md"
                                 >
                                     <span>View Training Calendar</span>
-                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
-                                        <circle cx="12" cy="12" r="3" />
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                                        <line x1="16" y1="2" x2="16" y2="6" />
+                                        <line x1="8" y1="2" x2="8" y2="6" />
+                                        <line x1="3" y1="10" x2="21" y2="10" />
                                     </svg>
                                 </button>
                                 <button
+                                    type="button"
                                     onClick={openCalendly}
-                                    className="flex items-center gap-2 bg-white border-2 border-[#1e2554] hover:bg-[#1e2554] hover:text-white transition-colors duration-200 text-[#1e2554] font-poppins font-semibold text-[14px] sm:text-[15px] px-6 sm:px-7 py-3 rounded-full whitespace-nowrap"
+                                    className="flex items-center justify-center gap-2 bg-white border-2 border-[#1e2554] hover:bg-[#1e2554] hover:text-white transition-colors duration-200 text-[#1e2554] font-poppins font-semibold text-[14px] sm:text-[15px] px-6 sm:px-7 py-3 rounded-full whitespace-nowrap cursor-pointer"
                                 >
-                                    Talk to a Leadership Advisor
-                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M12 5l7 7-7 7" /></svg>
+                                    <span>Talk to a Leadership Advisor</span>
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M12 5l7 7-7 7" /></svg>
                                 </button>
                             </div>
                         </div>
@@ -520,10 +543,12 @@ const Home = () => {
                     </div>
 
                     {/* 4 PROGRAM CATEGORY CARDS */}
-                    <div className="mt-8 lg:mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
+                    <div className="mt-10 lg:mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
                         {[
                             {
-                                label: "Leadership Development",
+                                label: "Succession Planning",
+                                targetTab: "mentoring",
+                                scrollToId: "executive-mentoring",
                                 icon: (
                                     <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f39300" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
                                         <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
@@ -565,8 +590,17 @@ const Home = () => {
                         ].map((item, i) => (
                             <button
                                 key={i}
-                                onClick={() => { navigate("/explorePrograms"); window.scrollTo(0, 0); }}
-                                className="group bg-white border border-gray-200 hover:border-[#f39300] rounded-2xl px-4 py-3.5 flex items-center justify-between gap-3 shadow-[0_2px_6px_rgba(0,0,0,0.03)] hover:shadow-md transition-all duration-200 text-left"
+                                onClick={() => {
+                                    if (item.targetTab) {
+                                        navigate("/explorePrograms", {
+                                            state: { targetTab: item.targetTab, scrollToId: item.scrollToId },
+                                        });
+                                    } else {
+                                        navigate("/explorePrograms");
+                                        window.scrollTo(0, 0);
+                                    }
+                                }}
+                                className="group bg-white border border-gray-200 hover:bg-[#FFF9EB] hover:border-[#f39300] rounded-2xl px-4 py-3.5 flex items-center justify-between gap-3 shadow-[0_2px_6px_rgba(0,0,0,0.03)] hover:shadow-md transition-all duration-200 text-left cursor-pointer"
                             >
                                 <span className="shrink-0 p-1 group-hover:scale-105 transition-transform">{item.icon}</span>
                                 <span className="font-poppins font-semibold text-[13px] sm:text-[14px] leading-snug text-[#222b60] flex-1">{item.label}</span>

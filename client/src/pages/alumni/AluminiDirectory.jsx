@@ -251,7 +251,11 @@ function DetailPanel({ alumni, onClose }) {
                         <div>
                             <div style={{ fontFamily: "'Sora', sans-serif", fontWeight: 900, fontSize: 19, color: "#fff", lineHeight: 1.2 }}>{alumni.full_name}</div>
                             <div style={{ fontSize: 13, color: "rgba(255,255,255,.75)", marginTop: 3, fontWeight: 600 }}>{alumni.course}</div>
-                            <div style={{ fontSize: 11.5, color: "rgba(255,255,255,.55)", marginTop: 2 }}>{alumni.email}</div>
+                            {(alumni.current_role || alumni.current_organisation) && (
+                                <div style={{ fontSize: 11.5, color: "rgba(255,255,255,.75)", marginTop: 2 }}>
+                                    {[alumni.current_role, alumni.current_organisation].filter(Boolean).join(" · ")}
+                                </div>
+                            )}
                         </div>
                     </div>
 
@@ -272,9 +276,9 @@ function DetailPanel({ alumni, onClose }) {
                     <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
                         {[
                             { icon: "📍", label: "Location", val: [alumni.city, alumni.country].filter(Boolean).join(", ") || "—" },
-                            { icon: "🎓", label: "Batch", val: alumni.completion_year || "—" },
+                            { icon: "🎓", label: "Batch / Cohort", val: [alumni.completion_year, alumni.cohort].filter(Boolean).join(" · ") || "—" },
                             { icon: "📚", label: "Course", val: alumni.course || "—" },
-                            { icon: "📋", label: "Status", val: statusCfg.label },
+                            { icon: "💼", label: "Role & Org", val: [alumni.current_role, alumni.current_organisation].filter(Boolean).join(" at ") || "—" },
                         ].map(({ icon, label, val }) => (
                             <div key={label} style={{ background: NAVY_50, borderRadius: 12, padding: "11px 13px", border: `1px solid ${NAVY_100}` }}>
                                 <div style={{ fontSize: 9.5, color: TS, fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.6px" }}>{icon} {label}</div>
@@ -290,6 +294,23 @@ function DetailPanel({ alumni, onClose }) {
                             <div>
                                 <div style={{ fontSize: 9.5, fontWeight: 800, color: TS, letterSpacing: "1px", textTransform: "uppercase", marginBottom: 8 }}>About</div>
                                 <p style={{ fontSize: 13.5, color: TB, lineHeight: 1.75, margin: 0 }}>{alumni.bio}</p>
+                            </div>
+                            <div style={{ height: 1, background: NAVY_50 }} />
+                        </>
+                    )}
+
+                    {alumni.linkedin && (
+                        <>
+                            <div>
+                                <div style={{ fontSize: 9.5, fontWeight: 800, color: TS, letterSpacing: "1px", textTransform: "uppercase", marginBottom: 6 }}>LinkedIn</div>
+                                <a
+                                    href={alumni.linkedin.startsWith("http") ? alumni.linkedin : `https://${alumni.linkedin}`}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    style={{ fontSize: 13, color: NAVY, fontWeight: 600, textDecoration: "underline", wordBreak: "break-all" }}
+                                >
+                                    {alumni.linkedin}
+                                </a>
                             </div>
                             <div style={{ height: 1, background: NAVY_50 }} />
                         </>
@@ -442,7 +463,7 @@ export default function AlumniDirectory() {
                     <input
                         className="dir-search"
                         type="text"
-                        placeholder="Search by name, email, course, country…"
+                        placeholder="Search by name, role, course, country…"
                         value={search}
                         onChange={e => setSearch(e.target.value)}
                         style={{

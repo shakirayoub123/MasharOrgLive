@@ -22,24 +22,58 @@ const alumniSchema = new mongoose.Schema(
             minlength: [6, "Password must be at least 6 characters"],
         },
 
-        phone: { type: String, trim: true },
+        phone: { type: String, trim: true, default: "" },
+        contact_preference: {
+            type: String,
+            enum: ["email", "phone", "whatsapp"],
+            default: "email",
+        },
         course: { type: String, trim: true },
         completion_status: { type: String, trim: true },
         completion_year: { type: String, trim: true },
+        cohort: { type: String, trim: true, default: "" },
 
         account_status: {
             type: String,
             enum: ["pending", "approved", "rejected"],
             default: "pending",
         },
+        email_verified: { type: Boolean, default: false },
+        email_verified_at: { type: Date, default: null },
+        email_verification_token: { type: String, default: "" },
 
         remember_token: { type: String, maxlength: 49, default: "" },
 
         bio: { type: String, maxlength: 300, default: "" },
+        linkedin: { type: String, trim: true, default: "" },
         city: { type: String, trim: true, default: "" },
         country: { type: String, trim: true, default: "" },
-        
+        current_role: { type: String, trim: true, default: "" },
+        current_organisation: { type: String, trim: true, default: "" },
+
+        preferred_language: {
+            type: String,
+            enum: ["Arabic", "English"],
+            default: "English",
+        },
         languages: { type: [String], default: [] },
+
+        learning_interests: { type: [String], default: [] },
+        learning_interests_other: { type: String, trim: true, default: "" },
+        contribution_interests: { type: [String], default: [] },
+
+        community_guidelines: {
+            accepted: { type: Boolean, default: false },
+            acceptedAt: { type: Date, default: null },
+            version: { type: String, trim: true, default: "" },
+        },
+
+        consents: {
+            directory_visibility: { type: Boolean, default: false },
+            communication_updates: { type: Boolean, default: false },
+            profile_publication: { type: Boolean, default: false },
+            recordedAt: { type: Date, default: null },
+        },
 
         // 🟢 Chat Presence Fields
         isOnline: {

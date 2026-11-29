@@ -72,6 +72,7 @@ const NAV_ITEMS = [
             {
                 heading: "Specialised Programs",
                 links: [
+                    { label: "Executive & Leadership Mentoring", sub: "Succession planning & transitions", to: "/explorePrograms", tab: "mentoring" },
                     { label: "Psychological Safety", sub: "Neuroscience-based", to: "/explorePrograms", tab: "training" },
                     { label: "Coaching Programs", sub: "1-on-1 & group coaching", to: "/explorePrograms", tab: "coaching" },
                     { label: "Custom Solutions", sub: "Tailored for your organisation", to: "/explorePrograms", tab: "custom" },
@@ -117,7 +118,7 @@ const NAV_ITEMS = [
             {
                 heading: "Partner & Careers",
                 links: [
-                    { label: "Become a Partner", sub: "Bring Mashar to new markets", to: "/become-partner" },
+                    { label: "Become a Partner", sub: "For organizations in new markets", to: "/become-partner" },
                     { label: "Join Our Network", sub: "For professional coaches & mentors", to: "/join-our-network" },
                 ],
             },

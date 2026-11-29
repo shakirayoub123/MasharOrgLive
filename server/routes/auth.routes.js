@@ -9,6 +9,8 @@ const rateLimit = require("express-rate-limit");
 router.get('/alumni/info', authMiddleware, controller.info)
 router.get('/admin/info', adminAuthMiddleware, controller.info)
 router.post('/register', controller.register)
+router.get('/verify-email/:token', controller.verifyEmail)
+router.post('/resend-verification', controller.resendVerification)
 router.post('/login', controller.login)
 router.post('/password', controller.legacyChangePassword)
 router.post('/forgot-password', controller.recoverPassword)

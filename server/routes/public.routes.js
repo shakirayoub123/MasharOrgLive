@@ -27,18 +27,18 @@ router.post("/partner/request", async (req, res) => {
             message
         } = req.body;
 
-        if (!firstName?.trim() || !lastName?.trim() || !email?.trim() || !phone?.trim() || !region?.trim()) {
+        if (!firstName?.trim() || !email?.trim() || !region?.trim()) {
             return res.status(400).json({ success: false, message: "Please fill in all required contact fields." });
         }
 
-        const resolvedType = partnershipType || (inquiryType === "join-team" ? (roleInterest || "Team Member") : inquiryType === "mentor" ? (roleInterest || "Executive Mentor") : "Consulting Partner");
+        const resolvedType = partnershipType || (inquiryType === "join-team" ? (roleInterest || "Coaching & Mentoring Network") : inquiryType === "mentor" ? (roleInterest || "Executive Mentor") : "Consulting Partner");
 
         const request = await PartnerRequest.create({
             inquiryType,
             firstName: firstName.trim(),
-            lastName: lastName.trim(),
+            lastName: (lastName || "").trim(),
             email: email.trim(),
-            phone: phone.trim(),
+            phone: (phone || "").trim(),
             company: company?.trim() || "Independent / Individual",
             jobTitle: jobTitle?.trim() || roleInterest?.trim() || "Applicant",
             website: website?.trim() || "",

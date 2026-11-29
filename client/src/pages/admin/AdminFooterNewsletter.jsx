@@ -66,7 +66,7 @@ function EmptyState() {
 }
 
 export default function AdminFooterNewsletter() {
-    const { token } = useAuth();
+    const { adminToken } = useAuth();
     const [subscribers, setSubscribers] = useState([]);
     const [fetching, setFetching] = useState(true);
     const [searchInput, setSearchInput] = useState("");
@@ -75,10 +75,11 @@ export default function AdminFooterNewsletter() {
     const [deleting, setDeleting] = useState(false);
 
     const fetchSubscribers = useCallback(async () => {
+        if (!adminToken) return;
         setFetching(true);
         try {
             const { data } = await axios.get("/api/footer-newsletter", {
-                headers: { Authorization: `Bearer ${token}` },
+                headers: { Authorization: `Bearer ${adminToken}` },
             });
             setSubscribers(data.data || []);
         } catch (err) {
@@ -86,7 +87,7 @@ export default function AdminFooterNewsletter() {
         } finally {
             setFetching(false);
         }
-    }, [token]);
+    }, [adminToken]);
 
     useEffect(() => {
         fetchSubscribers();
@@ -102,7 +103,7 @@ export default function AdminFooterNewsletter() {
         setDeleting(true);
         try {
             await axios.delete(`/api/footer-newsletter/${deleteTarget._id}`, {
-                headers: { Authorization: `Bearer ${token}` },
+                headers: { Authorization: `Bearer ${adminToken}` },
             });
             toast.success("Subscriber removed successfully.");
             setDeleteTarget(null);

@@ -216,6 +216,95 @@ export default function ResourceLibrary() {
           </div>
         </div>
 
+        {/* ── COACHING & MENTORING LEARNING OVERVIEW ── */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5">
+          <div
+            style={{
+              background: CARD,
+              borderRadius: 16,
+              border: `1px solid ${NAVY_100}`,
+              padding: "20px 22px",
+              boxShadow: "0 1px 4px rgba(15,28,128,.04)",
+            }}
+          >
+            <div className="flex items-center gap-2.5 mb-2.5">
+              <span
+                style={{
+                  width: 8,
+                  height: 8,
+                  borderRadius: "50%",
+                  background: NAVY,
+                  flexShrink: 0,
+                }}
+              />
+              <h2
+                style={{
+                  fontFamily: "'Sora',sans-serif",
+                  fontSize: 15,
+                  fontWeight: 800,
+                  color: TH,
+                  margin: 0,
+                }}
+              >
+                Coaching Learning
+              </h2>
+            </div>
+            <p
+              style={{
+                fontSize: 13.5,
+                color: TB,
+                lineHeight: 1.7,
+                margin: 0,
+              }}
+            >
+              Develop your coaching practice through practical articles, reflective questions and selected learning resources. Explore approaches that support purposeful conversations and continued professional growth.
+            </p>
+          </div>
+
+          <div
+            style={{
+              background: CARD,
+              borderRadius: 16,
+              border: `1px solid #FFE4B0`,
+              padding: "20px 22px",
+              boxShadow: "0 1px 4px rgba(243,137,0,.05)",
+            }}
+          >
+            <div className="flex items-center gap-2.5 mb-2.5">
+              <span
+                style={{
+                  width: 8,
+                  height: 8,
+                  borderRadius: "50%",
+                  background: ORANGE,
+                  flexShrink: 0,
+                }}
+              />
+              <h2
+                style={{
+                  fontFamily: "'Sora',sans-serif",
+                  fontSize: 15,
+                  fontWeight: 800,
+                  color: TH,
+                  margin: 0,
+                }}
+              >
+                Mentoring Learning
+              </h2>
+            </div>
+            <p
+              style={{
+                fontSize: 13.5,
+                color: TB,
+                lineHeight: 1.7,
+                margin: 0,
+              }}
+            >
+              Explore how experience can support another person&rsquo;s development. Access resources on mentoring relationships, knowledge sharing, professional boundaries, and effective mentoring conversations.
+            </p>
+          </div>
+        </div>
+
         {/* ── TABS + SEARCH ── */}
         <div className="tabs-row">
           <div className="tabs-bar">

@@ -22,11 +22,18 @@ const ExplorePrograms = () => {
 
             // wait for DOM + tab render
             setTimeout(() => {
+                if (location.state?.scrollToId) {
+                    const targetEl = document.getElementById(location.state.scrollToId);
+                    if (targetEl) {
+                        targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
+                        return;
+                    }
+                }
                 programsRef.current?.scrollIntoView({
                     behavior: "smooth",
                     block: "start",
                 });
-            }, 200);
+            }, 220);
         }
     }, [location.state]);
     const programsRef = useRef(null);

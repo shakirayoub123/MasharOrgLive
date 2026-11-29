@@ -131,14 +131,54 @@ function ViewModal({ alumnus, loading, onClose, onEdit }) {
                                 </div>
                             </div>
                         </div>
-                        <div className="px-8 py-6">
+                        <div className="px-8 py-6 max-h-[60vh] overflow-y-auto">
                             <div className="grid grid-cols-2 gap-4">
                                 <DetailCard icon={<BookOpen size={16} className="text-indigo-500" />}   label="Course"            value={alumnus.course || "—"}  bg="bg-indigo-50" />
-                                <DetailCard icon={<Calendar size={16} className="text-violet-500" />}   label="Completion Year"   value={alumnus.completion_year || "—"} bg="bg-violet-50" />
+                                <DetailCard icon={<Calendar size={16} className="text-violet-500" />}   label="Completion / Cohort" value={[alumnus.completion_year, alumnus.cohort].filter(Boolean).join(" · ") || "—"} bg="bg-violet-50" />
                                 <DetailCard icon={<GraduationCap size={16} className="text-sky-500" />} label="Completion Status" value={<Badge value={alumnus.completion_status} config={COMPLETION_CFG} />} bg="bg-sky-50" />
-                                <DetailCard icon={<Award size={16} className="text-emerald-500" />}     label="Account Status"    value={<Badge value={alumnus.account_status} config={STATUS_CFG} />} bg="bg-emerald-50" />
+                                <DetailCard icon={<Award size={16} className="text-emerald-500" />}     label="Membership Status" value={<Badge value={alumnus.account_status} config={STATUS_CFG} />} bg="bg-emerald-50" />
+                                <DetailCard
+                                    icon={<Award size={16} className={alumnus.email_verified ? "text-emerald-500" : "text-amber-500"} />}
+                                    label="Email Verification"
+                                    value={alumnus.email_verified
+                                        ? `Verified${alumnus.email_verified_at ? ` (${new Date(alumnus.email_verified_at).toLocaleDateString()})` : ""}`
+                                        : "Unverified"}
+                                    bg={alumnus.email_verified ? "bg-emerald-50/70" : "bg-amber-50/70"}
+                                />
                                 <DetailCard icon={<MapPin size={16} className="text-rose-500" />}       label="Location"          value={[alumnus.city, alumnus.country].filter(Boolean).join(", ") || "—"} bg="bg-rose-50" />
                                 <DetailCard icon={<Clock size={16} className="text-amber-500" />}       label="Member Since"      value={new Date(alumnus.createdAt).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })} bg="bg-amber-50" />
+                                <DetailCard icon={<FileText size={16} className="text-slate-500" />}    label="Role & Organisation" value={[alumnus.current_role, alumnus.current_organisation].filter(Boolean).join(" at ") || "—"} bg="bg-slate-50" />
+                                <DetailCard icon={<FileText size={16} className="text-indigo-500" />}   label="Phone & Contact Pref" value={`${alumnus.phone || "—"} (${alumnus.contact_preference || "email"})`} bg="bg-indigo-50/60" />
+                                <DetailCard icon={<FileText size={16} className="text-sky-500" />}      label="Preferred Language" value={alumnus.preferred_language || "English"} bg="bg-sky-50/60" />
+                                <DetailCard icon={<FileText size={16} className="text-violet-500" />}   label="LinkedIn"          value={alumnus.linkedin || "—"} bg="bg-violet-50/60" />
+                                <DetailCard
+                                    icon={<FileText size={16} className="text-emerald-500" />}
+                                    label="Learning Interests"
+                                    value={alumnus.learning_interests?.length
+                                        ? `${alumnus.learning_interests.join(", ")}${alumnus.learning_interests_other ? ` (${alumnus.learning_interests_other})` : ""}`
+                                        : "—"}
+                                    bg="bg-emerald-50/60"
+                                />
+                                <DetailCard
+                                    icon={<FileText size={16} className="text-amber-500" />}
+                                    label="Contribution Interests"
+                                    value={alumnus.contribution_interests?.length ? alumnus.contribution_interests.join(", ") : "—"}
+                                    bg="bg-amber-50/60"
+                                />
+                                <div className="col-span-2 bg-slate-50 rounded-2xl p-4 border border-slate-100">
+                                    <div className="flex items-center gap-2 mb-2"><FileText size={14} className="text-slate-400" /><span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Guidelines &amp; Privacy Consents</span></div>
+                                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-700 font-semibold">
+                                        <div>
+                                            Guidelines:{" "}
+                                            {alumnus.community_guidelines?.accepted
+                                                ? `Accepted (${alumnus.community_guidelines.version || "v1.0"})${alumnus.community_guidelines.acceptedAt ? ` on ${new Date(alumnus.community_guidelines.acceptedAt).toLocaleDateString()}` : ""}`
+                                                : "Not recorded"}
+                                        </div>
+                                        <div>Directory Visibility: {alumnus.consents?.directory_visibility ? "Yes" : "No"}</div>
+                                        <div>Profile Publication: {alumnus.consents?.profile_publication ? "Yes" : "No"}</div>
+                                        <div>Communication Updates: {alumnus.consents?.communication_updates ? "Yes" : "No"}</div>
+                                    </div>
+                                </div>
                                 {alumnus.bio && (
                                     <div className="col-span-2 bg-slate-50 rounded-2xl p-4 border border-slate-100">
                                         <div className="flex items-center gap-2 mb-2"><FileText size={14} className="text-slate-400" /><span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Bio</span></div>
@@ -457,7 +497,26 @@ export default function AlumniList() {
                                         </span>
                                 </td>
                                 <td className="px-6 py-4">
-                                    <ActionMenu onView={() => handleView(a._id)} onDelete={() => handleDelete(a._id, a.full_name)} />
+                                    <div className="flex items-center justify-end gap-2">
+                                        <button
+                                            type="button"
+                                            title="View Details"
+                                            aria-label="View Details"
+                                            onClick={e => { e.stopPropagation(); handleView(a._id); }}
+                                            className="w-8 h-8 flex items-center justify-center rounded-xl bg-indigo-50 text-indigo-600 hover:bg-indigo-600 hover:text-white transition-all"
+                                        >
+                                            <Eye size={15} />
+                                        </button>
+                                        <button
+                                            type="button"
+                                            title="Delete Member"
+                                            aria-label="Delete Member"
+                                            onClick={e => { e.stopPropagation(); handleDelete(a._id, a.full_name); }}
+                                            className="w-8 h-8 flex items-center justify-center rounded-xl bg-rose-50 text-rose-500 hover:bg-rose-600 hover:text-white transition-all"
+                                        >
+                                            <Trash2 size={15} />
+                                        </button>
+                                    </div>
                                 </td>
                             </tr>
                         ))}

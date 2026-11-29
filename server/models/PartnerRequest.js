@@ -4,9 +4,9 @@ const partnerRequestSchema = new mongoose.Schema(
     {
         inquiryType: { type: String, enum: ["partner", "join-team", "mentor", "both"], default: "partner" },
         firstName: { type: String, required: true, trim: true },
-        lastName: { type: String, required: true, trim: true },
+        lastName: { type: String, trim: true, default: "" },
         email: { type: String, required: true, trim: true, lowercase: true },
-        phone: { type: String, required: true, trim: true },
+        phone: { type: String, trim: true, default: "" },
         company: { type: String, trim: true, default: "" },
         jobTitle: { type: String, trim: true, default: "" },
         website: { type: String, trim: true, default: "" },

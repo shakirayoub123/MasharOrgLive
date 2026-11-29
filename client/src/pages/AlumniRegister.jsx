@@ -14,7 +14,25 @@ const PROGRAMS = [
     { value: "Other", label: "Other (specify)" },
 ];
 
-const YEARS = ["2025","2024","2023","2022","2021","2020","Earlier"];
+const YEARS = ["2025", "2024", "2023", "2022", "2021", "2020", "Earlier", "Not sure"];
+const PREFERRED_LANGUAGES = ["English", "Arabic"];
+const CONTACT_PREFERENCES = [
+    { value: "email", label: "Email" },
+    { value: "phone", label: "Phone" },
+    { value: "whatsapp", label: "WhatsApp" },
+];
+const LEARNING_INTERESTS = [
+    { value: "coaching", label: "Coaching" },
+    { value: "mentoring", label: "Mentoring" },
+    { value: "leadership", label: "Leadership" },
+    { value: "other", label: "Other" },
+];
+const CONTRIBUTION_INTERESTS = [
+    { value: "speaker", label: "Speaker" },
+    { value: "article", label: "Article" },
+    { value: "peer discussion", label: "Peer discussion" },
+];
+const COMMUNITY_GUIDELINES_VERSION = "v1.0";
 
 const STATUSES = [
     { value: "graduate",    label: "Program Graduate" },
@@ -33,13 +51,25 @@ export default function AlumniRegister() {
         full_name: "",
         email: "",
         phone: "",
+        contact_preference: "email",
         country: "",
+        city: "",
+        current_role: "",
+        current_organisation: "",
+        preferred_language: "",
         program: "",        // FIX: was missing, needed for needsSpecify check
         course: "",         // used only when needsSpecify is true
         completion_year: "",
+        cohort: "",
         completion_status: "",
+        learning_interests: [],
+        learning_interests_other: "",
+        contribution_interests: [],
         certificate: null,
         agreed: false,
+        directory_visibility: false,
+        communication_updates: false,
+        profile_publication: false,
         website: "",
         captchaAnswer: "",
     });
@@ -137,18 +167,37 @@ export default function AlumniRegister() {
         handleFile(e.dataTransfer.files[0]);
     };
 
+    const toggleArrayField = (field, value) => {
+        setFormData((prev) => {
+            const current = Array.isArray(prev[field]) ? prev[field] : [];
+            const exists = current.includes(value);
+            return {
+                ...prev,
+                [field]: exists ? current.filter((v) => v !== value) : [...current, value],
+            };
+        });
+    };
+
     const handleSubmit = async (e) => {
         e.preventDefault();
-        if (!formData.agreed) {
-            setError("Please confirm you agree to Mashar's professional and ethical standards.");
+        if (!formData.preferred_language) {
+            setError("Please select your preferred language (Arabic or English).");
             return;
         }
-        
+        if (!formData.completion_year && !formData.cohort.trim()) {
+            setError("Please select a completion year (or 'Not sure') or enter your cohort.");
+            return;
+        }
+        if (!formData.agreed) {
+            setError("Please accept the Community Guidelines to continue.");
+            return;
+        }
+
         if (emailError) {
             setError("Please fix the errors in the email field.");
             return;
         }
-        
+
         if (captchaState !== "verified") {
             setCaptchaError(true);
             setCaptchaState("idle");
@@ -171,10 +220,26 @@ export default function AlumniRegister() {
                 full_name: formData.full_name,
                 email: formData.email,
                 phone: formData.phone,
+                contact_preference: formData.contact_preference,
                 country: formData.country,
+                city: formData.city,
+                current_role: formData.current_role,
+                current_organisation: formData.current_organisation,
+                preferred_language: formData.preferred_language,
                 course,
-                completion_year: formData.completion_year,
+                completion_year: formData.completion_year || "Not sure",
+                cohort: formData.cohort,
                 completion_status: formData.completion_status,
+                learning_interests: formData.learning_interests,
+                learning_interests_other: formData.learning_interests_other,
+                contribution_interests: formData.contribution_interests,
+                community_guidelines_accepted: formData.agreed,
+                community_guidelines_version: COMMUNITY_GUIDELINES_VERSION,
+                consents: {
+                    directory_visibility: formData.directory_visibility,
+                    communication_updates: formData.communication_updates,
+                    profile_publication: formData.profile_publication,
+                },
                 website: formData.website,
             });
 
@@ -208,8 +273,10 @@ export default function AlumniRegister() {
                             </div>
                             <h2 className="font-poppins text-[22px] font-semibold text-[#0F1C80] mb-3">Thank You!</h2>
                             <p className="font-poppins text-[15px] text-gray-600 leading-relaxed mb-8">
-                                Your application has been submitted successfully. You'll receive an email once your account has been{" "}
-                                <strong className="text-[#0F1C80]">approved by the admin</strong>.
+                                Your application has been submitted! We&apos;ve sent a{" "}
+                                <strong className="text-[#0F1C80]">verification link</strong> to your email address.
+                                Please verify your email while our team checks your program records and reviews your{" "}
+                                <strong className="text-[#0F1C80]">membership approval</strong>.
                             </p>
                             <Link
                                 to="/"
@@ -297,48 +364,157 @@ export default function AlumniRegister() {
                                     </div>
                                 </div>
 
-                                <div className="mb-5">
-                                    <label className={labelClass}>
-                                        Phone Number <span className="text-[#F39300]">*</span>
-                                    </label>
-                                    <input
-                                        type="tel"
-                                        name="phone"
-                                        placeholder="e.g. +971501234567"
-                                        value={formData.phone}
-                                        onChange={handleChange}
-                                        required
-                                        className={inputClass}
-                                    />
+                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-5">
+                                    <div>
+                                        <label className={labelClass}>
+                                            Phone or WhatsApp{" "}
+                                            <span className="normal-case font-normal text-gray-400">(Optional)</span>
+                                        </label>
+                                        <input
+                                            type="tel"
+                                            name="phone"
+                                            placeholder="e.g. +971501234567"
+                                            value={formData.phone}
+                                            onChange={handleChange}
+                                            className={inputClass}
+                                        />
+                                    </div>
+                                    <div>
+                                        <label className={labelClass}>
+                                            Preferred Contact Method{" "}
+                                            <span className="normal-case font-normal text-gray-400">(Private)</span>
+                                        </label>
+                                        <select
+                                            name="contact_preference"
+                                            value={formData.contact_preference}
+                                            onChange={handleChange}
+                                            className={inputClass}
+                                        >
+                                            {CONTACT_PREFERENCES.map((cp) => (
+                                                <option key={cp.value} value={cp.value}>
+                                                    {cp.label}
+                                                </option>
+                                            ))}
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-5">
+                                    <div>
+                                        <label className={labelClass}>
+                                            Country{" "}
+                                            <span className="normal-case font-normal text-gray-400">(Optional)</span>
+                                        </label>
+                                        <Select
+                                            options={countries}
+                                            value={countries.find(c => c.label === formData.country) || null}
+                                            onChange={(selected) =>
+                                                setFormData(prev => ({ ...prev, country: selected?.label || "" }))
+                                            }
+                                            formatOptionLabel={formatOptionLabel}
+                                            placeholder="Select your country"
+                                            isClearable
+                                            isSearchable
+                                            maxMenuHeight={220}
+                                            menuPlacement="auto"
+                                            styles={{
+                                                control: (base, state) => ({
+                                                    ...base,
+                                                    height: "52px",
+                                                    borderRadius: "12px",
+                                                    border: state.isFocused ? "2px solid #0F1C80" : "2px solid #e5e7eb",
+                                                    boxShadow: "none",
+                                                }),
+                                                menu: (base) => ({ ...base, borderRadius: "12px", overflow: "hidden" }),
+                                                menuList: (base) => ({ ...base, maxHeight: 220 }),
+                                            }}
+                                        />
+                                    </div>
+                                    <div>
+                                        <label className={labelClass}>
+                                            City{" "}
+                                            <span className="normal-case font-normal text-gray-400">(Optional)</span>
+                                        </label>
+                                        <input
+                                            type="text"
+                                            name="city"
+                                            placeholder="e.g. Dubai"
+                                            value={formData.city}
+                                            onChange={handleChange}
+                                            className={inputClass}
+                                        />
+                                    </div>
+                                </div>
+
+                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-5">
+                                    <div>
+                                        <label className={labelClass}>
+                                            Current Role{" "}
+                                            <span className="normal-case font-normal text-gray-400">(Optional)</span>
+                                        </label>
+                                        <input
+                                            type="text"
+                                            name="current_role"
+                                            placeholder="e.g. Executive Coach"
+                                            value={formData.current_role}
+                                            onChange={handleChange}
+                                            className={inputClass}
+                                        />
+                                    </div>
+                                    <div>
+                                        <label className={labelClass}>
+                                            Current Organisation{" "}
+                                            <span className="normal-case font-normal text-gray-400">(Optional)</span>
+                                        </label>
+                                        <input
+                                            type="text"
+                                            name="current_organisation"
+                                            placeholder="e.g. Organisation or Independent"
+                                            value={formData.current_organisation}
+                                            onChange={handleChange}
+                                            className={inputClass}
+                                        />
+                                    </div>
                                 </div>
 
                                 <div>
                                     <label className={labelClass}>
-                                        Country <span className="text-[#F39300]">*</span>
+                                        Preferred Language <span className="text-[#F39300]">*</span>{" "}
+                                        <span className="normal-case font-normal text-gray-400">(Private)</span>
                                     </label>
-                                    <Select
-                                        options={countries}
-                                        value={countries.find(c => c.label === formData.country) || null}
-                                        onChange={(selected) =>
-                                            setFormData(prev => ({ ...prev, country: selected?.label || "" }))
-                                        }
-                                        formatOptionLabel={formatOptionLabel}
-                                        placeholder="Select your country"
-                                        isSearchable
-                                        maxMenuHeight={220}
-                                        menuPlacement="auto"
-                                        styles={{
-                                            control: (base, state) => ({
-                                                ...base,
-                                                height: "52px",
-                                                borderRadius: "12px",
-                                                border: state.isFocused ? "2px solid #0F1C80" : "2px solid #e5e7eb",
-                                                boxShadow: "none",
-                                            }),
-                                            menu: (base) => ({ ...base, borderRadius: "12px", overflow: "hidden" }),
-                                            menuList: (base) => ({ ...base, maxHeight: 220 }),
-                                        }}
-                                    />
+                                    <div className="grid grid-cols-2 gap-3 mt-1">
+                                        {PREFERRED_LANGUAGES.map((lang) => (
+                                            <label
+                                                key={lang}
+                                                className={`flex items-center gap-3 px-4 py-3.5 border-2 rounded-xl cursor-pointer transition font-poppins text-[14px] select-none ${
+                                                    formData.preferred_language === lang
+                                                        ? "border-[#0F1C80] bg-blue-50 text-[#0F1C80] font-semibold"
+                                                        : "border-gray-200 bg-gray-50 text-gray-600 hover:border-gray-300"
+                                                }`}
+                                            >
+                                                <input
+                                                    type="radio"
+                                                    name="preferred_language"
+                                                    value={lang}
+                                                    checked={formData.preferred_language === lang}
+                                                    onChange={handleChange}
+                                                    className="hidden"
+                                                />
+                                                <span
+                                                    className={`w-4 h-4 rounded-full border-2 flex items-center justify-center flex-shrink-0 transition ${
+                                                        formData.preferred_language === lang
+                                                            ? "border-[#F39300] bg-[#F39300]"
+                                                            : "border-gray-400"
+                                                    }`}
+                                                >
+                                                    {formData.preferred_language === lang && (
+                                                        <span className="w-1.5 h-1.5 bg-white rounded-full block" />
+                                                    )}
+                                                </span>
+                                                {lang}
+                                            </label>
+                                        ))}
+                                    </div>
                                 </div>
                             </div>
 
@@ -370,19 +546,33 @@ export default function AlumniRegister() {
                                     </div>
                                     <div>
                                         <label className={labelClass}>
-                                            Year of Completion <span className="text-[#F39300]">*</span>
+                                            Completion Year <span className="text-[#F39300]">*</span>
                                         </label>
                                         <select
                                             name="completion_year"
                                             value={formData.completion_year}
                                             onChange={handleChange}
-                                            required
                                             className={inputClass}
                                         >
-                                            <option value="">Select year</option>
+                                            <option value="">Select year (or Not sure)</option>
                                             {YEARS.map((y) => <option key={y} value={y}>{y}</option>)}
                                         </select>
                                     </div>
+                                </div>
+
+                                <div className="mb-5">
+                                    <label className={labelClass}>
+                                        Cohort{" "}
+                                        <span className="normal-case font-normal text-gray-400">(Optional — if known)</span>
+                                    </label>
+                                    <input
+                                        type="text"
+                                        name="cohort"
+                                        placeholder="e.g. Spring 2024 / Cohort 12"
+                                        value={formData.cohort}
+                                        onChange={handleChange}
+                                        className={inputClass}
+                                    />
                                 </div>
 
                                 {needsSpecify && (
@@ -491,31 +681,209 @@ export default function AlumniRegister() {
                                 </div>
                             </div>
 
-                            {/* ── Agreement checkbox ── */}
-                            <label className="flex items-start gap-3 p-4 bg-gray-50 rounded-xl cursor-pointer border-2 border-transparent hover:border-gray-200 transition">
-                                <input
-                                    type="checkbox"
-                                    name="agreed"
-                                    checked={formData.agreed}
-                                    onChange={handleChange}
-                                    className="hidden"
-                                />
-                                <span
-                                    className={`w-5 h-5 rounded-md border-2 flex items-center justify-center flex-shrink-0 mt-0.5 transition ${
-                                        formData.agreed ? "bg-[#F39300] border-[#F39300]" : "border-gray-300 bg-white"
-                                    }`}
-                                >
-                                    {formData.agreed && (
-                                        <svg className="w-3 h-3 text-white" fill="none" stroke="currentColor" strokeWidth="3" viewBox="0 0 24 24">
-                                            <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-                                        </svg>
+                            {/* ── Section 4: Interests & Contributions (Optional) ── */}
+                            <div>
+                                <div className="flex items-center gap-2 mb-4">
+                                    <span className="w-1 h-4 rounded-full bg-[#F39300]" />
+                                    <p className="font-poppins text-[11px] font-semibold tracking-widest uppercase text-[#0F1C80]">
+                                        Interests &amp; Engagement{" "}
+                                        <span className="normal-case font-normal text-gray-400 tracking-normal">(Optional &amp; Private)</span>
+                                    </p>
+                                </div>
+
+                                <div className="mb-5">
+                                    <label className={labelClass}>
+                                        Learning Interests
+                                    </label>
+                                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-1">
+                                        {LEARNING_INTERESTS.map((item) => {
+                                            const checked = formData.learning_interests.includes(item.value);
+                                            return (
+                                                <button
+                                                    type="button"
+                                                    key={item.value}
+                                                    onClick={() => toggleArrayField("learning_interests", item.value)}
+                                                    className={`flex items-center gap-2.5 px-3.5 py-3 border-2 rounded-xl cursor-pointer transition font-poppins text-[13px] select-none text-left ${
+                                                        checked
+                                                            ? "border-[#0F1C80] bg-blue-50 text-[#0F1C80] font-semibold"
+                                                            : "border-gray-200 bg-gray-50 text-gray-600 hover:border-gray-300"
+                                                    }`}
+                                                >
+                                                    <span
+                                                        className={`w-4 h-4 rounded border-2 flex items-center justify-center flex-shrink-0 transition ${
+                                                            checked ? "bg-[#F39300] border-[#F39300]" : "border-gray-400 bg-white"
+                                                        }`}
+                                                    >
+                                                        {checked && (
+                                                            <svg className="w-2.5 h-2.5 text-white" fill="none" stroke="currentColor" strokeWidth="3" viewBox="0 0 24 24">
+                                                                <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                                                            </svg>
+                                                        )}
+                                                    </span>
+                                                    {item.label}
+                                                </button>
+                                            );
+                                        })}
+                                    </div>
+                                    {formData.learning_interests.includes("other") && (
+                                        <input
+                                            type="text"
+                                            name="learning_interests_other"
+                                            placeholder="Please specify other learning interest"
+                                            value={formData.learning_interests_other}
+                                            onChange={handleChange}
+                                            className={`${inputClass} mt-3`}
+                                        />
                                     )}
-                                </span>
-                                <span className="font-poppins text-[14px] text-gray-600 leading-relaxed">
-                                    I confirm that I have completed the selected Mashar program and agree to uphold Mashar's{" "}
-                                    <strong className="text-[#0F1C80]">professional and ethical standards</strong>.
-                                </span>
-                            </label>
+                                </div>
+
+                                <div>
+                                    <label className={labelClass}>
+                                        Contribution Interests
+                                    </label>
+                                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-1">
+                                        {CONTRIBUTION_INTERESTS.map((item) => {
+                                            const checked = formData.contribution_interests.includes(item.value);
+                                            return (
+                                                <button
+                                                    type="button"
+                                                    key={item.value}
+                                                    onClick={() => toggleArrayField("contribution_interests", item.value)}
+                                                    className={`flex items-center gap-2.5 px-3.5 py-3 border-2 rounded-xl cursor-pointer transition font-poppins text-[13px] select-none text-left ${
+                                                        checked
+                                                            ? "border-[#0F1C80] bg-blue-50 text-[#0F1C80] font-semibold"
+                                                            : "border-gray-200 bg-gray-50 text-gray-600 hover:border-gray-300"
+                                                    }`}
+                                                >
+                                                    <span
+                                                        className={`w-4 h-4 rounded border-2 flex items-center justify-center flex-shrink-0 transition ${
+                                                            checked ? "bg-[#F39300] border-[#F39300]" : "border-gray-400 bg-white"
+                                                        }`}
+                                                    >
+                                                        {checked && (
+                                                            <svg className="w-2.5 h-2.5 text-white" fill="none" stroke="currentColor" strokeWidth="3" viewBox="0 0 24 24">
+                                                                <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                                                            </svg>
+                                                        )}
+                                                    </span>
+                                                    {item.label}
+                                                </button>
+                                            );
+                                        })}
+                                    </div>
+                                </div>
+                            </div>
+
+                            {/* ── Section 5: Community Guidelines & Consent Choices ── */}
+                            <div className="space-y-3">
+                                <div className="flex items-center gap-2 mb-2">
+                                    <span className="w-1 h-4 rounded-full bg-[#F39300]" />
+                                    <p className="font-poppins text-[11px] font-semibold tracking-widest uppercase text-[#0F1C80]">
+                                        Community Guidelines &amp; Privacy Choices
+                                    </p>
+                                </div>
+
+                                {/* Required Community Guidelines */}
+                                <label className="flex items-start gap-3 p-4 bg-gray-50 rounded-xl cursor-pointer border-2 border-gray-200 hover:border-[#0F1C80]/40 transition">
+                                    <input
+                                        type="checkbox"
+                                        name="agreed"
+                                        checked={formData.agreed}
+                                        onChange={handleChange}
+                                        className="hidden"
+                                    />
+                                    <span
+                                        className={`w-5 h-5 rounded-md border-2 flex items-center justify-center flex-shrink-0 mt-0.5 transition ${
+                                            formData.agreed ? "bg-[#F39300] border-[#F39300]" : "border-gray-300 bg-white"
+                                        }`}
+                                    >
+                                        {formData.agreed && (
+                                            <svg className="w-3 h-3 text-white" fill="none" stroke="currentColor" strokeWidth="3" viewBox="0 0 24 24">
+                                                <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                                            </svg>
+                                        )}
+                                    </span>
+                                    <span className="font-poppins text-[14px] text-gray-600 leading-relaxed">
+                                        I confirm that I have completed the selected Mashar program and accept the{" "}
+                                        <strong className="text-[#0F1C80]">Mashar Alumni Community Guidelines ({COMMUNITY_GUIDELINES_VERSION})</strong>{" "}
+                                        and professional &amp; ethical standards. <span className="text-[#F39300] font-semibold">*</span>
+                                    </span>
+                                </label>
+
+                                {/* Separate Unchecked Consent Options */}
+                                <label className="flex items-start gap-3 p-3.5 bg-white rounded-xl cursor-pointer border border-gray-200 hover:border-gray-300 transition">
+                                    <input
+                                        type="checkbox"
+                                        name="directory_visibility"
+                                        checked={formData.directory_visibility}
+                                        onChange={handleChange}
+                                        className="hidden"
+                                    />
+                                    <span
+                                        className={`w-5 h-5 rounded-md border-2 flex items-center justify-center flex-shrink-0 mt-0.5 transition ${
+                                            formData.directory_visibility ? "bg-[#0F1C80] border-[#0F1C80]" : "border-gray-300 bg-white"
+                                        }`}
+                                    >
+                                        {formData.directory_visibility && (
+                                            <svg className="w-3 h-3 text-white" fill="none" stroke="currentColor" strokeWidth="3" viewBox="0 0 24 24">
+                                                <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                                            </svg>
+                                        )}
+                                    </span>
+                                    <span className="font-poppins text-[13px] text-gray-600 leading-relaxed">
+                                        Include my name and selected profile details in the{" "}
+                                        <strong className="text-[#0F1C80]">Mashar Alumni Directory</strong> (optional).
+                                    </span>
+                                </label>
+
+                                <label className="flex items-start gap-3 p-3.5 bg-white rounded-xl cursor-pointer border border-gray-200 hover:border-gray-300 transition">
+                                    <input
+                                        type="checkbox"
+                                        name="profile_publication"
+                                        checked={formData.profile_publication}
+                                        onChange={handleChange}
+                                        className="hidden"
+                                    />
+                                    <span
+                                        className={`w-5 h-5 rounded-md border-2 flex items-center justify-center flex-shrink-0 mt-0.5 transition ${
+                                            formData.profile_publication ? "bg-[#0F1C80] border-[#0F1C80]" : "border-gray-300 bg-white"
+                                        }`}
+                                    >
+                                        {formData.profile_publication && (
+                                            <svg className="w-3 h-3 text-white" fill="none" stroke="currentColor" strokeWidth="3" viewBox="0 0 24 24">
+                                                <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                                            </svg>
+                                        )}
+                                    </span>
+                                    <span className="font-poppins text-[13px] text-gray-600 leading-relaxed">
+                                        Allow publishing my biography, photo, and LinkedIn profile in alumni features or directory (optional).
+                                    </span>
+                                </label>
+
+                                <label className="flex items-start gap-3 p-3.5 bg-white rounded-xl cursor-pointer border border-gray-200 hover:border-gray-300 transition">
+                                    <input
+                                        type="checkbox"
+                                        name="communication_updates"
+                                        checked={formData.communication_updates}
+                                        onChange={handleChange}
+                                        className="hidden"
+                                    />
+                                    <span
+                                        className={`w-5 h-5 rounded-md border-2 flex items-center justify-center flex-shrink-0 mt-0.5 transition ${
+                                            formData.communication_updates ? "bg-[#0F1C80] border-[#0F1C80]" : "border-gray-300 bg-white"
+                                        }`}
+                                    >
+                                        {formData.communication_updates && (
+                                            <svg className="w-3 h-3 text-white" fill="none" stroke="currentColor" strokeWidth="3" viewBox="0 0 24 24">
+                                                <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                                            </svg>
+                                        )}
+                                    </span>
+                                    <span className="font-poppins text-[13px] text-gray-600 leading-relaxed">
+                                        Send me Mashar alumni updates, events, and community communications (optional).
+                                    </span>
+                                </label>
+                            </div>
 
                             <p className="font-poppins text-[15px] text-gray-500 text-center">
                                 Already have an account?{" "}

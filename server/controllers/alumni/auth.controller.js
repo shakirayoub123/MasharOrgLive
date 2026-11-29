@@ -45,7 +45,28 @@ class AuthController extends BaseController {
 
     register = async (req, res) => {
         try {
-            let { full_name, email, phone, country, course, completion_year, completion_status, website } = req.body;
+            let {
+                full_name,
+                email,
+                phone,
+                contact_preference,
+                country,
+                city,
+                course,
+                completion_year,
+                cohort,
+                completion_status,
+                current_role,
+                current_organisation,
+                preferred_language,
+                learning_interests,
+                learning_interests_other,
+                contribution_interests,
+                community_guidelines_accepted,
+                community_guidelines_version,
+                consents,
+                website,
+            } = req.body;
 
             // 1. Honeypot Check
             if (website) {
@@ -55,6 +76,18 @@ class AuthController extends BaseController {
 
             if (!full_name || !email) {
                 return this.error(res, "Name and email are required", 400);
+            }
+            if (!course) {
+                return this.error(res, "Mashar program completed is required", 400);
+            }
+            if (!completion_year && !cohort) {
+                return this.error(res, "Completion year or cohort is required", 400);
+            }
+            if (!preferred_language || !["Arabic", "English"].includes(preferred_language)) {
+                return this.error(res, "Preferred language (Arabic or English) is required", 400);
+            }
+            if (!community_guidelines_accepted) {
+                return this.error(res, "You must accept the Community Guidelines", 400);
             }
 
             email = email.toLowerCase().trim();
@@ -84,14 +117,51 @@ class AuthController extends BaseController {
                 return this.error(res, "Email already registered", 400);
             }
 
+            const now = new Date();
+            const safeLearningInterests = Array.isArray(learning_interests) ? learning_interests : [];
+            const safeContributionInterests = Array.isArray(contribution_interests) ? contribution_interests : [];
+            const emailVerificationToken = generateRandomString(40, "vfy_");
+
             await Alumni.create({
-                full_name, email, phone, country, course, completion_year, completion_status,
-                account_status: "pending", remember_token: generateRandomString(37, "_k3d_"),
+                full_name: full_name.trim(),
+                email,
+                phone: phone ? String(phone).trim() : "",
+                contact_preference: ["email", "phone", "whatsapp"].includes(contact_preference) ? contact_preference : "email",
+                country: country ? String(country).trim() : "",
+                city: city ? String(city).trim() : "",
+                course: String(course).trim(),
+                completion_year: completion_year ? String(completion_year).trim() : "Not sure",
+                cohort: cohort ? String(cohort).trim() : "",
+                completion_status: completion_status ? String(completion_status).trim() : "",
+                current_role: current_role ? String(current_role).trim() : "",
+                current_organisation: current_organisation ? String(current_organisation).trim() : "",
+                preferred_language,
+                learning_interests: safeLearningInterests,
+                learning_interests_other: learning_interests_other ? String(learning_interests_other).trim() : "",
+                contribution_interests: safeContributionInterests,
+                community_guidelines: {
+                    accepted: true,
+                    acceptedAt: now,
+                    version: community_guidelines_version || "v1.0",
+                },
+                consents: {
+                    directory_visibility: Boolean(consents?.directory_visibility),
+                    communication_updates: Boolean(consents?.communication_updates),
+                    profile_publication: Boolean(consents?.profile_publication),
+                    recordedAt: now,
+                },
+                account_status: "pending",
+                email_verified: false,
+                email_verification_token: emailVerificationToken,
+                remember_token: generateRandomString(37, "_k3d_"),
             });
 
-            this.dispatchNotifications(full_name, email, phone);
+            const baseUrl = (req.get("origin") || process.env.APP_URL || process.env.RENDER_EXTERNAL_URL || `${req.protocol}://${req.get("host")}`).replace(/\/$/, "");
+            const verifyUrl = `${baseUrl}/verify-email?token=${emailVerificationToken}`;
 
-            return this.success(res, "Registration submitted successfully! You will receive an email once approved.", {});
+            this.dispatchNotifications(full_name, email, phone, verifyUrl);
+
+            return this.success(res, "Registration submitted! Please check your email to verify your address while an admin reviews your membership.", {});
 
         } catch (error) {
             if (error.name === "ValidationError") {
@@ -107,12 +177,12 @@ class AuthController extends BaseController {
         }
     };
 
-    dispatchNotifications(name, email, phone) {
+    dispatchNotifications(name, email, phone, verifyUrl = "") {
         mailer.emit("sendEmail", {
             to: email,
-            subject: "Your Mashar Alumni Application Has Been Received",
+            subject: "Verify Your Email – Mashar Alumni Application Received",
             templateName: "alumni_ack",
-            data: { full_name: name },
+            data: { full_name: name, verify_url: verifyUrl },
         });
 
         const { getAdminEmails } = require("../../helpers");
@@ -129,6 +199,71 @@ class AuthController extends BaseController {
         });
     }
 
+    verifyEmail = async (req, res) => {
+        try {
+            const { token } = req.params;
+            if (!token) {
+                return this.error(res, "Verification token is required", 400);
+            }
+
+            const alumni = await Alumni.findOne({ email_verification_token: token });
+            if (!alumni) {
+                return this.error(res, "Invalid or expired verification link.", 400);
+            }
+
+            if (!alumni.email_verified) {
+                alumni.email_verified = true;
+                alumni.email_verified_at = new Date();
+                alumni.email_verification_token = "";
+                await alumni.save();
+            }
+
+            return this.success(res, "Email verified successfully! Your membership approval is reviewed separately by Mashar.", {
+                email_verified: true,
+                account_status: alumni.account_status,
+            });
+        } catch (error) {
+            console.error("Verify email error:", error);
+            return this.error(res, "Failed to verify email", 500);
+        }
+    };
+
+    resendVerification = async (req, res) => {
+        try {
+            const { email } = req.body;
+            if (!email) {
+                return this.error(res, "Email address is required", 400);
+            }
+
+            const alumni = await Alumni.findOne({ email: email.toLowerCase().trim() });
+            if (!alumni) {
+                return this.error(res, "No alumni account found with this email", 404);
+            }
+            if (alumni.email_verified) {
+                return this.success(res, "Your email address is already verified.", { email_verified: true });
+            }
+
+            const token = alumni.email_verification_token || generateRandomString(40, "vfy_");
+            alumni.email_verification_token = token;
+            await alumni.save();
+
+            const baseUrl = (req.get("origin") || process.env.APP_URL || process.env.RENDER_EXTERNAL_URL || `${req.protocol}://${req.get("host")}`).replace(/\/$/, "");
+            const verifyUrl = `${baseUrl}/verify-email?token=${token}`;
+
+            mailer.emit("sendEmail", {
+                to: alumni.email,
+                subject: "Verify Your Email – Mashar Alumni Network",
+                templateName: "alumni_ack",
+                data: { full_name: alumni.full_name, verify_url: verifyUrl },
+            });
+
+            return this.success(res, "Verification email resent! Please check your inbox.", {});
+        } catch (error) {
+            console.error("Resend verification error:", error);
+            return this.error(res, "Failed to resend verification email", 500);
+        }
+    };
+
     login = async (req, res) => {
         try {
             const { email, password } = req.body;
@@ -137,9 +272,13 @@ class AuthController extends BaseController {
                 return this.error(res, "Please provide email and password");
             }
 
-            const alumni = await Alumni.findOne({ email });
+            const alumni = await Alumni.findOne({ email: email.toLowerCase().trim() });
 
             if (!alumni) return this.error(res, "Invalid email or password");
+
+            if (alumni.email_verified === false && alumni.email_verification_token) {
+                return this.error(res, "Please verify your email address before signing in. Check your inbox for the verification link.", 403);
+            }
 
             if (alumni.account_status === "pending") {
                 return this.error(res, "Your account approval is pending yet. Please wait for admin confirmation.");
@@ -190,8 +329,11 @@ class AuthController extends BaseController {
             const alumniId = req.user._id || req.user.id;
 
             const {
-                full_name, email, bio, city, country, phone,
-                course, completion_year, languages, remove_avatar,
+                full_name, email, bio, linkedin, city, country, phone, contact_preference,
+                current_role, current_organisation, preferred_language,
+                course, completion_year, cohort, languages,
+                learning_interests, learning_interests_other, contribution_interests,
+                consents, remove_avatar,
             } = req.body;
 
             if (!full_name || !email) {
@@ -230,12 +372,34 @@ class AuthController extends BaseController {
             }
             // ────────────────────────────────────────────────────────────────
 
-            // Parse languages — frontend sends JSON.stringify(array)
-            let parsedLanguages = [];
-            try {
-                parsedLanguages = languages ? JSON.parse(languages) : [];
-            } catch {
-                parsedLanguages = Array.isArray(languages) ? languages : [];
+            const parseArrayField = (val) => {
+                if (!val) return [];
+                if (Array.isArray(val)) return val;
+                try {
+                    const parsed = JSON.parse(val);
+                    return Array.isArray(parsed) ? parsed : [];
+                } catch {
+                    return [];
+                }
+            };
+
+            const parsedLanguages = parseArrayField(languages);
+            const parsedLearningInterests = parseArrayField(learning_interests);
+            const parsedContributionInterests = parseArrayField(contribution_interests);
+
+            let parsedConsents = existingAlumni.consents || {};
+            if (consents !== undefined) {
+                try {
+                    const rawConsents = typeof consents === "string" ? JSON.parse(consents) : consents;
+                    parsedConsents = {
+                        directory_visibility: Boolean(rawConsents?.directory_visibility),
+                        communication_updates: Boolean(rawConsents?.communication_updates),
+                        profile_publication: Boolean(rawConsents?.profile_publication),
+                        recordedAt: new Date(),
+                    };
+                } catch {
+                    // keep existing consents if malformed
+                }
             }
 
             const updatedAlumni = await Alumni.findByIdAndUpdate(
@@ -244,12 +408,26 @@ class AuthController extends BaseController {
                     full_name: full_name.trim(),
                     email: email.toLowerCase().trim(),
                     bio: bio || "",
+                    linkedin: linkedin || "",
                     city: city || "",
                     phone: phone || "",
+                    contact_preference: ["email", "phone", "whatsapp"].includes(contact_preference)
+                        ? contact_preference
+                        : existingAlumni.contact_preference || "email",
                     country: country || "",
+                    current_role: current_role || "",
+                    current_organisation: current_organisation || "",
+                    preferred_language: ["Arabic", "English"].includes(preferred_language)
+                        ? preferred_language
+                        : existingAlumni.preferred_language || "English",
                     course: course || "",
                     completion_year: completion_year || "",
+                    cohort: cohort || "",
                     languages: parsedLanguages,
+                    learning_interests: learning_interests !== undefined ? parsedLearningInterests : existingAlumni.learning_interests,
+                    learning_interests_other: learning_interests_other !== undefined ? (learning_interests_other || "") : existingAlumni.learning_interests_other,
+                    contribution_interests: contribution_interests !== undefined ? parsedContributionInterests : existingAlumni.contribution_interests,
+                    consents: parsedConsents,
                     ...avatarUpdate,          // only set if avatar changed
                 },
                 { new: true, runValidators: true }

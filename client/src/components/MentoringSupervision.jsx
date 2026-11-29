@@ -6,6 +6,7 @@ import group1851 from "../assets/GroupBG.png";
 import React, { useState } from "react";
 import DiscoveryModal from "../Models/DiscoveryModal.jsx";
 import CurvedLine from "../assets/CurvedLine.png";
+import masharCalendarPdf from "../assets/MasharCalendar2026.pdf";
 
 const openCalendly = () => {
     window.open(
@@ -161,6 +162,65 @@ const MentoringSupervision = () => {
                                     className="!px-6 w-fit max-w-full"
                                     onClick={() => setOpenModal(true)}
                                 />
+                            </div>
+                        </div>
+                    </div>
+
+                    {/* ================= EXECUTIVE & LEADERSHIP MENTORING ================= */}
+                    <div id="executive-mentoring" className="mt-12 scroll-mt-28">
+                        <div className="bg-[#f2f2f2] rounded-[22px] p-8 sm:p-[36px] flex flex-col justify-between transition-all duration-300 hover:-translate-y-2 hover:shadow-[0px_18px_50px_rgba(0,0,0,0.12)]">
+                            <div>
+                                <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+                                    <span className="text-[#f39300] font-poppins font-semibold text-[13px] tracking-wide uppercase">
+                                        Specialised Program &middot; Succession Planning
+                                    </span>
+                                    <span className="text-[#0f1c80] font-semibold text-[14px]">
+                                        1-on-1 Confidential Mentoring
+                                    </span>
+                                </div>
+
+                                <h4 className="text-[22px] sm:text-[26px] font-bold text-black mb-3">
+                                    Executive &amp; Leadership Mentoring
+                                </h4>
+
+                                <p className="text-[#0f1c80] font-semibold text-[15px] sm:text-[16px] mb-4">
+                                    Prepare your next leaders before they step into the role.
+                                </p>
+
+                                <p className="text-gray-700 leading-[26px] mb-6 max-w-4xl">
+                                    Mashar matches potential successors and newly appointed leaders with experienced mentors. In confidential one-to-one sessions, participants work through real leadership decisions, build judgment, and draw on experience that could otherwise be lost during a transition.
+                                </p>
+
+                                <ul className="space-y-3 mb-8 text-[15px] text-gray-700">
+                                    <li className="flex gap-3">
+                                        <span className="text-[#0f1c80] font-bold">✓</span>
+                                        <span>
+                                            <strong className="text-[#0f1c80]">Format:</strong> Typically six months, with one or two sessions per month. The schedule can be tailored to your organization&rsquo;s priorities.
+                                        </span>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <div className="flex flex-wrap items-center gap-5 pt-2">
+                                <ArrowButton
+                                    text="Discuss a Mentoring Pilot"
+                                    textSize={window.innerWidth < 640 ? "12px" : "16px"}
+                                    className="!px-6 w-fit max-w-full"
+                                    onClick={() => setOpenModal(true)}
+                                />
+
+                                <a
+                                    href={masharCalendarPdf}
+                                    download="Mashar Training Program Calendar 2026-2027.pdf"
+                                    className="inline-flex items-center gap-2 font-poppins font-semibold text-[14px] sm:text-[15px] text-[#0f1c80] hover:text-[#f39300] underline underline-offset-4 transition-colors"
+                                >
+                                    <span>Download the Program Brochure</span>
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                                        <polyline points="7 10 12 15 17 10" />
+                                        <line x1="12" y1="15" x2="12" y2="3" />
+                                    </svg>
+                                </a>
                             </div>
                         </div>
                     </div>
