@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import teamMashar from "../assets/LeadershipHubHero.jpeg";
+import executiveMentoringImg from "../assets/NewCourse.png";
 import WhyMashar from "../assets/FinalPrograms.jpeg";
 import whyMasharCircle from "../assets/why-mashar-circle.svg";
 import TestimonialsSlider from "../components/TestimonialsSlider";
@@ -14,7 +15,6 @@ import { useLocation } from "react-router-dom";
 import SEO from "../components/SEO";
 import ArrowButton from "../components/Arrowbutton";
 import DiscoveryModal from "../Models/DiscoveryModal.jsx";
-import masharCalendarPdf from "../assets/MasharCalendar2026.pdf";
 
 const ExplorePrograms = () => {
     const [activeTab, setActiveTab] = useState("training");
@@ -68,13 +68,31 @@ const ExplorePrograms = () => {
             {/* ================= EXECUTIVE & LEADERSHIP MENTORING SECTION ================= */}
             <section id="executive-mentoring" className="w-full bg-white py-16 sm:py-20 scroll-mt-24">
                 <div className="max-w-[1200px] mx-auto px-5 sm:px-6 lg:px-0">
+                    {/* Section Intro */}
+                    <div className="text-center max-w-2xl mx-auto mb-12">
+                        <h2 className="font-spartan font-medium text-[34px] sm:text-[42px] md:text-[48px] leading-[1.15] text-black">
+                            <span>Our Newest </span>
+                            <span className="text-[#F39300]">Programs</span>
+                        </h2>
+                        <div className="flex justify-center mt-2 mb-5">
+                            <img
+                                src={curvedLine}
+                                alt="curve"
+                                className="w-[180px] sm:w-[220px] xl:h-[15px]"
+                            />
+                        </div>
+                        <p className="font-poppins text-[15px] sm:text-[16px] text-gray-600 leading-relaxed">
+                            Discover our latest development programs, designed to address the evolving needs of leaders and organizations.
+                        </p>
+                    </div>
+
                     <div className="grid grid-cols-1 lg:grid-cols-2 lg:gap-16 items-center">
 
                         {/* Image */}
                         <div className="flex justify-center">
                             <div className="w-full max-w-[440px] aspect-[440/450] rounded-[24px] overflow-hidden shrink-0">
                                 <img
-                                    src={teamMashar}
+                                    src={executiveMentoringImg}
                                     alt="Executive & Leadership Mentoring"
                                     className="w-full h-full object-cover object-center"
                                 />
@@ -84,25 +102,15 @@ const ExplorePrograms = () => {
                         {/* Text */}
                         <div className="max-w-[560px] mt-8 lg:mt-0">
                             <div className="flex flex-wrap items-center gap-3 mb-4">
-                                <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#F39300] text-white text-[11px] font-bold uppercase tracking-wider">
-                                    New
-                                </span>
-                                <span className="text-[#F39300] font-poppins font-semibold text-[13px] tracking-wide uppercase">
-                                    Specialised Program &middot; Succession Planning
+                                <span className="text-[#F39300] font-poppins font-bold text-[13px] tracking-wide uppercase">
+                                    NEW PROGRAM &middot; SUCCESSION PLANNING
                                 </span>
                             </div>
 
-                            <h2 className="font-spartan font-medium leading-[1.15] text-[clamp(30px,4.2vw,44px)] mb-5">
+                            <h3 className="font-spartan font-medium leading-[1.15] text-[clamp(30px,4.2vw,44px)] mb-5">
                                 <span className="text-black">Executive &amp; Leadership </span>
-                                <span className="relative inline-block text-[#F39300]">
-                                    Mentoring
-                                    <img
-                                        src={curvedLine}
-                                        alt="curve"
-                                        className="absolute left-1/2 -translate-x-1/2 -bottom-3 sm:-bottom-4 xl:h-[15px] w-[180px] sm:w-[220px]"
-                                    />
-                                </span>
-                            </h2>
+                                <span className="text-[#F39300]">Mentoring</span>
+                            </h3>
 
                             <p className="font-poppins font-semibold text-[15px] sm:text-[16px] text-[#0f1c80] mb-4">
                                 Prepare your next leaders before they step into the role.
@@ -112,20 +120,14 @@ const ExplorePrograms = () => {
                                 Mashar matches potential successors and newly appointed leaders with experienced mentors. In confidential one-to-one sessions, participants work through real leadership decisions, build judgment, and draw on experience that could otherwise be lost during a transition.
                             </p>
 
-                            <ul className="space-y-2.5 mb-7 text-[14.5px] font-poppins text-[#222]">
-                                <li className="flex gap-2.5">
-                                    <span className="text-[#0f1c80] font-bold">✓</span>
-                                    <span>
-                                        <strong className="text-[#0f1c80]">Format:</strong> Typically six months, with one or two sessions per month. The schedule can be tailored to your organization&rsquo;s priorities.
-                                    </span>
-                                </li>
-                                <li className="flex gap-2.5">
-                                    <span className="text-[#0f1c80] font-bold">✓</span>
-                                    <span>
-                                        <strong className="text-[#0f1c80]">Delivery:</strong> 1-on-1 Confidential Mentoring
-                                    </span>
-                                </li>
-                            </ul>
+                            <div className="mb-7">
+                                <h4 className="font-poppins font-bold text-[15px] text-[#0f1c80] mb-1.5">
+                                    Program Format
+                                </h4>
+                                <p className="font-poppins text-[14.5px] leading-[1.75] text-[#222]">
+                                    Typically, six months, with one or two sessions per month. The schedule can be tailored to your organization&rsquo;s priorities.
+                                </p>
+                            </div>
 
                             <div className="flex flex-wrap items-center gap-5">
                                 <ArrowButton
@@ -134,19 +136,6 @@ const ExplorePrograms = () => {
                                     className="!px-6 w-fit max-w-full"
                                     onClick={() => setOpenModal(true)}
                                 />
-
-                                <a
-                                    href={masharCalendarPdf}
-                                    download="Mashar Training Program Calendar 2026-2027.pdf"
-                                    className="inline-flex items-center gap-2 font-poppins font-semibold text-[14px] sm:text-[15px] text-[#0f1c80] hover:text-[#f39300] underline underline-offset-4 transition-colors"
-                                >
-                                    <span>Download the Program Brochure</span>
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                                        <polyline points="7 10 12 15 17 10" />
-                                        <line x1="12" y1="15" x2="12" y2="3" />
-                                    </svg>
-                                </a>
                             </div>
                         </div>
 

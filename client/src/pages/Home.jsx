@@ -383,8 +383,14 @@ const Home = () => {
                 <NewsletterPopup isOpen={showPopup} onClose={handleClosePopup} />
             )}
             {/* ══ HERO SECTION ══ */}
-            <section className="relative bg-white pt-4 sm:pt-6 md:pt-8 lg:pt-10 pb-8 sm:pb-10 overflow-hidden">
-                <div className="max-w-[1380px] mx-auto px-6 md:px-10 lg:px-16">
+            <section
+                className="relative pt-4 sm:pt-6 md:pt-8 lg:pt-10 pb-10 sm:pb-12 overflow-hidden"
+                style={{
+                    background: "linear-gradient(135deg, #EEF1FF 0%, #F9FAFF 45%, #FFFDF8 70%, #FFF4E2 100%)",
+                }}
+            >
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-white to-transparent" />
+                <div className="relative max-w-[1380px] mx-auto px-6 md:px-10 lg:px-16">
                     {/* Top Hero Row */}
                     <div className="grid grid-cols-1 lg:grid-cols-[1.15fr_1fr] gap-8 lg:gap-12 items-center">
                         {/* LEFT CONTENT */}
@@ -400,11 +406,11 @@ const Home = () => {
                                 <span className="text-[#f39300] lg:whitespace-nowrap">built for our region</span>
                             </h1>
 
-                            <p className="mt-5 md:mt-6 font-poppins text-[16px] sm:text-[18px] lg:text-[19px] leading-[1.7] text-gray-600 max-w-[580px] mx-auto lg:mx-0">
-                                Our bilingual programs help leaders navigate change with confidence and build teams that adapt.
+                            <p className="mt-5 md:mt-6 font-poppins text-[14px] sm:text-[15px] leading-[1.7] text-gray-600 max-w-[540px] mx-auto lg:mx-0">
+                                Our bilingual internationally accredited coaching and mentoring programs help leaders navigate change with confidence and build teams that adapt.
                             </p>
 
-                            <div className="mt-6 flex justify-center lg:justify-start">
+                            <div className="mt-5 flex justify-center lg:justify-start">
                                 <button
                                     type="button"
                                     onClick={() => {
@@ -412,9 +418,9 @@ const Home = () => {
                                             state: { targetTab: "mentoring", scrollToId: "executive-mentoring" },
                                         });
                                     }}
-                                    className="group inline-flex items-center gap-2 text-left font-poppins text-[14px] sm:text-[15.5px] text-gray-600 hover:text-[#222b60] transition-colors cursor-pointer"
+                                    className="group inline-flex items-center gap-2 text-left font-poppins text-[14px] sm:text-[15px] text-gray-600 hover:text-[#222b60] transition-colors cursor-pointer"
                                 >
-                                    <span className="font-bold text-[#222b60]">New at Mashar</span>
+                                    <span className="font-normal text-[#222b60]">New at Mashar</span>
                                     <span className="text-[#f39300] font-bold">&middot;</span>
                                     <span className="group-hover:underline">Executive Mentoring for Succession Planning</span>
                                     <span className="text-[#f39300] font-semibold group-hover:translate-x-1 transition-transform">&rarr;</span>
