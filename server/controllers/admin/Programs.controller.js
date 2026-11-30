@@ -55,7 +55,13 @@ exports.getAllPrograms = async (req, res) => {
  */
 exports.createProgram = async (req, res) => {
     try {
-        const { icon = "📁", label, visibility = "public" } = req.body;
+        const {
+            icon = "📁",
+            label,
+            category = "",
+            categoryDescription = "",
+            visibility = "public",
+        } = req.body;
         if (!label?.trim()) {
             return res.status(400).json({ success: false, message: "Program label is required." });
         }
@@ -63,6 +69,8 @@ exports.createProgram = async (req, res) => {
         const program = await Program.create({
             icon: icon.trim(),
             label: label.trim(),
+            category: category ? String(category).trim() : "",
+            categoryDescription: categoryDescription ? String(categoryDescription).trim() : "",
             visibility: isPriv ? "private" : "public",
             isPublic: !isPriv,
         });
@@ -90,12 +98,14 @@ exports.createProgram = async (req, res) => {
  */
 exports.updateProgram = async (req, res) => {
     try {
-        const { icon, label, visibility, isPublic } = req.body;
+        const { icon, label, category, categoryDescription, visibility, isPublic } = req.body;
         const program = await Program.findById(req.params.programId);
         if (!program) return res.status(404).json({ success: false, message: "Program not found." });
 
         if (icon !== undefined) program.icon = icon.trim();
         if (label !== undefined) program.label = label.trim();
+        if (category !== undefined) program.category = String(category).trim();
+        if (categoryDescription !== undefined) program.categoryDescription = String(categoryDescription).trim();
 
         let newVis = program.visibility || "public";
         let newPub = program.isPublic !== undefined ? program.isPublic : true;

@@ -12,9 +12,13 @@ import CustomSolutions from "../components/CustomSolutions.jsx";
 import curvedLine from "../assets/CurvedLine.png";
 import { useLocation } from "react-router-dom";
 import SEO from "../components/SEO";
+import ArrowButton from "../components/Arrowbutton";
+import DiscoveryModal from "../Models/DiscoveryModal.jsx";
+import masharCalendarPdf from "../assets/MasharCalendar2026.pdf";
 
 const ExplorePrograms = () => {
     const [activeTab, setActiveTab] = useState("training");
+    const [openModal, setOpenModal] = useState(false);
     const location = useLocation();
     useEffect(() => {
         if (location.state?.targetTab) {
@@ -61,9 +65,8 @@ const ExplorePrograms = () => {
                 </div>
             </header>
 
-            {/* ================= CONFIDENCE / IMPACT SECTION ================= */}
-            {/* ================= CONFIDENCE / IMPACT SECTION ================= */}
-            <section className="w-full bg-white py-16 sm:py-20">
+            {/* ================= EXECUTIVE & LEADERSHIP MENTORING SECTION ================= */}
+            <section id="executive-mentoring" className="w-full bg-white py-16 sm:py-20 scroll-mt-24">
                 <div className="max-w-[1200px] mx-auto px-5 sm:px-6 lg:px-0">
                     <div className="grid grid-cols-1 lg:grid-cols-2 lg:gap-16 items-center">
 
@@ -72,7 +75,7 @@ const ExplorePrograms = () => {
                             <div className="w-full max-w-[440px] aspect-[440/450] rounded-[24px] overflow-hidden shrink-0">
                                 <img
                                     src={teamMashar}
-                                    alt="Leadership discussion"
+                                    alt="Executive & Leadership Mentoring"
                                     className="w-full h-full object-cover object-center"
                                 />
                             </div>
@@ -80,14 +83,19 @@ const ExplorePrograms = () => {
 
                         {/* Text */}
                         <div className="max-w-[560px] mt-8 lg:mt-0">
-                            <h2 className="font-spartan font-medium leading-[1.15] text-[clamp(30px,4.5vw,48px)] mb-8">
-                                <span className="text-black">Lead with </span>
-                                <span className="text-[#1A2A8A]">Confidence.</span>
-                                <br />
-                                <span className="text-[#1A2A8A]">Create Lasting </span>
+                            <div className="flex flex-wrap items-center gap-3 mb-4">
+                                <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#F39300] text-white text-[11px] font-bold uppercase tracking-wider">
+                                    New
+                                </span>
+                                <span className="text-[#F39300] font-poppins font-semibold text-[13px] tracking-wide uppercase">
+                                    Specialised Program &middot; Succession Planning
+                                </span>
+                            </div>
+
+                            <h2 className="font-spartan font-medium leading-[1.15] text-[clamp(30px,4.2vw,44px)] mb-5">
+                                <span className="text-black">Executive &amp; Leadership </span>
                                 <span className="relative inline-block text-[#F39300]">
-                                    Impact
-                                    {/* Curved underline */}
+                                    Mentoring
                                     <img
                                         src={curvedLine}
                                         alt="curve"
@@ -96,22 +104,60 @@ const ExplorePrograms = () => {
                                 </span>
                             </h2>
 
-                            <p className="font-poppins text-[15px] sm:text-[15px] leading-[1.85] tracking-[0.025em] text-[#222] mb-6">
-                                At Mashar, we don&apos;t believe in off the shelf solutions. Every program is
-                                co created around people, culture, and purpose blending science,
-                                cultural insight, and real world application to spark lasting change.
+                            <p className="font-poppins font-semibold text-[15px] sm:text-[16px] text-[#0f1c80] mb-4">
+                                Prepare your next leaders before they step into the role.
                             </p>
 
-                            <p className="font-poppins text-[15px] sm:text-[15px] leading-[1.85] tracking-[0.025em] text-[#222]">
-                                Whether you&apos;re looking for leadership coaching, team alignment, or
-                                high impact training, our programs meet you where you are and take you
-                                where you want to grow.
+                            <p className="font-poppins text-[15px] leading-[1.85] tracking-[0.02em] text-[#222] mb-5">
+                                Mashar matches potential successors and newly appointed leaders with experienced mentors. In confidential one-to-one sessions, participants work through real leadership decisions, build judgment, and draw on experience that could otherwise be lost during a transition.
                             </p>
+
+                            <ul className="space-y-2.5 mb-7 text-[14.5px] font-poppins text-[#222]">
+                                <li className="flex gap-2.5">
+                                    <span className="text-[#0f1c80] font-bold">✓</span>
+                                    <span>
+                                        <strong className="text-[#0f1c80]">Format:</strong> Typically six months, with one or two sessions per month. The schedule can be tailored to your organization&rsquo;s priorities.
+                                    </span>
+                                </li>
+                                <li className="flex gap-2.5">
+                                    <span className="text-[#0f1c80] font-bold">✓</span>
+                                    <span>
+                                        <strong className="text-[#0f1c80]">Delivery:</strong> 1-on-1 Confidential Mentoring
+                                    </span>
+                                </li>
+                            </ul>
+
+                            <div className="flex flex-wrap items-center gap-5">
+                                <ArrowButton
+                                    text="Discuss a Mentoring Pilot"
+                                    textSize="15px"
+                                    className="!px-6 w-fit max-w-full"
+                                    onClick={() => setOpenModal(true)}
+                                />
+
+                                <a
+                                    href={masharCalendarPdf}
+                                    download="Mashar Training Program Calendar 2026-2027.pdf"
+                                    className="inline-flex items-center gap-2 font-poppins font-semibold text-[14px] sm:text-[15px] text-[#0f1c80] hover:text-[#f39300] underline underline-offset-4 transition-colors"
+                                >
+                                    <span>Download the Program Brochure</span>
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                                        <polyline points="7 10 12 15 17 10" />
+                                        <line x1="12" y1="15" x2="12" y2="3" />
+                                    </svg>
+                                </a>
+                            </div>
                         </div>
 
                     </div>
                 </div>
             </section>
+
+            <DiscoveryModal
+                isOpen={openModal}
+                onClose={() => setOpenModal(false)}
+            />
 
             {/* ================= TABS ================= */}
             <section ref={programsRef} className="relative bg-[#F2F2F2] pt-8 pb-28">

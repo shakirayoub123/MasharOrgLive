@@ -389,22 +389,22 @@ const Home = () => {
                     <div className="grid grid-cols-1 lg:grid-cols-[1.15fr_1fr] gap-8 lg:gap-12 items-center">
                         {/* LEFT CONTENT */}
                         <div className="text-center lg:text-left">
-                            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FFF9EB] border border-[#f39300]/30 text-[#222b60] font-poppins text-[12px] sm:text-[13px] font-medium tracking-wide mb-4 sm:mb-5">
-                                <span className="w-1.5 h-1.5 rounded-full bg-[#f39300]" />
+                            <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full border border-[#f39300]/30 text-[#222b60] font-poppins text-[13px] sm:text-[14px] font-medium tracking-wide mb-6 sm:mb-7">
+                                <span className="w-2 h-2 rounded-full bg-[#f39300]" />
                                 <span>17+ years of experience</span>
                             </div>
 
-                            <h1 className="font-spartan font-bold tracking-tight leading-[1.12] text-[34px] sm:text-[44px] md:text-[50px] lg:text-[54px] text-[#222b60]">
-                                <span>Leadership development</span>
+                            <h1 className="font-spartan font-bold tracking-tight leading-[1.1] text-[34px] sm:text-[44px] md:text-[48px] lg:text-[48px] xl:text-[55px] text-[#222b60]">
+                                <span className="lg:whitespace-nowrap">Leadership development</span>
                                 <br />
-                                <span className="text-[#f39300]">built for our region</span>
+                                <span className="text-[#f39300] lg:whitespace-nowrap">built for our region</span>
                             </h1>
 
-                            <p className="mt-4 md:mt-5 font-poppins text-[15px] sm:text-[16px] leading-[1.7] text-gray-600 max-w-[520px] mx-auto lg:mx-0">
+                            <p className="mt-5 md:mt-6 font-poppins text-[16px] sm:text-[18px] lg:text-[19px] leading-[1.7] text-gray-600 max-w-[580px] mx-auto lg:mx-0">
                                 Our bilingual programs help leaders navigate change with confidence and build teams that adapt.
                             </p>
 
-                            <div className="mt-5 flex justify-center lg:justify-start">
+                            <div className="mt-6 flex justify-center lg:justify-start">
                                 <button
                                     type="button"
                                     onClick={() => {
@@ -412,7 +412,7 @@ const Home = () => {
                                             state: { targetTab: "mentoring", scrollToId: "executive-mentoring" },
                                         });
                                     }}
-                                    className="group inline-flex items-center gap-2 text-left font-poppins text-[13px] sm:text-[14px] text-gray-600 hover:text-[#222b60] transition-colors cursor-pointer"
+                                    className="group inline-flex items-center gap-2 text-left font-poppins text-[14px] sm:text-[15.5px] text-gray-600 hover:text-[#222b60] transition-colors cursor-pointer"
                                 >
                                     <span className="font-bold text-[#222b60]">New at Mashar</span>
                                     <span className="text-[#f39300] font-bold">&middot;</span>
@@ -421,11 +421,11 @@ const Home = () => {
                                 </button>
                             </div>
 
-                            <div className="mt-6 md:mt-7 flex flex-wrap items-center justify-center lg:justify-start gap-3.5">
+                            <div className="mt-7 md:mt-9 flex flex-wrap items-center justify-center lg:justify-start gap-4">
                                 <button
                                     type="button"
                                     onClick={() => setOpenCalendarModal(true)}
-                                    className="flex items-center justify-center gap-2 bg-[#f39300] border-2 border-[#f39300] hover:bg-[#d97f00] hover:border-[#d97f00] transition-colors duration-200 text-white font-poppins font-semibold text-[14px] sm:text-[15px] px-6 sm:px-7 py-3 rounded-full shadow-sm whitespace-nowrap cursor-pointer hover:shadow-md"
+                                    className="flex items-center justify-center gap-2.5 bg-[#f39300] border-2 border-[#f39300] hover:bg-[#d97f00] hover:border-[#d97f00] transition-colors duration-200 text-white font-poppins font-semibold text-[15px] sm:text-[16px] px-7 sm:px-8 py-3.5 rounded-full shadow-sm whitespace-nowrap cursor-pointer hover:shadow-md"
                                 >
                                     <span>View Training Calendar</span>
                                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
@@ -438,7 +438,7 @@ const Home = () => {
                                 <button
                                     type="button"
                                     onClick={openCalendly}
-                                    className="flex items-center justify-center gap-2 bg-white border-2 border-[#1e2554] hover:bg-[#1e2554] hover:text-white transition-colors duration-200 text-[#1e2554] font-poppins font-semibold text-[14px] sm:text-[15px] px-6 sm:px-7 py-3 rounded-full whitespace-nowrap cursor-pointer"
+                                    className="flex items-center justify-center gap-2.5 bg-white border-2 border-[#1e2554] hover:bg-[#1e2554] hover:text-white transition-colors duration-200 text-[#1e2554] font-poppins font-semibold text-[15px] sm:text-[16px] px-7 sm:px-8 py-3.5 rounded-full whitespace-nowrap cursor-pointer"
                                 >
                                     <span>Talk to a Leadership Advisor</span>
                                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M12 5l7 7-7 7" /></svg>
@@ -547,6 +547,7 @@ const Home = () => {
                         {[
                             {
                                 label: "Succession Planning",
+                                isNew: true,
                                 targetTab: "mentoring",
                                 scrollToId: "executive-mentoring",
                                 icon: (
@@ -603,7 +604,14 @@ const Home = () => {
                                 className="group bg-white border border-gray-200 hover:bg-[#FFF9EB] hover:border-[#f39300] rounded-2xl px-4 py-3.5 flex items-center justify-between gap-3 shadow-[0_2px_6px_rgba(0,0,0,0.03)] hover:shadow-md transition-all duration-200 text-left cursor-pointer"
                             >
                                 <span className="shrink-0 p-1 group-hover:scale-105 transition-transform">{item.icon}</span>
-                                <span className="font-poppins font-semibold text-[13px] sm:text-[14px] leading-snug text-[#222b60] flex-1">{item.label}</span>
+                                <span className="font-poppins font-semibold text-[13px] sm:text-[14px] leading-snug text-[#222b60] flex-1 flex items-center gap-2 flex-wrap">
+                                    <span>{item.label}</span>
+                                    {item.isNew && (
+                                        <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-[#f39300] text-white text-[10px] font-bold uppercase tracking-wider leading-none">
+                                            New
+                                        </span>
+                                    )}
+                                </span>
                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f39300" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="shrink-0 group-hover:translate-x-1 transition-transform">
                                     <path d="M5 12h14M12 5l7 7-7 7" />
                                 </svg>

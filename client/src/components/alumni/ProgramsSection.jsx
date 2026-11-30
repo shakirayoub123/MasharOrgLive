@@ -197,6 +197,13 @@ function LessonView({ lesson, allLessons, lessonIdx, completed, onComplete, onNa
     </div>);
 }
 
+const DEFAULT_CATEGORY_DESCRIPTIONS = {
+    "Coaching Learning":
+        "Develop your coaching practice through practical articles, reflective questions and selected learning resources. Explore approaches that support purposeful conversations and continued professional growth.",
+    "Mentoring Learning":
+        "Explore how experience can support another person's development. Access resources on mentoring relationships, knowledge sharing, professional boundaries, and effective mentoring conversations.",
+};
+
 /* ── Program Overview ───────────────────────────────────────────────────────── */
 function ProgramOverview({ program, completed, onSelectLesson, onBack }) {
     const [expandedMods, setExpanded] = useState({});
@@ -243,6 +250,39 @@ function ProgramOverview({ program, completed, onSelectLesson, onBack }) {
                 </button>
             </div>
         </div>
+
+        {/* Category / Learning Track Info (inside program) */}
+        {program.category && (() => {
+            const isMentoring = program.category.toLowerCase().includes("mentoring");
+            const accentColor = isMentoring ? ORANGE : NAVY;
+            const badgeBorder = isMentoring ? "#FDE2B8" : "#DDE0FF";
+            const catDesc = (program.categoryDescription || "").trim() || DEFAULT_CATEGORY_DESCRIPTIONS[program.category] || "";
+
+            return (
+                <div
+                    className="mb-6 rounded-2xl overflow-hidden flex shadow-[0_2px_10px_rgba(15,28,128,.05)]"
+                    style={{
+                        background: isMentoring
+                            ? "linear-gradient(135deg, #FFFFFF 0%, #FFF9F0 100%)"
+                            : "linear-gradient(135deg, #FFFFFF 0%, #F5F7FF 100%)",
+                        border: `1px solid ${badgeBorder}`,
+                    }}
+                >
+                    <div
+                        className="w-1.5 shrink-0"
+                        style={{ background: `linear-gradient(to bottom, ${accentColor}, ${isMentoring ? NAVY : ORANGE})` }}
+                    />
+                    <div className="flex-1 px-5 py-4">
+                        <h2 className="font-black text-[#0D1240] text-[16px] tracking-tight leading-snug mb-1">
+                            {program.category}
+                        </h2>
+                        {catDesc && (
+                            <p className="text-[13px] text-slate-600 leading-relaxed">{catDesc}</p>
+                        )}
+                    </div>
+                </div>
+            );
+        })()}
 
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_260px] gap-4 items-start">
             <div className="space-y-3">
@@ -323,9 +363,8 @@ function RequestAccessModal({ program, onClose, onRequest }) {
                     {isPending ? "⏳" : "🔒"}
                 </div>
                 <div>
-                    <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider mb-2 ${
-                        isPending ? "bg-amber-100 text-amber-800" : isRejected ? "bg-rose-100 text-rose-800" : "bg-indigo-100 text-indigo-800"
-                    }`}>
+                    <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider mb-2 ${isPending ? "bg-amber-100 text-amber-800" : isRejected ? "bg-rose-100 text-rose-800" : "bg-indigo-100 text-indigo-800"
+                        }`}>
                         {isPending ? "Request Pending Approval" : isRejected ? "Access Declined" : "Private Program"}
                     </span>
                     <h3 className="text-lg font-black text-[#0D1240]">{program.label}</h3>
@@ -334,8 +373,8 @@ function RequestAccessModal({ program, onClose, onRequest }) {
                     {isPending
                         ? "Your access request has been submitted to the Mashar administration team and is currently awaiting approval. You will receive a notification once access is granted."
                         : isRejected
-                        ? "Your previous access request was declined. If your circumstances have changed or you have enrolled recently, you may submit a request again."
-                        : "This program is private and requires administrator approval before you can access its modules, curriculum, and course materials."}
+                            ? "Your previous access request was declined. If your circumstances have changed or you have enrolled recently, you may submit a request again."
+                            : "This program is private and requires administrator approval before you can access its modules, curriculum, and course materials."}
                 </p>
                 <div className="pt-2 flex gap-3">
                     <button onClick={onClose}
@@ -363,6 +402,18 @@ function ProgramPicker({ programs, completed, onSelect, onRequestAccess }) {
     const totalSections = programs.reduce((a, p) =>
         a + (p.modules || []).reduce((b, m) => b + (m.sections || []).length, 0), 0);
     const donePct = totalLessons === 0 ? 0 : Math.round((completed.size / totalLessons) * 100);
+
+    const CATEGORY_ORDER = ["Coaching Learning", "Mentoring Learning"];
+    const sortedPrograms = [...programs].sort((a, b) => {
+        const ca = (a.category || "").trim();
+        const cb = (b.category || "").trim();
+        const ia = CATEGORY_ORDER.indexOf(ca);
+        const ib = CATEGORY_ORDER.indexOf(cb);
+        if (ia !== -1 && ib !== -1) return ia - ib;
+        if (ia !== -1) return -1;
+        if (ib !== -1) return 1;
+        return 0;
+    });
 
     return (<div style={{ animation: "cardIn .3s ease" }}>
 
@@ -395,7 +446,7 @@ function ProgramPicker({ programs, completed, onSelect, onRequestAccess }) {
                         <span className="text-[9px] font-black uppercase tracking-[1.2px]" style={{ color: NAVY }}>Alumni · Learning Portal</span>
                     </div>
 
-                    <h1 className="font-black text-[#0D1240] text-2xl leading-tight mb-1">My Programs 📚</h1>
+                    <h1 className="font-black text-[#0D1240] text-2xl leading-tight mb-1">My Learning 📚</h1>
                     <p className="text-sm text-gray-500 mb-5">Continue your learning journey or explore new programs below</p>
 
                     {/* Stats Row */}
@@ -432,9 +483,15 @@ function ProgramPicker({ programs, completed, onSelect, onRequestAccess }) {
             </div>
         </div>
 
-        {/* Program Cards — clean, no left border */}
+        {/* Program Cards — clean, no separate category section headers */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {programs.map((prog, pi) => {
+            {sortedPrograms.map((prog, pi) => {
+                const catName = (prog.category || "").trim();
+                const isMentoring = catName.toLowerCase().includes("mentoring");
+                const accentColor = isMentoring ? ORANGE : NAVY;
+                const badgeBg = isMentoring ? "#FFF4E0" : "#EEF0FF";
+                const badgeBorder = isMentoring ? "#FDE2B8" : "#DDE0FF";
+                const badgeText = isMentoring ? "#B45309" : NAVY;
                 const isLocked = prog.isLocked;
                 const isPending = prog.accessStatus === "pending";
                 const isRejected = prog.accessStatus === "rejected";
@@ -464,12 +521,22 @@ function ProgramPicker({ programs, completed, onSelect, onRequestAccess }) {
                                 )}
                             </div>
                             <div className="flex-1 min-w-0">
+                                {catName && (
+                                    <div className="mb-1.5">
+                                        <span
+                                            className="inline-flex items-center gap-1 text-[9.5px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full"
+                                            style={{ background: badgeBg, color: badgeText, border: `1px solid ${badgeBorder}` }}
+                                        >
+                                            <span className="w-1.5 h-1.5 rounded-full" style={{ background: accentColor }} />
+                                            {catName}
+                                        </span>
+                                    </div>
+                                )}
                                 <div className="flex items-center gap-2 flex-wrap mb-1">
                                     <p className="font-black text-[#0D1240] text-sm leading-snug">{prog.label}</p>
                                     {isLocked && (
-                                        <span className={`text-[9px] font-bold px-2 py-0.5 rounded-full flex items-center gap-1 shrink-0 ${
-                                            isPending ? "bg-amber-50 text-amber-700 border border-amber-200" : isRejected ? "bg-rose-50 text-rose-700 border border-rose-200" : "bg-slate-100 text-slate-700 border border-slate-200"
-                                        }`}>
+                                        <span className={`text-[9px] font-bold px-2 py-0.5 rounded-full flex items-center gap-1 shrink-0 ${isPending ? "bg-amber-50 text-amber-700 border border-amber-200" : isRejected ? "bg-rose-50 text-rose-700 border border-rose-200" : "bg-slate-100 text-slate-700 border border-slate-200"
+                                            }`}>
                                             {isPending ? "⏳ Pending" : isRejected ? "❌ Declined" : "🔒 Private"}
                                         </span>
                                     )}

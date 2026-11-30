@@ -100,27 +100,41 @@ const Footer = () => {
                     {/* COL 2 — Quick Links */}
                     <div>
                         <h3 className="text-[16px] sm:text-[17px] font-semibold mb-5 sm:mb-6">Quick Links</h3>
-                        <ul className="flex leading-[15px] flex-col gap-3 sm:gap-3.5">
-                            {[
-                                { label: "Home", to: "/" },
-                                { label: "Our Signature", to: "/ourSignature" },
-                                { label: "Programs", to: "/explorePrograms" },
-                                { label: "Leadership Hub", to: "/leadership-hub" },
-                                { label: "Let's Talk", to: "/lets-talk" },
-                                { label: "Become a Partner", to: "/become-partner" },
-                                { label: "Join Our Team", to: "/join-our-team" },
-                                { label: "Become a Mentor", to: "/become-a-mentor" },
-                            ].map((item, i) => (
-                                <li key={i}>
-                                    <Link
-                                        to={item.to}
-                                        className="text-[13px]  sm:text-[14px] opacity-70 hover:opacity-100 hover:text-secondary transition duration-300"
-                                    >
-                                        {item.label}
-                                    </Link>
-                                </li>
-                            ))}
-                        </ul>
+                        <div className="flex items-start gap-10 sm:gap-12">
+                            <ul className="flex flex-col gap-3 sm:gap-3.5 leading-[15px]">
+                                {[
+                                    { label: "Home", to: "/" },
+                                    { label: "Our Signature", to: "/ourSignature" },
+                                    { label: "Programs", to: "/explorePrograms" },
+                                    { label: "Leadership Hub", to: "/leadership-hub" },
+                                    { label: "Let's Talk", to: "/lets-talk" },
+                                ].map((item, i) => (
+                                    <li key={i}>
+                                        <Link
+                                            to={item.to}
+                                            className="text-[13px] sm:text-[14px] opacity-70 hover:opacity-100 hover:text-secondary transition duration-300 whitespace-nowrap"
+                                        >
+                                            {item.label}
+                                        </Link>
+                                    </li>
+                                ))}
+                            </ul>
+                            <ul className="flex flex-col gap-3 sm:gap-3.5 leading-[15px]">
+                                {[
+                                    { label: "Join Our Network", to: "/join-our-team" },
+                                    { label: "Become a Partner", to: "/become-partner" },
+                                ].map((item, i) => (
+                                    <li key={i}>
+                                        <Link
+                                            to={item.to}
+                                            className="text-[13px] sm:text-[14px] opacity-70 hover:opacity-100 hover:text-secondary transition duration-300 whitespace-nowrap"
+                                        >
+                                            {item.label}
+                                        </Link>
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
                     </div>
 
                     {/* COL 3 — Contact */}

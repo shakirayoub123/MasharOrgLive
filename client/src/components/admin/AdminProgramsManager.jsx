@@ -14,6 +14,13 @@ import { useAuth } from "../../context/AuthContext";
 const NAVY = "#0F1C80";
 const ORANGE = "#F38900";
 
+const PROGRAM_CATEGORY_PRESETS = {
+    "Coaching Learning":
+        "Develop your coaching practice through practical articles, reflective questions and selected learning resources. Explore approaches that support purposeful conversations and continued professional growth.",
+    "Mentoring Learning":
+        "Explore how experience can support another person's development. Access resources on mentoring relationships, knowledge sharing, professional boundaries, and effective mentoring conversations.",
+};
+
 const cardStyle = {
     background: "#FFFFFF",
     borderRadius: 16,
@@ -668,19 +675,103 @@ function ProgramsList({ programs, loading, api, onUpdate, onCreate, onDelete, ac
     const [newProgIcon, setNewProgIcon] = useState("📁");
     const [newProgLabel, setNewProgLabel] = useState("");
     const [newProgVisibility, setNewProgVisibility] = useState("public");
+    const [newProgCatMode, setNewProgCatMode] = useState("Coaching Learning");
+    const [newProgCustomCat, setNewProgCustomCat] = useState("");
+    const [newProgCatDesc, setNewProgCatDesc] = useState(PROGRAM_CATEGORY_PRESETS["Coaching Learning"]);
     const [creating, setCreating] = useState(false);
     const [expandedProg, setExpandedProg] = useState({});
     const [showNewMod, setShowNewMod] = useState({});
     const [newModLabels, setNewModLabels] = useState({});
     const [newModVisibilities, setNewModVisibilities] = useState({});
+    const [editingProgId, setEditingProgId] = useState(null);
+    const [editProgLabel, setEditProgLabel] = useState("");
+    const [editProgCatMode, setEditProgCatMode] = useState("Coaching Learning");
+    const [editProgCustomCat, setEditProgCustomCat] = useState("");
+    const [editProgCatDesc, setEditProgCatDesc] = useState("");
+    const [savingProg, setSavingProg] = useState(false);
+
+    function handleNewCatModeChange(mode) {
+        setNewProgCatMode(mode);
+        if (mode === "custom") {
+            setNewProgCatDesc("");
+        } else {
+            setNewProgCatDesc(PROGRAM_CATEGORY_PRESETS[mode] || "");
+        }
+    }
+
+    function handleEditCatModeChange(mode) {
+        setEditProgCatMode(mode);
+        if (mode === "custom") {
+            setEditProgCatDesc("");
+        } else {
+            setEditProgCatDesc(PROGRAM_CATEGORY_PRESETS[mode] || "");
+        }
+    }
+
+    function startEditProgram(e, prog) {
+        e.stopPropagation();
+        setEditingProgId(prog._id || prog.id);
+        setEditProgLabel(prog.label || "");
+        const cat = prog.category || "";
+        if (PROGRAM_CATEGORY_PRESETS[cat]) {
+            setEditProgCatMode(cat);
+            setEditProgCustomCat("");
+            setEditProgCatDesc(prog.categoryDescription || PROGRAM_CATEGORY_PRESETS[cat]);
+        } else if (cat) {
+            setEditProgCatMode("custom");
+            setEditProgCustomCat(cat);
+            setEditProgCatDesc(prog.categoryDescription || "");
+        } else {
+            setEditProgCatMode("Coaching Learning");
+            setEditProgCustomCat("");
+            setEditProgCatDesc(PROGRAM_CATEGORY_PRESETS["Coaching Learning"]);
+        }
+    }
+
+    async function saveEditProgram(e, prog) {
+        if (e) e.stopPropagation();
+        if (!editProgLabel.trim()) {
+            toast.error("Program name cannot be empty.");
+            return;
+        }
+        const finalCategory = editProgCatMode === "custom" ? editProgCustomCat.trim() : editProgCatMode;
+        if (!finalCategory) {
+            toast.error("Please enter a category name.");
+            return;
+        }
+        const pid = prog._id || prog.id;
+        setSavingProg(true);
+        try {
+            const payload = {
+                label: editProgLabel.trim(),
+                category: finalCategory,
+                categoryDescription: editProgCatDesc.trim(),
+            };
+            const r = await api.patch(`/admin/programs/${pid}`, payload);
+            onUpdate({ ...prog, ...(r.data?.data || {}), ...payload });
+            setEditingProgId(null);
+            toast.success("Program updated!");
+        } catch (err) {
+            toast.error(err?.response?.data?.message || "Failed to update program.");
+        } finally {
+            setSavingProg(false);
+        }
+    }
 
     async function createProgram() {
         if (!newProgLabel.trim()) return;
+        const finalCategory = newProgCatMode === "custom" ? newProgCustomCat.trim() : newProgCatMode;
+        if (!finalCategory) {
+            toast.error("Please enter a custom category name.");
+            return;
+        }
         setCreating(true);
         try {
             const r = await api.post("/admin/programs", {
                 icon: newProgIcon,
                 label: newProgLabel.trim(),
+                category: finalCategory,
+                categoryDescription: newProgCatDesc.trim(),
                 visibility: newProgVisibility,
             });
             onCreate({ ...r.data.data, modules: [] });
@@ -691,6 +782,9 @@ function ProgramsList({ programs, loading, api, onUpdate, onCreate, onDelete, ac
             setNewProgLabel("");
             setNewProgIcon("📁");
             setNewProgVisibility("public");
+            setNewProgCatMode("Coaching Learning");
+            setNewProgCustomCat("");
+            setNewProgCatDesc(PROGRAM_CATEGORY_PRESETS["Coaching Learning"]);
             setShowNewProg(false);
             setCreating(false);
         }
@@ -816,48 +910,129 @@ function ProgramsList({ programs, loading, api, onUpdate, onCreate, onDelete, ac
                                 {prog.icon}
                             </div>
                             <div className="flex-1 min-w-0">
-                                <div className="flex items-center gap-2 flex-wrap">
-                                    <p className="font-black text-[#0D1240] text-sm leading-snug">{prog.label}</p>
-                                    <button
-                                        type="button"
-                                        onClick={e => toggleVisibility(e, prog)}
-                                        title={`Click to switch to ${prog.visibility === "private" ? "Public" : "Private"}`}
-                                        className={`text-[9px] font-bold px-2 py-0.5 rounded-full flex items-center gap-1 transition-all ${
-                                            prog.visibility === "private"
-                                                ? "bg-amber-50 text-amber-700 border border-amber-200 hover:bg-amber-100"
-                                                : "bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100"
-                                        }`}
-                                    >
-                                        {prog.visibility === "private" ? <Lock size={10} /> : <Globe size={10} />}
-                                        {prog.visibility === "private" ? "Private" : "Public"}
-                                    </button>
-                                    {prog.visibility === "private" && (
+                                {editingProgId === pid ? (
+                                    <div className="space-y-2.5" onClick={e => e.stopPropagation()}>
+                                        <div className="flex items-center gap-2 flex-wrap">
+                                            <input
+                                                type="text"
+                                                value={editProgLabel}
+                                                onChange={e => setEditProgLabel(e.target.value)}
+                                                onKeyDown={e => {
+                                                    if (e.key === "Enter") saveEditProgram(e, prog);
+                                                    if (e.key === "Escape") { e.stopPropagation(); setEditingProgId(null); }
+                                                }}
+                                                autoFocus
+                                                placeholder="Program name..."
+                                                className="flex-1 min-w-[200px] px-3 py-1.5 text-sm font-bold text-[#0D1240] bg-white border border-indigo-300 rounded-xl focus:outline-none focus:border-[#0F1C80]"
+                                            />
+                                            <button
+                                                type="button"
+                                                onClick={e => saveEditProgram(e, prog)}
+                                                disabled={savingProg || !editProgLabel.trim()}
+                                                className="px-2.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white text-xs font-bold flex items-center gap-1 transition-all"
+                                                title="Save program"
+                                            >
+                                                <Check size={13} /> Save
+                                            </button>
+                                            <button
+                                                type="button"
+                                                onClick={e => { e.stopPropagation(); setEditingProgId(null); }}
+                                                className="px-2 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-bold flex items-center transition-all"
+                                                title="Cancel"
+                                            >
+                                                <X size={13} />
+                                            </button>
+                                        </div>
+                                        <div className="flex items-center gap-1.5 flex-wrap">
+                                            {["Coaching Learning", "Mentoring Learning", "custom"].map(mode => (
+                                                <button
+                                                    key={mode}
+                                                    type="button"
+                                                    onClick={() => handleEditCatModeChange(mode)}
+                                                    className={`px-2.5 py-1 rounded-lg text-[11px] font-bold border transition-all ${
+                                                        editProgCatMode === mode
+                                                            ? "bg-[#0F1C80] text-white border-[#0F1C80]"
+                                                            : "bg-white text-slate-600 border-slate-200 hover:border-indigo-300"
+                                                    }`}
+                                                >
+                                                    {mode === "custom" ? "+ Custom Category" : mode}
+                                                </button>
+                                            ))}
+                                        </div>
+                                        {editProgCatMode === "custom" && (
+                                            <input
+                                                type="text"
+                                                value={editProgCustomCat}
+                                                onChange={e => setEditProgCustomCat(e.target.value)}
+                                                placeholder="Custom category name…"
+                                                className="w-full px-3 py-1.5 text-xs font-semibold text-[#0D1240] bg-white border border-indigo-200 rounded-xl focus:outline-none focus:border-[#0F1C80]"
+                                            />
+                                        )}
+                                        <textarea
+                                            rows={2}
+                                            value={editProgCatDesc}
+                                            onChange={e => setEditProgCatDesc(e.target.value)}
+                                            placeholder="Category description shown to alumni…"
+                                            className="w-full px-3 py-1.5 text-xs text-slate-700 bg-white border border-indigo-200 rounded-xl focus:outline-none focus:border-[#0F1C80]"
+                                        />
+                                    </div>
+                                ) : (
+                                    <div className="flex items-center gap-2 flex-wrap">
+                                        <p className="font-black text-[#0D1240] text-sm leading-snug">{prog.label}</p>
+                                        {prog.category && (
+                                            <span className="text-[9px] font-bold px-2 py-0.5 rounded-full bg-indigo-50 text-[#0F1C80] border border-indigo-200">
+                                                {prog.category}
+                                            </span>
+                                        )}
                                         <button
                                             type="button"
-                                            onClick={e => {
-                                                e.stopPropagation();
-                                                onOpenRequestsModal(pid);
-                                            }}
-                                            className="text-[9px] font-bold px-2 py-0.5 rounded-full flex items-center gap-1 transition-all bg-white border border-slate-200 text-slate-700 hover:border-amber-400 hover:bg-amber-50"
-                                            title="View access requests for this program"
+                                            onClick={e => toggleVisibility(e, prog)}
+                                            title={`Click to switch to ${prog.visibility === "private" ? "Public" : "Private"}`}
+                                            className={`text-[9px] font-bold px-2 py-0.5 rounded-full flex items-center gap-1 transition-all ${
+                                                prog.visibility === "private"
+                                                    ? "bg-amber-50 text-amber-700 border border-amber-200 hover:bg-amber-100"
+                                                    : "bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100"
+                                            }`}
                                         >
-                                            <span>Requests</span>
-                                            {progPendingCount > 0 ? (
-                                                <span className="px-1.5 py-0.2 rounded-full text-[8px] font-black text-white" style={{ background: ORANGE }}>
-                                                    {progPendingCount}
-                                                </span>
-                                            ) : (
-                                                <span className="text-slate-400 font-normal">({progRequests.length})</span>
-                                            )}
+                                            {prog.visibility === "private" ? <Lock size={10} /> : <Globe size={10} />}
+                                            {prog.visibility === "private" ? "Private" : "Public"}
                                         </button>
-                                    )}
-                                </div>
+                                        {prog.visibility === "private" && (
+                                            <button
+                                                type="button"
+                                                onClick={e => {
+                                                    e.stopPropagation();
+                                                    onOpenRequestsModal(pid);
+                                                }}
+                                                className="text-[9px] font-bold px-2 py-0.5 rounded-full flex items-center gap-1 transition-all bg-white border border-slate-200 text-slate-700 hover:border-amber-400 hover:bg-amber-50"
+                                                title="View access requests for this program"
+                                            >
+                                                <span>Requests</span>
+                                                {progPendingCount > 0 ? (
+                                                    <span className="px-1.5 py-0.2 rounded-full text-[8px] font-black text-white" style={{ background: ORANGE }}>
+                                                        {progPendingCount}
+                                                    </span>
+                                                ) : (
+                                                    <span className="text-slate-400 font-normal">({progRequests.length})</span>
+                                                )}
+                                            </button>
+                                        )}
+                                    </div>
+                                )}
                                 <p className="text-[10px] text-gray-400 mt-0.5">{modules.length} module{modules.length !== 1 ? "s" : ""}</p>
                             </div>
                             <span className="text-[9px] font-black px-2 py-1 rounded-full"
                                 style={{ background: "#EEF0FF", color: NAVY, border: `1px solid #DDE0FF` }}>
                                 {modules.reduce((a, m) => a + (m.sections?.length || 0), 0)} sections
                             </span>
+                            <button
+                                type="button"
+                                onClick={e => startEditProgram(e, prog)}
+                                className="w-7 h-7 rounded-lg flex items-center justify-center text-indigo-400 hover:bg-indigo-50 hover:text-indigo-600 transition-all"
+                                title="Edit program name"
+                            >
+                                <Pencil size={13} />
+                            </button>
                             <button onClick={e => deleteProgram(e, prog)}
                                 className="w-7 h-7 rounded-lg flex items-center justify-center text-red-300 hover:bg-red-50 hover:text-red-500 transition-all"
                                 title="Delete program">
@@ -1021,6 +1196,43 @@ function ProgramsList({ programs, loading, api, onUpdate, onCreate, onDelete, ac
                                 </button>
                             ))}
                         </div>
+                        {/* Learning Category */}
+                        <div className="space-y-2 p-3 rounded-xl bg-[#F8F9FF] border border-[#DDE0FF]">
+                            <p className="text-[10px] font-black text-[#0F1C80] uppercase tracking-wider">Learning Track / Category</p>
+                            <div className="flex items-center gap-2 flex-wrap">
+                                {["Coaching Learning", "Mentoring Learning", "custom"].map(mode => (
+                                    <button
+                                        key={mode}
+                                        type="button"
+                                        onClick={() => handleNewCatModeChange(mode)}
+                                        className={`px-3 py-1.5 rounded-xl text-xs font-bold border transition-all ${
+                                            newProgCatMode === mode
+                                                ? "bg-[#0F1C80] text-white border-[#0F1C80] shadow-sm"
+                                                : "bg-white text-slate-600 border-[#DDE0FF] hover:border-[#0F1C80]/40"
+                                        }`}
+                                    >
+                                        {mode === "custom" ? "+ Custom Category" : mode}
+                                    </button>
+                                ))}
+                            </div>
+                            {newProgCatMode === "custom" && (
+                                <input
+                                    type="text"
+                                    value={newProgCustomCat}
+                                    onChange={e => setNewProgCustomCat(e.target.value)}
+                                    placeholder="Custom category name…"
+                                    className="w-full px-3 py-2 rounded-xl border border-[#DDE0FF] text-sm text-[#0D1240] bg-white focus:outline-none focus:ring-2 focus:ring-[#0F1C80]/20"
+                                />
+                            )}
+                            <textarea
+                                rows={2}
+                                value={newProgCatDesc}
+                                onChange={e => setNewProgCatDesc(e.target.value)}
+                                placeholder="Description shown above programs in this category…"
+                                className="w-full px-3 py-2 rounded-xl border border-[#DDE0FF] text-xs text-slate-700 bg-white focus:outline-none focus:ring-2 focus:ring-[#0F1C80]/20"
+                            />
+                        </div>
+
                         <div className="flex gap-2">
                             <input value={newProgLabel} onChange={e => setNewProgLabel(e.target.value)} autoFocus
                                 placeholder="Program name…"

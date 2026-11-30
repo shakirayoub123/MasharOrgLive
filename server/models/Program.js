@@ -54,11 +54,13 @@ const ModuleSchema = new mongoose.Schema(
 // ─── Program Schema ───────────────────────────────────────────────────────────
 const ProgramSchema = new mongoose.Schema(
     {
-        icon:       { type: String, default: "📁" },
-        label:      { type: String, required: true, trim: true },
-        visibility: { type: String, enum: ["public", "private"], default: "public" },
-        isPublic:   { type: Boolean, default: true },
-        modules:    [ModuleSchema],
+        icon:                { type: String, default: "📁" },
+        label:               { type: String, required: true, trim: true },
+        category:            { type: String, trim: true, default: "" },
+        categoryDescription: { type: String, trim: true, default: "" },
+        visibility:          { type: String, enum: ["public", "private"], default: "public" },
+        isPublic:            { type: Boolean, default: true },
+        modules:             [ModuleSchema],
     },
     { timestamps: true, strict: false }
 );

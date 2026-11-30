@@ -1120,18 +1120,33 @@ export default function OurSignature() {
                         aligned with your suggests.
                     </p>
 
-                    {/* Primary CTA for Transformation */}
-                    <div className="mb-10 mt-2">
-                        <ArrowButton
-                            text="Book a Discovery Call"
-                            className="!px-8 !py-3.5 text-[14px] sm:text-[15px]"
-                            onClick={openCalendly}
-                        />
-                    </div>
+                    {/* Triple Track Cards: 3 Cards */}
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl mx-auto w-full text-left items-stretch mt-4">
+                        {/* Section 1: Book a Discovery Call */}
+                        <div className="bg-[#f9fafb] hover:bg-white border border-gray-100 hover:border-[#0f1c80]/30 rounded-3xl p-6 sm:p-8 flex flex-col justify-between shadow-[0_2px_10px_rgba(0,0,0,0.02)] hover:shadow-xl transition-all duration-300 group h-full">
+                            <div>
+                                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0f1c80]/10 text-[#0f1c80] text-[11px] sm:text-[12px] font-semibold mb-4">
+                                    <span>Discovery &amp; Advisory</span>
+                                </div>
+                                <div className="min-h-[64px] flex items-start">
+                                    <h3 className="text-xl sm:text-2xl font-bold font-spartan text-[#1e2554] mb-3 leading-snug">
+                                        Book a Discovery Call
+                                    </h3>
+                                </div>
+                                <p className="font-poppins text-gray-600 text-[13.5px] sm:text-[14px] leading-relaxed mb-6 min-h-[72px]">
+                                    Schedule a conversation with our team to explore leadership, coaching, and tailored solutions aligned with your goals.
+                                </p>
+                            </div>
+                            <div className="pt-2">
+                                <ArrowButton
+                                    text="Book a Discovery Call"
+                                    className="!px-5 !py-2.5 sm:!px-6 sm:!py-3 !text-[13.5px] sm:!text-[15px]"
+                                    onClick={openCalendly}
+                                />
+                            </div>
+                        </div>
 
-                    {/* Dual Track Cards: The 2 Sections */}
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto w-full text-left items-stretch">
-                        {/* Section 1: Coaching & Mentoring Network */}
+                        {/* Section 2: Coaching & Mentoring Network */}
                         <div className="bg-[#f9fafb] hover:bg-white border border-gray-100 hover:border-[#f39300]/30 rounded-3xl p-6 sm:p-8 flex flex-col justify-between shadow-[0_2px_10px_rgba(0,0,0,0.02)] hover:shadow-xl transition-all duration-300 group h-full">
                             <div>
                                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#f39300]/10 text-[#d97f00] text-[11px] sm:text-[12px] font-semibold mb-4">
