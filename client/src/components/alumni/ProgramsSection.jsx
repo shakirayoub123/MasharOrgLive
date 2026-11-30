@@ -396,7 +396,7 @@ function RequestAccessModal({ program, onClose, onRequest }) {
 }
 
 /* ── Program Picker ─────────────────────────────────────────────────────────── */
-function ProgramPicker({ programs, completed, onSelect, onRequestAccess }) {
+function ProgramPicker({ programs, completed, onSelect, onRequestAccess, activeCategory, onSelectCategory }) {
     const totalLessons = programs.reduce((a, p) => a + countLessons(p), 0);
     const totalModules = programs.reduce((a, p) => a + (p.modules || []).length, 0);
     const totalSections = programs.reduce((a, p) =>
@@ -404,16 +404,43 @@ function ProgramPicker({ programs, completed, onSelect, onRequestAccess }) {
     const donePct = totalLessons === 0 ? 0 : Math.round((completed.size / totalLessons) * 100);
 
     const CATEGORY_ORDER = ["Coaching Learning", "Mentoring Learning"];
-    const sortedPrograms = [...programs].sort((a, b) => {
-        const ca = (a.category || "").trim();
-        const cb = (b.category || "").trim();
-        const ia = CATEGORY_ORDER.indexOf(ca);
-        const ib = CATEGORY_ORDER.indexOf(cb);
-        if (ia !== -1 && ib !== -1) return ia - ib;
-        if (ia !== -1) return -1;
-        if (ib !== -1) return 1;
-        return 0;
-    });
+
+    const { categoryBoxes, uncategorizedPrograms } = (() => {
+        const map = new Map();
+        const standalone = [];
+
+        programs.forEach((prog) => {
+            const cat = (prog.category || "").trim();
+            if (!cat) {
+                standalone.push(prog);
+                return;
+            }
+            if (!map.has(cat)) {
+                map.set(cat, {
+                    name: cat,
+                    description: (prog.categoryDescription || "").trim() || DEFAULT_CATEGORY_DESCRIPTIONS[cat] || "",
+                    items: [],
+                });
+            } else if (!map.get(cat).description && prog.categoryDescription) {
+                map.get(cat).description = prog.categoryDescription.trim();
+            }
+            map.get(cat).items.push(prog);
+        });
+
+        const boxes = Array.from(map.values()).sort((a, b) => {
+            const ia = CATEGORY_ORDER.indexOf(a.name);
+            const ib = CATEGORY_ORDER.indexOf(b.name);
+            if (ia !== -1 && ib !== -1) return ia - ib;
+            if (ia !== -1) return -1;
+            if (ib !== -1) return 1;
+            return a.name.localeCompare(b.name);
+        });
+
+        return { categoryBoxes: boxes, uncategorizedPrograms: standalone };
+    })();
+
+    const selectedGroup = activeCategory ? categoryBoxes.find(b => b.name === activeCategory) : null;
+    const programsToRender = selectedGroup ? selectedGroup.items : uncategorizedPrograms;
 
     return (<div style={{ animation: "cardIn .3s ease" }}>
 
@@ -483,9 +510,152 @@ function ProgramPicker({ programs, completed, onSelect, onRequestAccess }) {
             </div>
         </div>
 
-        {/* Program Cards — clean, no separate category section headers */}
+        {selectedGroup ? (
+            <>
+                {/* Breadcrumb & Back */}
+                <div className="flex items-center justify-between gap-3 flex-wrap mb-4">
+                    <button
+                        type="button"
+                        onClick={() => onSelectCategory(null)}
+                        className="flex items-center gap-2 text-xs font-black transition-all"
+                        style={{ color: NAVY }}
+                        onMouseEnter={e => e.currentTarget.style.color = ORANGE}
+                        onMouseLeave={e => e.currentTarget.style.color = NAVY}
+                    >
+                        ← Back to Learning Center
+                    </button>
+                    <div className="flex items-center gap-1.5 text-[11px] font-bold text-slate-400">
+                        <button type="button" onClick={() => onSelectCategory(null)} className="hover:text-[#0F1C80]">
+                            Learning Center
+                        </button>
+                        <span>&gt;</span>
+                        <span className="text-[#0D1240] font-black">{selectedGroup.name}</span>
+                    </div>
+                </div>
+
+                {/* Selected Category Intro Banner */}
+                {(() => {
+                    const isMentoring = selectedGroup.name.toLowerCase().includes("mentoring");
+                    const accentColor = isMentoring ? ORANGE : NAVY;
+                    const badgeBg = isMentoring ? "#FFF4E0" : "#EEF0FF";
+                    const badgeBorder = isMentoring ? "#FDE2B8" : "#DDE0FF";
+                    const badgeText = isMentoring ? "#B45309" : NAVY;
+                    return (
+                        <div
+                            className="mb-5 rounded-2xl overflow-hidden flex shadow-[0_2px_10px_rgba(15,28,128,.05)]"
+                            style={{
+                                background: isMentoring
+                                    ? "linear-gradient(135deg, #FFFFFF 0%, #FFF9F0 100%)"
+                                    : "linear-gradient(135deg, #FFFFFF 0%, #F5F7FF 100%)",
+                                border: `1px solid ${badgeBorder}`,
+                            }}
+                        >
+                            <div
+                                className="w-1.5 shrink-0"
+                                style={{ background: `linear-gradient(to bottom, ${accentColor}, ${isMentoring ? NAVY : ORANGE})` }}
+                            />
+                            <div className="flex-1 px-5 py-4">
+                                <div className="flex items-center justify-between gap-2 flex-wrap mb-1">
+                                    <h2 className="font-black text-[#0D1240] text-[18px] tracking-tight">
+                                        {selectedGroup.name}
+                                    </h2>
+                                    <span
+                                        className="text-[10.5px] font-black px-3 py-1 rounded-full shrink-0"
+                                        style={{ background: badgeBg, color: badgeText, border: `1px solid ${badgeBorder}` }}
+                                    >
+                                        {selectedGroup.items.length} Program{selectedGroup.items.length !== 1 ? "s" : ""}
+                                    </span>
+                                </div>
+                                {selectedGroup.description && (
+                                    <p className="text-[13px] text-slate-600 leading-relaxed">{selectedGroup.description}</p>
+                                )}
+                            </div>
+                        </div>
+                    );
+                })()}
+            </>
+        ) : (
+            /* Top-level Learning Center Category Boxes */
+            categoryBoxes.length > 0 && (
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5">
+                    {categoryBoxes.map((box, bi) => {
+                        const isMentoring = box.name.toLowerCase().includes("mentoring");
+                        const accentColor = isMentoring ? ORANGE : NAVY;
+                        const badgeBg = isMentoring ? "#FFF4E0" : "#EEF0FF";
+                        const badgeBorder = isMentoring ? "#FDE2B8" : "#DDE0FF";
+                        const badgeText = isMentoring ? "#B45309" : NAVY;
+                        const boxIcon = isMentoring ? "🤝" : box.name.toLowerCase().includes("coaching") ? "🎓" : "📚";
+
+                        return (
+                            <button
+                                key={box.name}
+                                type="button"
+                                onClick={() => onSelectCategory(box.name)}
+                                style={{
+                                    ...cardStyle,
+                                    display: "flex",
+                                    flexDirection: "column",
+                                    justifyContent: "space-between",
+                                    textAlign: "left",
+                                    transition: "transform .2s, box-shadow .2s",
+                                    animation: "cardIn .3s ease both",
+                                    animationDelay: `${bi * 0.06}s`,
+                                }}
+                                onMouseEnter={e => { e.currentTarget.style.transform = "translateY(-2px)"; e.currentTarget.style.boxShadow = "0 8px 24px rgba(15,28,128,.1)"; }}
+                                onMouseLeave={e => { e.currentTarget.style.transform = ""; e.currentTarget.style.boxShadow = "0 1px 4px rgba(15,28,128,.05)"; }}
+                            >
+                                <div className="px-6 py-5 flex-1 flex flex-col justify-between w-full">
+                                    <div>
+                                        <div className="flex items-start justify-between gap-3 mb-3">
+                                            <div className="flex items-center gap-3">
+                                                <div
+                                                    className="w-12 h-12 rounded-2xl flex items-center justify-center text-xl border shrink-0"
+                                                    style={{ background: badgeBg, borderColor: badgeBorder }}
+                                                >
+                                                    {boxIcon}
+                                                </div>
+                                                <div>
+                                                    <h2 className="font-black text-[#0D1240] text-base leading-snug">{box.name}</h2>
+                                                    <span className="text-[11px] font-bold text-slate-400">
+                                                        {box.items.length} Program{box.items.length !== 1 ? "s" : ""}
+                                                    </span>
+                                                </div>
+                                            </div>
+                                            <span
+                                                className="text-[10px] font-black px-2.5 py-1 rounded-full shrink-0"
+                                                style={{ background: badgeBg, color: badgeText, border: `1px solid ${badgeBorder}` }}
+                                            >
+                                                {box.items.length} Program{box.items.length !== 1 ? "s" : ""}
+                                            </span>
+                                        </div>
+
+                                        {box.description && (
+                                            <p className="text-[13px] text-slate-600 leading-relaxed mb-4">
+                                                {box.description}
+                                            </p>
+                                        )}
+                                    </div>
+
+                                    <div className="flex items-center justify-between pt-3 border-t border-slate-100">
+                                        <span className="text-[11px] font-bold text-slate-400 truncate max-w-[70%]">
+                                            {box.items.map(p => p.label).join(" · ")}
+                                        </span>
+                                        <span className="text-xs font-black shrink-0" style={{ color: accentColor }}>
+                                            Explore →
+                                        </span>
+                                    </div>
+                                </div>
+                            </button>
+                        );
+                    })}
+                </div>
+            )
+        )}
+
+        {/* Program Cards (inside selected category OR standalone uncategorized programs) */}
+        {programsToRender.length > 0 && (
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {sortedPrograms.map((prog, pi) => {
+            {programsToRender.map((prog, pi) => {
                 const catName = (prog.category || "").trim();
                 const isMentoring = catName.toLowerCase().includes("mentoring");
                 const accentColor = isMentoring ? ORANGE : NAVY;
@@ -594,6 +764,7 @@ function ProgramPicker({ programs, completed, onSelect, onRequestAccess }) {
                 </button>);
             })}
         </div>
+        )}
     </div>);
 }
 
@@ -602,6 +773,7 @@ export default function ProgramsSection() {
     const { user } = useAuth();
     const [programs, setPrograms] = useState([]);
     const [loading, setLoading] = useState(true);
+    const [activeCategory, setActiveCategory] = useState(null);
     const [activeProgram, setProgram] = useState(null);
     const [activeLesson, setLesson] = useState(null);
     const [completed, setCompleted] = useState(new Set());
@@ -695,6 +867,11 @@ export default function ProgramsSection() {
                 <ProgramPicker
                     programs={programs}
                     completed={completed}
+                    activeCategory={activeCategory}
+                    onSelectCategory={cat => {
+                        setActiveCategory(cat);
+                        if (contentRef.current) setTimeout(() => contentRef.current.scrollTop = 0, 50);
+                    }}
                     onSelect={p => { setProgram(p); setLesson(null); }}
                     onRequestAccess={p => setModalProgram(p)}
                 />
