@@ -67,13 +67,13 @@ const NAV_ITEMS = [
                     { label: "Leader as a Coach", sub: "ICF accredited · 3-day", to: "/explorePrograms", tab: "training" },
                     { label: "Personal Leadership", sub: "20-hour blended journey", to: "/explorePrograms", tab: "training" },
                     { label: "Present. Speak. Influence", sub: "5-day mastery program", to: "/explorePrograms", tab: "training" },
+                    { label: "Psychological Safety", sub: "Neuroscience-based", to: "/explorePrograms", tab: "training" },
                 ],
             },
             {
                 heading: "Specialised Programs",
                 links: [
                     { label: "Executive & Leadership Mentoring", sub: "Succession planning & transitions", to: "/explorePrograms", tab: "mentoring" },
-                    { label: "Psychological Safety", sub: "Neuroscience-based", to: "/explorePrograms", tab: "training" },
                     { label: "Coaching Programs", sub: "1-on-1 & group coaching", to: "/explorePrograms", tab: "coaching" },
                     { label: "Custom Solutions", sub: "Tailored for your organisation", to: "/explorePrograms", tab: "custom" },
                 ],
@@ -208,7 +208,7 @@ const Navbar = () => {
                 {/* Logo */}
                 <NavLink to="/" onClick={closeAll} className="flex items-center flex-shrink-0 -ml-2 lg:-ml-3">
                     <img src={logoMashar} alt="Mashar Logo"
-                        className="w-28 md:w-[140px] lg:w-[160px] h-auto object-contain -mt-2 md:-mt-4" />
+                        className="w-24 md:w-[120px] lg:w-[136px] h-auto object-contain -mt-1 md:-mt-2" />
                 </NavLink>
 
                 {/* ── Hamburger ── */}
@@ -225,12 +225,12 @@ const Navbar = () => {
                     <NavLink
                         to="/"
                         onClick={closeAll}
-                        className="relative px-3 py-6 text-[15px] font-medium transition-colors duration-200"
+                        className="relative px-3 py-4 text-[14.5px] font-medium transition-colors duration-200"
                         style={{ color: isActive("/") ? "#f39300" : "#1a1a2e" }}
                     >
                         Home
                         {/* underline */}
-                        <span className="absolute bottom-4 left-3 right-3 h-[2.5px] rounded-full bg-[#f39300] block origin-left"
+                        <span className="absolute bottom-2.5 left-3 right-3 h-[2.5px] rounded-full bg-[#f39300] block origin-left"
                             style={{ transform: isActive("/") ? "scaleX(1)" : "scaleX(0)", transition: "transform 0.25s ease" }} />
                     </NavLink>
 
@@ -249,7 +249,7 @@ const Navbar = () => {
                                 {/* Trigger button */}
                                 <button
                                     onClick={() => go(item.to)}
-                                    className="relative px-3 py-6 flex items-center gap-1 text-[15px] font-medium transition-colors duration-200 whitespace-nowrap"
+                                    className="relative px-3 py-4 flex items-center gap-1 text-[14.5px] font-medium transition-colors duration-200 whitespace-nowrap"
                                     style={{ color: active || open ? "#f39300" : "#1a1a2e" }}
                                 >
                                     {item.label}
@@ -263,7 +263,7 @@ const Navbar = () => {
                                         }}
                                     />
                                     {/* underline */}
-                                    <span className="absolute bottom-4 left-3 right-3 h-[2.5px] rounded-full bg-[#f39300] block origin-left"
+                                    <span className="absolute bottom-2.5 left-3 right-3 h-[2.5px] rounded-full bg-[#f39300] block origin-left"
                                         style={{ transform: (active || open) ? "scaleX(1)" : "scaleX(0)", transition: "transform 0.25s ease" }} />
                                 </button>
 

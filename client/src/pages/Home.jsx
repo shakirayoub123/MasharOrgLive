@@ -384,33 +384,33 @@ const Home = () => {
             )}
             {/* ══ HERO SECTION ══ */}
             <section
-                className="relative pt-4 sm:pt-6 md:pt-8 lg:pt-10 pb-10 sm:pb-12 overflow-hidden"
+                className="relative pt-3 sm:pt-4 lg:pt-5 pb-5 sm:pb-7 overflow-hidden"
                 style={{
                     background: "linear-gradient(135deg, #EEF1FF 0%, #F9FAFF 45%, #FFFDF8 70%, #FFF4E2 100%)",
                 }}
             >
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-white to-transparent" />
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-white to-transparent" />
                 <div className="relative max-w-[1380px] mx-auto px-6 md:px-10 lg:px-16">
                     {/* Top Hero Row */}
-                    <div className="grid grid-cols-1 lg:grid-cols-[1.15fr_1fr] gap-8 lg:gap-12 items-center">
+                    <div className="grid grid-cols-1 lg:grid-cols-[1.15fr_1fr] gap-6 lg:gap-10 items-center">
                         {/* LEFT CONTENT */}
                         <div className="text-center lg:text-left">
-                            <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full border border-[#f39300]/30 text-[#222b60] font-poppins text-[13px] sm:text-[14px] font-medium tracking-wide mb-6 sm:mb-7">
-                                <span className="w-2 h-2 rounded-full bg-[#f39300]" />
+                            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#f39300]/30 text-[#222b60] font-poppins text-[12px] sm:text-[13px] font-medium tracking-wide mb-3 sm:mb-4">
+                                <span className="w-1.5 h-1.5 rounded-full bg-[#f39300]" />
                                 <span>17+ years of experience</span>
                             </div>
 
-                            <h1 className="font-spartan font-bold tracking-tight leading-[1.1] text-[34px] sm:text-[44px] md:text-[48px] lg:text-[48px] xl:text-[55px] text-[#222b60]">
+                            <h1 className="font-spartan font-bold tracking-tight leading-[1.08] text-[34px] sm:text-[42px] md:text-[46px] lg:text-[46px] xl:text-[52px] text-[#222b60]">
                                 <span className="lg:whitespace-nowrap">Leadership development</span>
                                 <br />
                                 <span className="text-[#f39300] lg:whitespace-nowrap">built for our region</span>
                             </h1>
 
-                            <p className="mt-5 md:mt-6 font-poppins text-[14px] sm:text-[15px] leading-[1.7] text-gray-600 max-w-[540px] mx-auto lg:mx-0">
+                            <p className="mt-3 md:mt-4 font-poppins text-[14px] sm:text-[15px] leading-[1.65] text-gray-600 max-w-[540px] mx-auto lg:mx-0">
                                 Our bilingual internationally accredited coaching and mentoring programs help leaders navigate change with confidence and build teams that adapt.
                             </p>
 
-                            <div className="mt-5 flex justify-center lg:justify-start">
+                            <div className="mt-4 flex justify-center lg:justify-start">
                                 <button
                                     type="button"
                                     onClick={() => {
@@ -418,23 +418,22 @@ const Home = () => {
                                             state: { targetTab: "mentoring", scrollToId: "executive-mentoring" },
                                         });
                                     }}
-                                    className="group inline-flex items-center gap-2 text-left font-poppins text-[14px] sm:text-[15px] text-gray-600 hover:text-[#222b60] transition-colors cursor-pointer"
+                                    className="group inline-flex items-center gap-2 text-left font-poppins text-[13.5px] sm:text-[14px] text-gray-700 hover:text-[#0F1C80] transition-colors cursor-pointer pl-3 border-l-2 border-[#f39300]"
                                 >
-                                    <span className="font-normal text-[#222b60]">New at Mashar</span>
-                                    <span className="text-[#f39300] font-bold">&middot;</span>
+                                    <span className="font-semibold text-[#0F1C80]">New at Mashar:</span>
                                     <span className="group-hover:underline">Executive Mentoring for Succession Planning</span>
-                                    <span className="text-[#f39300] font-semibold group-hover:translate-x-1 transition-transform">&rarr;</span>
+                                    <span className="text-[#f39300] font-bold group-hover:translate-x-1 transition-transform">&rarr;</span>
                                 </button>
                             </div>
 
-                            <div className="mt-7 md:mt-9 flex flex-wrap items-center justify-center lg:justify-start gap-4">
+                            <div className="mt-5 md:mt-6 flex flex-wrap items-center justify-center lg:justify-start gap-3">
                                 <button
                                     type="button"
                                     onClick={() => setOpenCalendarModal(true)}
-                                    className="flex items-center justify-center gap-2.5 bg-[#f39300] border-2 border-[#f39300] hover:bg-[#d97f00] hover:border-[#d97f00] transition-colors duration-200 text-white font-poppins font-semibold text-[15px] sm:text-[16px] px-7 sm:px-8 py-3.5 rounded-full shadow-sm whitespace-nowrap cursor-pointer hover:shadow-md"
+                                    className="flex items-center justify-center gap-2 bg-[#f39300] border-[1.5px] border-[#f39300] hover:bg-[#d97f00] hover:border-[#d97f00] transition-colors duration-200 text-white font-poppins font-medium text-[13px] sm:text-[13.5px] px-4 sm:px-5 py-2 rounded-full shadow-sm whitespace-nowrap cursor-pointer hover:shadow-md"
                                 >
                                     <span>View Training Calendar</span>
-                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
                                         <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
                                         <line x1="16" y1="2" x2="16" y2="6" />
                                         <line x1="8" y1="2" x2="8" y2="6" />
@@ -444,10 +443,10 @@ const Home = () => {
                                 <button
                                     type="button"
                                     onClick={openCalendly}
-                                    className="flex items-center justify-center gap-2.5 bg-white border-2 border-[#1e2554] hover:bg-[#1e2554] hover:text-white transition-colors duration-200 text-[#1e2554] font-poppins font-semibold text-[15px] sm:text-[16px] px-7 sm:px-8 py-3.5 rounded-full whitespace-nowrap cursor-pointer"
+                                    className="flex items-center justify-center gap-2 bg-white border-[1.5px] border-[#1e2554] hover:bg-[#1e2554] hover:text-white transition-colors duration-200 text-[#1e2554] font-poppins font-medium text-[13px] sm:text-[13.5px] px-4 sm:px-5 py-2 rounded-full whitespace-nowrap cursor-pointer"
                                 >
                                     <span>Talk to a Leadership Advisor</span>
-                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M12 5l7 7-7 7" /></svg>
+                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M12 5l7 7-7 7" /></svg>
                                 </button>
                             </div>
                         </div>
@@ -455,24 +454,24 @@ const Home = () => {
                         {/* RIGHT VISUAL MOSAIC */}
                         <div className="relative w-full max-w-[540px] mx-auto lg:mx-0 lg:ml-auto">
                             {/* CIRCULAR BADGE on left edge */}
-                            <div className="absolute -left-6 sm:-left-8 top-[110px] sm:top-[125px] w-18 h-18 sm:w-22 sm:h-22 flex items-center justify-center z-20 pointer-events-none">
-                                <div className="relative w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-[#0f1c80] border-[5px] sm:border-[6px] border-white shadow-xl flex items-center justify-center">
+                            <div className="absolute -left-6 sm:-left-10 top-[105px] sm:top-[120px] flex items-center justify-center z-20 pointer-events-none">
+                                <div className="relative w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-[#0f1c80] border-[4px] sm:border-[5px] border-white shadow-xl flex items-center justify-center">
                                     {/* Rotating Text Inside Blue Circle */}
                                     <svg
-                                        className="absolute w-[90%] h-[90%] animate-spin-slow"
+                                        className="absolute inset-0 w-full h-full animate-spin-slow"
                                         viewBox="0 0 100 100"
                                     >
                                         <defs>
                                             <path
                                                 id="innerCirclePath"
-                                                d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"
+                                                d="M50,50 m-37,0 a37,37 0 1,1 74,0 a37,37 0 1,1 -74,0"
                                             />
                                         </defs>
                                         <text
                                             fill="white"
-                                            fontSize="7.2"
-                                            fontWeight="500"
-                                            letterSpacing="1.8"
+                                            fontSize="8"
+                                            fontWeight="600"
+                                            letterSpacing="1.3"
                                         >
                                             <textPath href="#innerCirclePath" startOffset="0%">
                                                 LEAD WITH PURPOSE • LEAD WITH PURPOSE •
@@ -522,7 +521,7 @@ const Home = () => {
                                 </div>
 
                                 {/* Right portrait slider */}
-                                <div className="rounded-2xl overflow-hidden border-2 border-[#f39300] bg-white min-h-0 shadow-sm">
+                                <div className="rounded-2xl overflow-hidden border-2 border-[#f39300] bg-white min-h-0 min-w-0 shadow-sm">
                                     <Slider {...settingsHero}>
                                         {images.map((src, index) => (
                                             <div key={index}>
@@ -538,18 +537,18 @@ const Home = () => {
                             </div>
 
                             {/* Bottom wide team photo */}
-                            <div className="mt-3 sm:mt-3.5 rounded-2xl overflow-hidden h-[105px] sm:h-[135px] lg:h-[145px] shadow-sm">
+                            <div className="mt-2.5 sm:mt-3 rounded-2xl overflow-hidden h-[95px] sm:h-[115px] lg:h-[120px] shadow-sm">
                                 <img
                                     src={heroImg}
                                     alt="Diverse leadership team"
-                                    className="object-cover object-center w-full h-full"
+                                    className="object-cover object-top w-full h-full"
                                 />
                             </div>
                         </div>
                     </div>
 
                     {/* 4 PROGRAM CATEGORY CARDS */}
-                    <div className="mt-10 lg:mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
+                    <div className="mt-5 lg:mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
                         {[
                             {
                                 label: "Succession Planning",
@@ -610,10 +609,10 @@ const Home = () => {
                                 className="group bg-white border border-gray-200 hover:bg-[#FFF9EB] hover:border-[#f39300] rounded-2xl px-4 py-3.5 flex items-center justify-between gap-3 shadow-[0_2px_6px_rgba(0,0,0,0.03)] hover:shadow-md transition-all duration-200 text-left cursor-pointer"
                             >
                                 <span className="shrink-0 p-1 group-hover:scale-105 transition-transform">{item.icon}</span>
-                                <span className="font-poppins font-semibold text-[13px] sm:text-[14px] leading-snug text-[#222b60] flex-1 flex items-center gap-2 flex-wrap">
+                                <span className="font-poppins font-semibold text-[13px] sm:text-[14px] leading-snug text-[#222b60] flex-1 flex items-center gap-1.5 whitespace-nowrap">
                                     <span>{item.label}</span>
                                     {item.isNew && (
-                                        <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-[#f39300] text-white text-[10px] font-bold uppercase tracking-wider leading-none">
+                                        <span className="inline-flex items-center px-1.5 py-0.5 rounded-full bg-[#f39300] text-white text-[9px] font-bold uppercase tracking-wider leading-none shrink-0">
                                             New
                                         </span>
                                     )}
@@ -1253,14 +1252,14 @@ transition-colors duration-300 group-hover:text-[#F39300]">
             </section>
 
             {/* purpose driven */}
-            <section className="relative mx-auto px-6 md:px-12 lg:px-16 max-w-7xl py-16 sm:py-20 lg:py-24 overflow-hidden">
+            <section className="relative mx-auto px-6 md:px-12 lg:px-16 max-w-7xl py-8 sm:py-10 lg:py-12 overflow-hidden">
                 {/* Background ambient decorative shapes */}
                 <div className="absolute top-1/2 left-0 -translate-y-1/2 w-72 h-72 bg-[#0f1c80]/5 rounded-full blur-3xl pointer-events-none -z-10" />
                 <div className="absolute top-1/3 right-0 w-80 h-80 bg-[#f39300]/5 rounded-full blur-3xl pointer-events-none -z-10" />
 
                 {/* Section Header */}
-                <div className="text-center mb-12 sm:mb-16">
-                    <h2 className="text-3xl sm:text-4xl md:text-[46px] font-bold font-spartan leading-tight text-[#222b60]">
+                <div className="text-center mb-6 sm:mb-8">
+                    <h2 className="text-3xl sm:text-4xl md:text-[40px] font-bold font-spartan leading-tight text-[#222b60]">
                         <span className="relative inline-block">
                             Purpose-Driven.{" "}
                             <span className="text-[#0f1c80]">Backed by</span>{" "}
@@ -1268,37 +1267,37 @@ transition-colors duration-300 group-hover:text-[#F39300]">
                             <img
                                 src={CurvedLine}
                                 alt="curve"
-                                className="absolute left-1/2 -translate-x-1/2 -bottom-5 w-[200px] sm:w-[240px] h-[12px] opacity-100 pointer-events-none"
+                                className="absolute left-1/2 -translate-x-1/2 -bottom-3.5 w-[180px] sm:w-[220px] h-[11px] opacity-100 pointer-events-none"
                             />
                         </span>
                     </h2>
-                    <p className="font-poppins text-gray-600 text-[15px] sm:text-[17px] max-w-2xl mx-auto mt-6 leading-relaxed">
+                    <p className="font-poppins text-gray-600 text-[14px] sm:text-[15.5px] max-w-2xl mx-auto mt-4 leading-relaxed">
                         Here’s why Mashar is trusted by leaders, organizations, and teams who lead with heart, vision, and cultural intelligence.
                     </p>
                 </div>
 
                 {/* 2-Column Main Content */}
-                <div className="grid lg:grid-cols-12 gap-10 lg:gap-14 items-center max-w-6xl mx-auto">
+                <div className="grid lg:grid-cols-12 gap-6 lg:gap-10 items-center max-w-6xl mx-auto">
                     {/* Left: Credibility Cards List */}
-                    <div className="lg:col-span-7 flex flex-col gap-3.5">
+                    <div className="lg:col-span-7 flex flex-col gap-2.5">
                         {credibilityPoints.map((item, index) => (
                             <div
                                 key={index}
-                                className="group relative bg-white hover:bg-gradient-to-r hover:from-white hover:to-[#f8faff] border border-gray-100 hover:border-[#0f1c80]/20 rounded-2xl p-4 sm:p-4.5 shadow-[0_2px_8px_rgba(0,0,0,0.03)] hover:shadow-md transition-all duration-300 flex items-start gap-4"
+                                className="group relative bg-white hover:bg-gradient-to-r hover:from-white hover:to-[#f8faff] border border-gray-100 hover:border-[#0f1c80]/20 rounded-2xl px-3.5 py-2.5 sm:px-4 sm:py-3 shadow-[0_2px_8px_rgba(0,0,0,0.03)] hover:shadow-md transition-all duration-300 flex items-start gap-3.5"
                             >
-                                <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gray-50 group-hover:bg-[#0f1c80]/10 flex items-center justify-center shrink-0 transition-colors duration-300 mt-0.5">
+                                <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gray-50 group-hover:bg-[#0f1c80]/10 flex items-center justify-center shrink-0 transition-colors duration-300 mt-0.5">
                                     {item.icon}
                                 </div>
                                 <div className="flex-1 min-w-0">
-                                    <div className="flex items-center justify-between gap-2 flex-wrap mb-1">
-                                        <h3 className="font-spartan font-bold text-[15px] sm:text-[16px] text-[#1e2554] group-hover:text-[#0f1c80] transition-colors">
+                                    <div className="flex items-center justify-between gap-2 flex-wrap mb-0.5">
+                                        <h3 className="font-spartan font-bold text-[15px] sm:text-[15.5px] text-[#1e2554] group-hover:text-[#0f1c80] transition-colors">
                                             {item.title}
                                         </h3>
-                                        <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-gray-100 text-gray-600 group-hover:bg-[#f39300]/10 group-hover:text-[#f39300] transition-colors">
+                                        <span className="text-[10.5px] font-semibold px-2.5 py-0.5 rounded-full bg-gray-100 text-gray-600 group-hover:bg-[#f39300]/10 group-hover:text-[#f39300] transition-colors">
                                             {item.badge}
                                         </span>
                                     </div>
-                                    <p className="font-poppins text-[13px] sm:text-[14px] text-gray-600 leading-relaxed">
+                                    <p className="font-poppins text-[12.5px] sm:text-[13.5px] text-gray-600 leading-snug">
                                         {item.description}
                                     </p>
                                 </div>
@@ -1306,7 +1305,7 @@ transition-colors duration-300 group-hover:text-[#F39300]">
                         ))}
 
                         {/* CTA Buttons */}
-                        <div className="flex flex-wrap items-center gap-4 mt-4 pt-2">
+                        <div className="flex flex-wrap items-center gap-3.5 mt-2 pt-1">
                             <div
                                 onClick={() => {
                                     navigate("/whyMashar");
@@ -1337,7 +1336,7 @@ transition-colors duration-300 group-hover:text-[#F39300]">
                                 <img
                                     src={workshop}
                                     alt="Mashar Leadership Workshop"
-                                    className="w-full h-[380px] sm:h-[460px] lg:h-[490px] object-cover object-center transform hover:scale-105 transition-transform duration-700"
+                                    className="w-full h-[320px] sm:h-[360px] lg:h-[390px] object-cover object-center transform hover:scale-105 transition-transform duration-700"
                                 />
                                 <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent pointer-events-none" />
                             </div>
