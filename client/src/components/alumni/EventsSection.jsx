@@ -19,7 +19,7 @@ const EVENT_TYPES = [
     },
     {
         id: "hot-seat",
-        label: "Hot Seat Sessions",
+        label: "Mentoring / Supervision Sessions",
         icon: "🔥",
         color: "#E53E3E",
         bg: "#FFF5F5",

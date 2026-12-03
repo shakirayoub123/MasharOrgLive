@@ -23,7 +23,7 @@ function useAdminAxios() {
 const EVENT_TYPES = [
     { id: "all", label: "All Requests", icon: "📋", color: "#0F1C80", bg: "#EEF0FF", border: "#DDE0FF" },
     { id: "coach-to-coach", label: "Coach to Coach", icon: "🤝", color: "#F38900", bg: "#FFF4E0", border: "#FFE4B0" },
-    { id: "hot-seat", label: "Hot Seat Sessions", icon: "🔥", color: "#E53E3E", bg: "#FFF5F5", border: "#FED7D7" },
+    { id: "hot-seat", label: "Mentoring / Supervision Sessions", icon: "🔥", color: "#E53E3E", bg: "#FFF5F5", border: "#FED7D7" },
     { id: "peer-coaching", label: "Peer Coaching Circles", icon: "⭕", color: "#0F1C80", bg: "#EEF0FF", border: "#DDE0FF" },
     { id: "webinar", label: "Webinars", icon: "🎙️", color: "#6B46C1", bg: "#FAF5FF", border: "#E9D8FD" },
 ];
