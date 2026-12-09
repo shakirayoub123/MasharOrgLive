@@ -384,7 +384,7 @@ const Home = () => {
             )}
             {/* ══ HERO SECTION ══ */}
             <section
-                className="relative pt-3 sm:pt-4 lg:pt-5 pb-5 sm:pb-7 overflow-hidden"
+                className="relative pt-10 sm:pt-12 lg:pt-16 pb-5 sm:pb-7 overflow-hidden"
                 style={{
                     background: "linear-gradient(135deg, #EEF1FF 0%, #F9FAFF 45%, #FFFDF8 70%, #FFF4E2 100%)",
                 }}
@@ -392,10 +392,10 @@ const Home = () => {
                 <div className="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-white to-transparent" />
                 <div className="relative max-w-[1380px] mx-auto px-6 md:px-10 lg:px-16">
                     {/* Top Hero Row */}
-                    <div className="grid grid-cols-1 lg:grid-cols-[1.15fr_1fr] gap-6 lg:gap-10 items-center">
+                    <div className="grid grid-cols-1 lg:grid-cols-[1.15fr_1fr] gap-6 lg:gap-10 items-start">
                         {/* LEFT CONTENT */}
                         <div className="text-center lg:text-left">
-                            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#f39300]/30 text-[#222b60] font-poppins text-[12px] sm:text-[13px] font-medium tracking-wide mb-3 sm:mb-4">
+                            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#f39300]/15 text-[#222b60] font-poppins text-[12px] sm:text-[13px] font-medium tracking-wide mb-3 sm:mb-4">
                                 <span className="w-1.5 h-1.5 rounded-full bg-[#f39300]" />
                                 <span>17+ years of experience</span>
                             </div>

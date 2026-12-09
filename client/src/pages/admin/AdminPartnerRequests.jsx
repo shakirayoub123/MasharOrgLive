@@ -1,12 +1,35 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
 import toast from "react-hot-toast";
+import { useSearchParams } from "react-router-dom";
 import {
     Handshake, Search, Filter, RefreshCw, Eye, Trash2, Mail, Phone,
     Globe, Building2, Calendar, CheckCircle2, Clock, X, ExternalLink,
     AlertCircle, MessageSquare, ChevronDown, Check, User, MapPin, Award
 } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
+
+/* Preset views driven by the ?inquiryType=… query param in the URL.
+   The admin sidebar links here with either "join-team" or "partner" so the
+   same page serves as Coach/Mentor Applications and Partner Requests without
+   clients having to toggle a filter themselves. */
+const INQUIRY_PRESETS = {
+    "join-team": {
+        pill: "Coach & Mentor Applications",
+        title: "Coach & Mentor Applications",
+        subtitle: "Applications submitted through the Join Our Network form (Coaches & Mentors).",
+    },
+    partner: {
+        pill: "Partner Network Module",
+        title: "Partner & Organization Requests",
+        subtitle: "Requests submitted through the Become a Partner form (Partners & Organizations).",
+    },
+    all: {
+        pill: "Partner Network Module",
+        title: "Partner & Team Applications",
+        subtitle: "Review, track, and manage applications submitted through the public forms.",
+    },
+};
 
 const STATUS_COLORS = {
     Pending: { bg: "bg-amber-50", text: "text-amber-700", border: "border-amber-200", dot: "bg-amber-500" },
@@ -19,6 +42,10 @@ const STATUS_COLORS = {
 
 export default function AdminPartnerRequests() {
     const { adminToken } = useAuth();
+    const [searchParams] = useSearchParams();
+    const inquiryTypeParam = searchParams.get("inquiryType") || "";
+    const preset = INQUIRY_PRESETS[inquiryTypeParam] || INQUIRY_PRESETS.all;
+
     const [requests, setRequests] = useState([]);
     const [counts, setCounts] = useState({ total: 0, pending: 0, reviewed: 0, contacted: 0, approved: 0, declined: 0 });
     const [loading, setLoading] = useState(true);
@@ -36,7 +63,7 @@ export default function AdminPartnerRequests() {
 
     useEffect(() => {
         fetchRequests();
-    }, [statusFilter, typeFilter]);
+    }, [statusFilter, typeFilter, inquiryTypeParam]);
 
     const fetchRequests = async () => {
         setLoading(true);
@@ -44,6 +71,7 @@ export default function AdminPartnerRequests() {
             const params = {};
             if (statusFilter !== "All") params.status = statusFilter;
             if (typeFilter !== "All") params.type = typeFilter;
+            if (inquiryTypeParam) params.inquiryType = inquiryTypeParam;
             if (search.trim()) params.search = search.trim();
 
             const res = await axios.get("/api/admin/partner-requests", {
@@ -144,13 +172,13 @@ export default function AdminPartnerRequests() {
                 <div>
                     <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0F1C80]/10 text-[#0F1C80] text-xs font-bold uppercase tracking-wider mb-2">
                         <Handshake size={14} />
-                        <span>Partner Network Module</span>
+                        <span>{preset.pill}</span>
                     </div>
                     <h1 className="text-2xl sm:text-3xl font-bold font-spartan text-[#0D1240]">
-                        Partner &amp; Team Applications
+                        {preset.title}
                     </h1>
                     <p className="text-xs sm:text-sm text-gray-500 mt-0.5">
-                        Review, track, and manage applications submitted through the Become a Partner portal.
+                        {preset.subtitle}
                     </p>
                 </div>
 

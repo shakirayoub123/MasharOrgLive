@@ -6,7 +6,7 @@ const PartnerRequest = require("../../models/PartnerRequest");
  */
 exports.getAll = async (req, res) => {
     try {
-        const { status, search, type } = req.query;
+        const { status, search, type, inquiryType } = req.query;
         const query = {};
 
         if (status && status !== "All") {
@@ -15,6 +15,10 @@ exports.getAll = async (req, res) => {
 
         if (type && type !== "All") {
             query.partnershipType = type;
+        }
+
+        if (inquiryType && inquiryType !== "All") {
+            query.inquiryType = inquiryType;
         }
 
         if (search && search.trim()) {

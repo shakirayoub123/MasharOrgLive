@@ -122,17 +122,19 @@ export default function JoinOurTeam() {
             {/* ================= INTRO + FORM SECTION ================= */}
             <section className="pt-12 sm:pt-16 pb-16 sm:pb-20 px-4 sm:px-8">
                 <div className="max-w-4xl mx-auto text-center mb-10 sm:mb-12">
-                    <h2 className="text-3xl md:text-5xl lg:text-5xl font-spartan font-medium leading-tight text-[#0F1C80] mb-6">
-                        Join the Mashar Coaching and{" "}
-                        <span className="relative inline-block text-[#f39300] pb-4">
-                            Mentoring Network
-                            <img
-                                src={CurvedLine}
-                                alt=""
-                                className="absolute left-1/2 -translate-x-1/2 bottom-0 w-[200px] md:w-[240px] pointer-events-none"
-                            />
+                    <h2 className="font-spartan font-medium text-[34px] sm:text-[42px] md:text-[48px] leading-[1.15] text-black">
+                        Join the Mashar Coaching{" "}
+                        <span className="inline-block">
+                            and <span className="text-[#F39300]">Mentoring Network</span>
                         </span>
                     </h2>
+                    <div className="flex justify-center mt-2 mb-6">
+                        <img
+                            src={CurvedLine}
+                            alt="curve"
+                            className="w-[180px] sm:w-[220px] xl:h-[15px]"
+                        />
+                    </div>
 
                     <p className="text-[15px] sm:text-[16.5px] text-gray-600 leading-[1.75] max-w-2xl mx-auto mb-7">
                         We welcome professional coaches and mentors who would like to bring their expertise to Mashar&rsquo;s programs and client engagements. Tell us about your practice and how you&rsquo;d like to contribute.

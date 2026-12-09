@@ -92,41 +92,21 @@ export default function AdminSidebar({ collapsed, mobileOpen, closeMobile }) {
                 {/* Nav */}
                 <nav className="flex-1 overflow-y-auto py-6 px-3 space-y-1 custom-scrollbar">
 
-                    <Section label="Management" collapsed={collapsed} />
+                    <Section label="Overview" collapsed={collapsed} />
                     <Item to="/admin" icon={<BarChart2 size={20} />} label="Dashboard" collapsed={collapsed} />
+
+                    {/* ══════════════════════════════════════════════════════════
+                        ALUMNI PORTAL — controls for the logged-in alumni experience
+                       ══════════════════════════════════════════════════════════ */}
+                    <Section label="Alumni Portal" collapsed={collapsed} />
                     <Item to="/admin/alumni-approval" icon={<CheckCircle size={20} />} label="Approvals" collapsed={collapsed} />
+                    <Item to="/admin/alumni-list" icon={<Users size={20} />} label="Alumni List" collapsed={collapsed} />
                     <Item to="/admin/badge-requests" icon={<ShieldCheck size={20} />} label="Badge Requests" collapsed={collapsed} />
                     <Item to="/admin/badge-management" icon={<Award size={20} />} label="Badge Management" collapsed={collapsed} />
-
-                    <Section label="Directory" collapsed={collapsed} />
-                    <Item to="/admin/alumni-list" icon={<Users size={20} />} label="Alumni List" collapsed={collapsed} />
-
-                    {/* not needed for now */}
-                    {/* <Item to="/admin/messages" icon={<MessageSquare size={20} />} label="Messages" collapsed={collapsed} /> */}
                     <Item to="/admin/spotlight" icon={<FileText size={20} />} label="Spotlight" collapsed={collapsed} />
-                    <Item to="/admin/subscribers" icon={<Mail size={20} />} label="Subscribers" collapsed={collapsed} />
-                    <Item to="/admin/footer-newsletter" icon={<Mail size={20} />} label="Footer Newsletter" collapsed={collapsed} />
-                    <Item to="/admin/discovery" icon={<MessageSquare size={20} />} label="Discovery Requests" collapsed={collapsed} />
-
-                    <Section label="Resources" collapsed={collapsed} />
-
                     <Item to="/admin/discussion" icon={<FileText size={20} />} label="Discussions" collapsed={collapsed} />
 
-                    {/* Programs */}
-                    <ExpandableItem
-                        icon={<GraduationCap size={20} />}
-                        label="Programs"
-                        collapsed={collapsed}
-                        isActive={isProgramsActive}
-                        open={programsOpen}
-                        onToggle={() => setProgramsOpen(p => !p)}
-                        children={[
-                            // { to: "/admin/programs", icon: <List size={15} />, label: "All Programs" },
-                            { to: "/admin/programs/upload", icon: <Upload size={15} />, label: "Create Program" },
-                        ]}
-                    />
-
-                    {/* Engagement Submissions ← NEW */}
+                    {/* Engagement Submissions (mentor/volunteer/contribute from alumni) */}
                     <ExpandableItem
                         icon={<Heart size={20} />}
                         label="Engagement"
@@ -209,10 +189,45 @@ export default function AdminSidebar({ collapsed, mobileOpen, closeMobile }) {
                             { to: "/admin/upload-event", icon: <Plus size={15} />, label: "Create Event" },
                         ]}
                     />
+                    <ExpandableItem
+                        icon={<GraduationCap size={20} />}
+                        label="Programs"
+                        collapsed={collapsed}
+                        isActive={isProgramsActive}
+                        open={programsOpen}
+                        onToggle={() => setProgramsOpen(p => !p)}
+                        children={[
+                            // { to: "/admin/programs", icon: <List size={15} />, label: "All Programs" },
+                            { to: "/admin/programs/upload", icon: <Upload size={15} />, label: "Create Program" },
+                        ]}
+                    />
+
                     <Item to="/admin/event-requests" icon={<FileText size={20} />} label="Event Requests" collapsed={collapsed} />
                     <Item to="/admin/contact-requests" icon={<MessageSquare size={20} />} label="Alumni Contact Requests" collapsed={collapsed} />
+
+                    {/* ══════════════════════════════════════════════════════════
+                        PUBLIC WEBSITE — content & inbound requests from mashar.org
+                       ══════════════════════════════════════════════════════════ */}
+                    <Section label="Public Website" collapsed={collapsed} />
+
+                    <Item to="/admin/subscribers" icon={<Mail size={20} />} label="Subscribers" collapsed={collapsed} />
+                    <Item to="/admin/footer-newsletter" icon={<Mail size={20} />} label="Footer Newsletter" collapsed={collapsed} />
+                    <Item to="/admin/discovery" icon={<MessageSquare size={20} />} label="Discovery Requests" collapsed={collapsed} />
                     <Item to="/admin/public-inquiries" icon={<MessageSquare size={20} />} label="Public Inquiries" collapsed={collapsed} />
-                    <Item to="/admin/partner-requests" icon={<Handshake size={20} />} label="Partner Requests" collapsed={collapsed} />
+                    <Item
+                        to="/admin/partner-requests?inquiryType=join-team"
+                        icon={<GraduationCap size={20} />}
+                        label="Coach & Mentor Applications"
+                        collapsed={collapsed}
+                        matchQuery
+                    />
+                    <Item
+                        to="/admin/partner-requests?inquiryType=partner"
+                        icon={<Handshake size={20} />}
+                        label="Partner Requests"
+                        collapsed={collapsed}
+                        matchQuery
+                    />
 
                 </nav>
 
@@ -239,19 +254,40 @@ function Section({ label, collapsed }) {
     );
 }
 
-function Item({ to, icon, label, badge, collapsed }) {
+function Item({ to, icon, label, badge, collapsed, matchQuery }) {
+    const location = useLocation();
+
+    // When `matchQuery` is set, highlight only when the current URL's query
+    // string contains the exact key=value pair the link carries — this keeps
+    // two siblings that point at the same path with different query params
+    // (e.g. ?inquiryType=join-team vs ?inquiryType=partner) from both lighting
+    // up at once.
+    const customActive = matchQuery
+        ? (() => {
+            const [pathOnly, queryOnly = ""] = to.split("?");
+            if (location.pathname !== pathOnly) return false;
+            const linkParams = new URLSearchParams(queryOnly);
+            const currentParams = new URLSearchParams(location.search);
+            for (const [k, v] of linkParams.entries()) {
+                if (currentParams.get(k) !== v) return false;
+            }
+            return true;
+        })()
+        : null;
+
     return (
         <NavLink
             to={to}
             end
             title={label}
-            className={({ isActive }) =>
-                `flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 group
-                ${isActive
+            className={({ isActive }) => {
+                const active = customActive !== null ? customActive : isActive;
+                return `flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 group
+                ${active
                     ? "bg-indigo-600/10 text-indigo-400 font-medium"
                     : "text-slate-400 hover:bg-slate-800/50 hover:text-white"
-                }`
-            }
+                }`;
+            }}
         >
             <span className="shrink-0 transition-colors group-hover:text-indigo-400">{icon}</span>
             {!collapsed && (
