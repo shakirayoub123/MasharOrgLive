@@ -1252,7 +1252,7 @@ transition-colors duration-300 group-hover:text-[#F39300]">
             </section>
 
             {/* purpose driven */}
-            <section className="relative mx-auto px-6 md:px-12 lg:px-16 max-w-7xl py-8 sm:py-10 lg:py-12 overflow-hidden">
+            <section className="relative mx-auto px-6 md:px-12 lg:px-16 max-w-7xl mt-16 sm:mt-20 lg:mt-24 py-8 sm:py-10 lg:py-12 overflow-hidden">
                 {/* Background ambient decorative shapes */}
                 <div className="absolute top-1/2 left-0 -translate-y-1/2 w-72 h-72 bg-[#0f1c80]/5 rounded-full blur-3xl pointer-events-none -z-10" />
                 <div className="absolute top-1/3 right-0 w-80 h-80 bg-[#f39300]/5 rounded-full blur-3xl pointer-events-none -z-10" />

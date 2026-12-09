@@ -152,7 +152,7 @@ export default function BecomePartner() {
                     ) : (
                         <div className="bg-white border border-gray-200/80 rounded-3xl p-6 sm:p-10 shadow-[0_10px_40px_rgba(15,28,128,0.06)]">
                             <div className="mb-7">
-                                <h3 className="font-spartan font-bold text-2xl sm:text-[28px] text-[#0F1C80] mb-1.5">
+                                <h3 className="font-spartan font-bold text-2xl sm:text-[28px] text-black mb-1.5">
                                     Discuss a Partnership
                                 </h3>
                                 <p className="text-[13.5px] sm:text-[14px] text-gray-500">
