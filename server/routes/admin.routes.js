@@ -225,4 +225,8 @@ router.patch("/partner-requests/:id/status", partnerRequestsCtrl.updateStatus);
 router.patch("/partner-requests/:id/notes", partnerRequestsCtrl.updateNotes);
 router.delete("/partner-requests/:id", partnerRequestsCtrl.deleteRequest);
 
+// ✅ Google Analytics 4 Traffic Overview
+const analyticsCtrl = require("../controllers/admin/analytics.controller");
+router.get("/analytics", adminAuthMiddleware, analyticsCtrl.getTrafficOverview);
+
 module.exports = router;

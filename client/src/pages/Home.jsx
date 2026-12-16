@@ -574,7 +574,7 @@ const Home = () => {
             </section>
 
             {/* evolve section */}
-            <section className="px-6 md:px-10 lg:px-16 py-16 bg-white flex flex-col md:flex-row items-center justify-center gap-12 max-w-7xl mx-auto">
+            <section className="px-6 md:px-10 lg:px-16 py-16 md:py-20 lg:py-24 bg-white flex flex-col md:flex-row items-center justify-center gap-12 max-w-7xl mx-auto">
                 {/* LEFT: Images */}
                 <div className="relative flex justify-center md:justify-start w-full md:w-1/2">
                     <img
@@ -630,7 +630,7 @@ const Home = () => {
             </section>
 
             {/* human solutions  */}
-            <section className="py-10 md:mb-[64px] md:mt-[64px] px-4 md:px-7 lg:px-24 text-center  relative">
+            <section className="py-16 md:py-20 lg:py-24 px-4 md:px-7 lg:px-24 text-center relative">
                 {/* Background Rings (Top Left) */}
                 {/*<div className="absolute  top-5  left-0 z-0  pointer-events-none">*/}
                 {/*    <div*/}
@@ -729,7 +729,7 @@ const Home = () => {
 
             {/* grow section */}
 
-            <section className="relative py-12 md:py-[64px] flex items-center md:px-10 px-6 justify-center bg-white lg:px-20">
+            <section className="relative py-16 md:py-20 lg:py-24 flex items-center md:px-10 px-6 justify-center bg-white lg:px-20">
                 <div className="absolute -top-9 left-0">
                     {/* First Circle */}
                     <img
@@ -858,7 +858,7 @@ const Home = () => {
 
 
 
-            <section className="xl:pt-[100px] py-6 relative overflow-hidden">
+            <section className="py-16 md:py-20 lg:py-24 relative overflow-hidden">
                 {/* The white background helps the image look "faded" when opacity is lowered */}
                 <div className="relative bg-white">
                     <img
@@ -873,7 +873,7 @@ const Home = () => {
             </section>
 
             {/* Areas of impact */}
-            <section className="md:pt-[125px] md:pb-[125px]">
+            <section className="py-16 md:py-20 lg:py-24">
                 {/* ================= HEADING ================= */}
                 <div className="relative text-center px-6  pt-12">
                     <img
@@ -962,7 +962,7 @@ const Home = () => {
 
             {/* inspire */}
 
-            <section className="py-10 sm-px-6 md:px-20 md:pt-[64px] bg-white text-center ">
+            <section className="py-16 md:py-20 lg:py-24 px-6 md:px-20 bg-white text-center">
                 <div className="absolute pointer-events-none">
                     <div
                         className="absolute rounded-full"
@@ -1072,7 +1072,7 @@ transition-colors duration-300 group-hover:text-[#F39300]">
             </section>
 
             {/* founder section  */}
-            <section className="py-24 px-6 md:px-[130px] bg-white font-sans relative overflow-hidden">
+            <section className="py-16 md:py-20 lg:py-24 px-6 md:px-[130px] bg-white font-sans relative overflow-hidden">
                 {/* Background Pattern (Diagonal Lines) */}
                 <div className="absolute top-0 -right-12 w-32 h-32 text-[#0b315e] rounded-full opacity-[15%] pointer-events-none overflow-hidden">
                     <svg
@@ -1161,7 +1161,7 @@ transition-colors duration-300 group-hover:text-[#F39300]">
             {/* 15+ global */}
 
             <section
-                className="py-16 px-6 relative bg-cover bg-center bg-no-repeat"
+                className="py-16 md:py-20 lg:py-24 px-6 relative bg-cover bg-center bg-no-repeat"
                 style={{ backgroundImage: `url(${statsBg})` }}
             >
                 {/* Overlay for better readability */}
@@ -1200,7 +1200,7 @@ transition-colors duration-300 group-hover:text-[#F39300]">
 
             {/* purpose driven */}
 
-            <section className="relative mx-auto px-6 md:px-12 lg:px-[130px] max-w-7xl py-20 lg:py-[120px] gap-12 items-center">
+            <section className="relative mx-auto px-6 md:px-12 lg:px-[130px] max-w-7xl py-16 md:py-20 lg:py-24 gap-12 items-center">
                 {/* Left Content */}
                 <h2 className="text-3xl md:text-[46px] font-medium font-spartan mb-12 leading-tight text-center">
   <span className="relative inline-block">
@@ -1278,7 +1278,7 @@ transition-colors duration-300 group-hover:text-[#F39300]">
                 </div>
             </section>
 
-            <section className=" pt-20 pb-10 text-center relative ">
+            <section className="py-16 md:py-20 lg:py-24 text-center relative">
                 {/* Background Rings (Top Left) */}
                 <div className="absolute  top-5  left-0 z-0  pointer-events-none">
                     <div
@@ -1335,7 +1335,7 @@ transition-colors duration-300 group-hover:text-[#F39300]">
             </section>
 
             {/* testimonials */}
-            <section className="relative pt-8 sm-pb-32  px-6 md:px-10 bg-white text-center">
+            <section className="relative py-16 md:py-20 lg:py-24 px-6 md:px-10 bg-white text-center">
                 <img
                     src={CornorGroup}
                     alt="corner decoration"
@@ -1360,7 +1360,7 @@ transition-colors duration-300 group-hover:text-[#F39300]">
 
             {/* frequently asked questions  */}
 
-            <section className="relative mx-auto px-6 md:py-[84px] lg:px-[130px]   max-w-7xl py-10  gap-12 items-center">
+            <section className="relative mx-auto px-6 lg:px-[130px] max-w-7xl py-16 md:py-20 lg:py-24 gap-12 items-center">
                 <div className="absolute -bottom-0 top-[9px] left-[-252px]">
                     <img
                         src={LeftCornorGroup}
@@ -1508,7 +1508,7 @@ transition-colors duration-300 group-hover:text-[#F39300]">
             </section>
 
             {/* logos */}
-            <section className="md:pt-[60px] md:pb-[64px] text-center relative ">
+            <section className="py-16 md:py-20 lg:py-24 text-center relative">
                 {/* Background Rings (Top Left) */}
                 <div className="absolute  top-5  left-0 z-0  pointer-events-none">
                     <div
@@ -1567,7 +1567,7 @@ transition-colors duration-300 group-hover:text-[#F39300]">
                 <LeadersSection />
             </section>
             {/* start conversation */}
-            <section className="relative md:pt-[84px] md:pb-[84px] py-16 md:py-20 px-6 md:px-12 text-center text-black mb-24">
+            <section className="relative py-16 md:py-20 lg:py-24 px-6 md:px-12 text-center text-black">
                 <div className="absolute -bottom-0 top-[330px] left-0">
                     <img
                         src={LeftCornorGroup}
