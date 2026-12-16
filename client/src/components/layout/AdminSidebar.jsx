@@ -20,6 +20,7 @@ import {
     Heart,
     Mail,
     Handshake,
+    TrendingUp,
 } from "lucide-react";
 
 export default function AdminSidebar({ collapsed, mobileOpen, closeMobile }) {
@@ -94,6 +95,7 @@ export default function AdminSidebar({ collapsed, mobileOpen, closeMobile }) {
 
                     <Section label="Overview" collapsed={collapsed} />
                     <Item to="/admin" icon={<BarChart2 size={20} />} label="Dashboard" collapsed={collapsed} />
+                    <Item to="/admin/analytics" icon={<TrendingUp size={20} />} label="Google Analytics" collapsed={collapsed} />
 
                     {/* ══════════════════════════════════════════════════════════
                         ALUMNI PORTAL — controls for the logged-in alumni experience
