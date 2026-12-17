@@ -1,0 +1,13 @@
+<% sections.forEach(function (section) { %>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 22px;border-collapse:collapse;">
+    <tr>
+        <td colspan="2" style="padding:0 0 10px;font-size:15px;font-weight:700;color:#0F1C80;"><span style="border-left:4px solid #F39300;padding-left:10px;"><%= section.title %></span></td>
+    </tr>
+    <% section.fields.forEach(function (field) { %>
+    <tr>
+        <td width="34%" valign="top" style="padding:10px 12px;border:1px solid #e6e9f0;background:#f3f5f9;font-size:13px;line-height:1.5;font-weight:600;color:#4b5563;"><%= field.label %></td>
+        <td valign="top" dir="auto" style="padding:10px 12px;border:1px solid #e6e9f0;font-size:14px;line-height:1.55;color:<%= field.value ? '#111827' : '#9ca3af' %>;word-break:break-word;"><% (field.value || "Not provided").split("\n").forEach(function (line, i) { %><% if (i) { %><br><% } %><%= line %><% }) %></td>
+    </tr>
+    <% }) %>
+</table>
+<% }) %>

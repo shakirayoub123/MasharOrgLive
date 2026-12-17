@@ -21,6 +21,7 @@ import Books from "../components/Books.jsx";
 import BecomePartner from "../pages/BecomePartner.jsx";
 import JoinOurTeam from "../pages/JoinOurTeam.jsx";
 import BecomeMentor from "../pages/BecomeMentor.jsx";
+import MentorProfile from "../pages/MentorProfile.jsx";
 import NotFound from "../pages/NotFound.jsx";
 
 // ── Auth Pages ──
@@ -108,6 +109,9 @@ const browserRoutes = createBrowserRouter([
       { path: "mentor", element: <BecomeMentor /> },
     ],
   },
+
+  // ── Standalone form, shared by direct link only (no navbar or footer) ──
+  { path: "/mentor-profile", element: <MentorProfile /> },
 
   // ── 🔐 Auth Pages ──────────────────────────
   { path: "/admin-login", element: <AdminLogin /> },

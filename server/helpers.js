@@ -111,8 +111,9 @@ const getPrimaryAdminEmail = () => {
  * @param {string} subject - sender email
  * @param {string} templateName - e.g. 'alumniReceived'
  * @param {object} templateVars - variables to inject into the template
+ * @param {{ attachments?: object[], replyTo?: string }} [options] - extra nodemailer fields
  */
-async function sendMail(to, subject, templateName, templateVars) {
+async function sendMail(to, subject, templateName, templateVars, options = {}) {
     console.log("========== sendMail() called ==========");
     console.log({
         to,
@@ -200,7 +201,8 @@ async function sendMail(to, subject, templateName, templateVars) {
             from: `"${process.env.APP_NAME}" <${fromEmail}>`,
             to,
             subject: subject,
-            html
+            html,
+            ...options
         });
 
         console.log(`Email sent to ${to}: ${info.messageId}`);

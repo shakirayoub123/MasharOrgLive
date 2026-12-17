@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>We have received your mentor profile</title>
+</head>
+<body style="margin:0;padding:0;background:#f4f6fb;font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#1f2937;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f6fb;">
+<tr><td align="center" style="padding:24px 12px;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:640px;background:#ffffff;border:1px solid #e5e7eb;border-radius:12px;">
+    <tr>
+        <td bgcolor="#0F1C80" style="background:#0F1C80;padding:26px 24px;border-bottom:4px solid #F39300;border-radius:12px 12px 0 0;">
+            <div style="font-size:13px;font-weight:600;color:#F9B84D;padding-bottom:6px;">Executive &amp; Leadership Mentor Network</div>
+            <div style="font-size:22px;line-height:1.3;font-weight:700;color:#ffffff;">We have received your profile</div>
+            <div style="font-size:13px;line-height:1.5;color:#d5d9f2;padding-top:6px;">Reference <%= reference %><br><%= submittedAt %></div>
+        </td>
+    </tr>
+    <tr>
+        <td style="padding:26px 24px;font-size:14px;line-height:1.6;color:#374151;">
+            <p style="margin:0 0 14px;">Dear <strong><%= name %></strong>,</p>
+            <p style="margin:0 0 16px;">Thank you for your interest in joining Mashar&rsquo;s Executive &amp; Leadership Mentor Network. We have received your profile and supporting documents. A PDF copy of your completed profile is attached for your records.</p>
+            <div style="background:#fff8ee;border:1px solid #fbe3bd;border-radius:8px;padding:12px 16px;margin:0 0 24px;">
+                <strong>What happens next</strong><br>
+                Mashar will contact shortlisted mentors for evaluation. Your final professional profile will be shared with you for approval before any external circulation.
+            </div>
+            <%- include("mentor_profile_fields", { sections }) %>
+            <p style="margin:0 0 14px;">If anything needs correcting, write to <a href="mailto:info@mashar.org" style="color:#0F1C80;">info@mashar.org</a> and quote your reference.</p>
+            <p style="margin:0;">Warm regards,<br><strong>The Mashar Team</strong></p>
+        </td>
+    </tr>
+    <tr>
+        <td align="center" style="padding:18px 24px;background:#f9fafb;border-top:1px solid #f0f2f5;border-radius:0 0 12px 12px;font-size:12px;color:#6b7280;">
+            Mashar &bull; <a href="https://mashar.org" style="color:#0F1C80;text-decoration:none;">mashar.org</a>
+        </td>
+    </tr>
+</table>
+</td></tr>
+</table>
+</body>
+</html>
