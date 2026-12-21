@@ -20,7 +20,6 @@ import Videos from "../components/videos.jsx";
 import Books from "../components/Books.jsx";
 import BecomePartner from "../pages/BecomePartner.jsx";
 import JoinOurTeam from "../pages/JoinOurTeam.jsx";
-import BecomeMentor from "../pages/BecomeMentor.jsx";
 import MentorProfile from "../pages/MentorProfile.jsx";
 import NotFound from "../pages/NotFound.jsx";
 
@@ -104,9 +103,6 @@ const browserRoutes = createBrowserRouter([
       { path: "join-team", element: <JoinOurTeam /> },
       { path: "join-our-network", element: <JoinOurTeam /> },
       { path: "join-network", element: <JoinOurTeam /> },
-      { path: "become-a-mentor", element: <BecomeMentor /> },
-      { path: "become-mentor", element: <BecomeMentor /> },
-      { path: "mentor", element: <BecomeMentor /> },
     ],
   },
 
