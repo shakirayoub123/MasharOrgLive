@@ -42,7 +42,15 @@ exports.submit = async (req, res) => {
             contentType: "application/pdf",
         };
         const view = {
-            name: answers.name, email: answers.email, reference, submittedAt, sections: fillSections(answers),
+            name: answers.name,
+            role: answers.role || "",
+            location: answers.location || "",
+            email: answers.email,
+            phone: answers.phone || "",
+            linkedin: answers.linkedin || "",
+            reference,
+            submittedAt,
+            sections: fillSections(answers),
         };
         const documents = [cv, ...credentials];
 
@@ -50,7 +58,7 @@ exports.submit = async (req, res) => {
         try {
             await sendMail(
                 adminRecipients(),
-                `New Mentor Profile: ${answers.name} (${reference})`,
+                `Executive Mentor Network | New Profile Received – ${answers.name}`,
                 "mentor_profile_admin",
                 { ...view, documents: [pdfAttachment.filename, ...documents.map((f) => f.originalname)] },
                 {
@@ -73,7 +81,7 @@ exports.submit = async (req, res) => {
         try {
             await sendMail(
                 answers.email,
-                "We have received your Mashar Mentor Profile",
+                "Mashar Executive & Leadership Mentor Network | Profile Acknowledgment",
                 "mentor_profile_applicant",
                 view,
                 { attachments: [pdfAttachment] }
