@@ -32,6 +32,7 @@ import component217 from "../assets/Property 1=Component 217.png";
 import component216 from "../assets/Property 1=Component 216.png";
 import component215 from "../assets/Property 1=Component 215.png";
 import component214 from "../assets/Property 1=Component 214.png";
+import HeroSpotlightBanner from "../components/HeroSpotlightBanner";
 
 import statsBg from "../assets/150.png";
 import ArrowButton from "../components/Arrowbutton";
@@ -202,6 +203,7 @@ const Home = () => {
     const [showPopup, setShowPopup] = useState(false);
     const [openIndex, setOpenIndex] = useState(0);
     const [slidesToShow, setSlidesToShow] = useState(3);
+    const [spotlightActive, setSpotlightActive] = useState(false);
 
     useEffect(() => {
         const handleResize = () => {
@@ -329,7 +331,9 @@ const Home = () => {
             {showPopup && (
                 <NewsletterPopup isOpen={showPopup} onClose={handleClosePopup} />
             )}
+            <HeroSpotlightBanner onActiveChange={setSpotlightActive} />
             {/* ══ HERO SECTION ══ */}
+            {!spotlightActive && (
             <section
                 className="relative pt-10 sm:pt-12 lg:pt-16 pb-5 sm:pb-7 overflow-hidden"
                 style={{
@@ -572,6 +576,7 @@ const Home = () => {
                     </div>
                 </div>
             </section>
+            )}
 
             {/* evolve section */}
             <section className="px-6 md:px-10 lg:px-16 py-16 md:py-20 lg:py-24 bg-white flex flex-col md:flex-row items-center justify-center gap-12 max-w-7xl mx-auto">

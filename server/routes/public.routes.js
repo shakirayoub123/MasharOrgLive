@@ -84,4 +84,7 @@ router.post("/partner/request", async (req, res) => {
     }
 });
 
+const heroSpotlightCtrl = require("../controllers/admin/heroSpotlight.controller");
+router.get("/hero-spotlight", heroSpotlightCtrl.getPublicSpotlight);
+
 module.exports = router;

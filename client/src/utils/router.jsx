@@ -33,6 +33,7 @@ import VerifyEmail from "../pages/VerifyEmail.jsx";
 // ── Admin Pages ──
 import AdminDashboard from "../pages/admin/AdminDashboard.jsx";
 import AdminAnalytics from "../pages/admin/AdminAnalytics.jsx";
+import AdminHeroSpotlight from "../pages/admin/AdminHeroSpotlight.jsx";
 import AdminProfile from "../pages/admin/AdminProfile.jsx";
 import AdminAlumniApproval from "../pages/admin/AdminAlumniApproval.jsx";
 import AdminBadgeRequests from "../pages/admin/AdminBadgeRequests.jsx";
@@ -128,6 +129,7 @@ const browserRoutes = createBrowserRouter([
       { index: true, element: <AdminDashboard /> },
       { path: "dashboard", element: <AdminDashboard /> },
       { path: "analytics", element: <AdminAnalytics /> },
+      { path: "hero-spotlight", element: <AdminHeroSpotlight /> },
       { path: "profile", element: <AdminProfile /> },
 
       // Alumni Management

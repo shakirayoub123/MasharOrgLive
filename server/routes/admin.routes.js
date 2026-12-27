@@ -229,4 +229,9 @@ router.delete("/partner-requests/:id", partnerRequestsCtrl.deleteRequest);
 const analyticsCtrl = require("../controllers/admin/analytics.controller");
 router.get("/analytics", adminAuthMiddleware, analyticsCtrl.getTrafficOverview);
 
+// ✅ Hero Spotlight (scheduled promo banner)
+const heroSpotlightCtrl = require("../controllers/admin/heroSpotlight.controller");
+router.get("/hero-spotlight", adminAuthMiddleware, heroSpotlightCtrl.getAdminSpotlight);
+router.put("/hero-spotlight", adminAuthMiddleware, upload.single("image"), heroSpotlightCtrl.upsertAdminSpotlight);
+
 module.exports = router;

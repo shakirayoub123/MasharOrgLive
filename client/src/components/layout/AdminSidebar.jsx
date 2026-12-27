@@ -21,6 +21,7 @@ import {
     Mail,
     Handshake,
     TrendingUp,
+    Sparkles,
 } from "lucide-react";
 
 export default function AdminSidebar({ collapsed, mobileOpen, closeMobile }) {
@@ -211,6 +212,8 @@ export default function AdminSidebar({ collapsed, mobileOpen, closeMobile }) {
                         PUBLIC WEBSITE — content & inbound requests from mashar.org
                        ══════════════════════════════════════════════════════════ */}
                     <Section label="Public Website" collapsed={collapsed} />
+
+                    <Item to="/admin/hero-spotlight" icon={<Sparkles size={20} />} label="Hero Spotlight" collapsed={collapsed} />
 
                     <Item to="/admin/subscribers" icon={<Mail size={20} />} label="Subscribers" collapsed={collapsed} />
                     <Item to="/admin/footer-newsletter" icon={<Mail size={20} />} label="Footer Newsletter" collapsed={collapsed} />
