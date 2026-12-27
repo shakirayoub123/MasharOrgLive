@@ -188,27 +188,23 @@ export default function HeroSpotlightBanner({ onActiveChange }) {
                         </div>
                     </div>
 
-                    {/* RIGHT IMAGE WITH CURVED ORANGE SWOOSH */}
-                    <div className="lg:col-span-6 relative h-[280px] sm:h-[340px] lg:h-[420px] rounded-2xl overflow-hidden shadow-md border border-[#DDE0FF]">
+                    {/* RIGHT IMAGE — SEAMLESS BLEND (NO FRAME) */}
+                    <div
+                        className="lg:col-span-6 relative h-[280px] sm:h-[340px] lg:h-[420px] overflow-hidden"
+                        style={{
+                            WebkitMaskImage:
+                                "linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%), linear-gradient(to bottom, transparent 0%, black 10%, black 88%, transparent 100%)",
+                            WebkitMaskComposite: "destination-in",
+                            maskImage:
+                                "linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%), linear-gradient(to bottom, transparent 0%, black 10%, black 88%, transparent 100%)",
+                            maskComposite: "intersect",
+                        }}
+                    >
                         <img
                             src={imgSrc}
                             alt={spotlight.title}
                             className="absolute inset-0 w-full h-full object-cover object-center"
                         />
-                        <svg
-                            viewBox="0 0 120 400"
-                            preserveAspectRatio="none"
-                            className="hidden lg:block absolute inset-y-0 left-0 h-full w-20 pointer-events-none"
-                        >
-                            <path
-                                d="M0,0 L110,0 C35,120 35,280 110,400 L0,400 Z"
-                                fill="#F9FAFF"
-                            />
-                            <path
-                                d="M110,0 C35,120 35,280 110,400 L94,400 C20,280 20,120 94,0 Z"
-                                fill="#F39300"
-                            />
-                        </svg>
                     </div>
                 </div>
 
