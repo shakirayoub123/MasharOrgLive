@@ -188,22 +188,19 @@ export default function HeroSpotlightBanner({ onActiveChange }) {
                         </div>
                     </div>
 
-                    {/* RIGHT IMAGE — SEAMLESS BLEND (NO FRAME) */}
-                    <div
-                        className="lg:col-span-6 relative h-[280px] sm:h-[340px] lg:h-[420px] overflow-hidden"
-                        style={{
-                            WebkitMaskImage:
-                                "linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%), linear-gradient(to bottom, transparent 0%, black 10%, black 88%, transparent 100%)",
-                            WebkitMaskComposite: "destination-in",
-                            maskImage:
-                                "linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%), linear-gradient(to bottom, transparent 0%, black 10%, black 88%, transparent 100%)",
-                            maskComposite: "intersect",
-                        }}
-                    >
+                    {/* RIGHT IMAGE — CLEAN LEFT-EDGE BLEND (NO FRAME) */}
+                    <div className="lg:col-span-6 relative h-[280px] sm:h-[340px] lg:h-[420px] overflow-hidden">
                         <img
                             src={imgSrc}
                             alt={spotlight.title}
                             className="absolute inset-0 w-full h-full object-cover object-center"
+                        />
+                        <div
+                            className="hidden lg:block pointer-events-none absolute inset-y-0 left-0 w-32"
+                            style={{
+                                background:
+                                    "linear-gradient(to right, #F6F7FF 0%, rgba(246,247,255,0.65) 40%, transparent 100%)",
+                            }}
                         />
                     </div>
                 </div>
