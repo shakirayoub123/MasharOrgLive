@@ -88,18 +88,18 @@ export default function HeroSpotlightBanner({ onActiveChange }) {
         Array.isArray(spotlight.images) && spotlight.images.length > 0
             ? spotlight.images
             : spotlight.imageUrl
-            ? [spotlight.imageUrl]
-            : [];
+                ? [spotlight.imageUrl]
+                : [];
 
     const sliderImages =
         rawImages.length > 0
             ? rawImages.map((u) =>
-                  resolveAssetUrl(
-                      u.startsWith("/uploads/") && !u.startsWith("/uploads/images/")
-                          ? u.replace("/uploads/", "/uploads/images/")
-                          : u
-                  )
-              )
+                resolveAssetUrl(
+                    u.startsWith("/uploads/") && !u.startsWith("/uploads/images/")
+                        ? u.replace("/uploads/", "/uploads/images/")
+                        : u
+                )
+            )
             : [fallbackCourseImg];
 
     const sliderSettings = {
@@ -119,7 +119,7 @@ export default function HeroSpotlightBanner({ onActiveChange }) {
 
     return (
         <section
-            className="relative pt-3 sm:pt-4 lg:pt-5 pb-5 sm:pb-7 overflow-hidden"
+            className="relative pt-10 sm:pt-12 lg:pt-14 pb-5 sm:pb-7 overflow-hidden"
             style={{
                 background: "linear-gradient(135deg, #EEF1FF 0%, #F9FAFF 45%, #FFFDF8 70%, #FFF4E2 100%)",
             }}
@@ -162,21 +162,16 @@ export default function HeroSpotlightBanner({ onActiveChange }) {
                             )}
                         </div>
 
-                        <h1 className="font-spartan font-bold tracking-tight leading-[1.08] text-[34px] sm:text-[42px] md:text-[46px] lg:text-[46px] xl:text-[52px] text-[#222b60]">
-                            <span>{first}</span>
-                            {second && (
-                                <>
-                                    <br />
-                                    <span className="text-[#f39300]">{second}</span>
-                                </>
-                            )}
+                        <h1 className="font-spartan font-bold tracking-tight leading-[1.08] text-[30px] sm:text-[38px] md:text-[42px] lg:text-[42px] xl:text-[46px] text-[#222b60]">
+                            <span>{spotlight.title || "Executive Leadership Mentoring for Succession Planning"}</span>
+                            <span className="block mt-1.5 text-[24px] sm:text-[30px] md:text-[34px] lg:text-[34px] xl:text-[38px] text-[#f39300]">
+                                {spotlight.programName || "Choosing and Enabling Your Successor"}
+                            </span>
                         </h1>
 
-                        {spotlight.subtitle && (
-                            <p className="mt-3 md:mt-4 font-poppins text-[14px] sm:text-[15px] leading-[1.65] text-gray-600 max-w-[540px] mx-auto lg:mx-0">
-                                {spotlight.subtitle}
-                            </p>
-                        )}
+                        <p className="mt-3 md:mt-4 font-poppins text-[14px] sm:text-[15px] leading-[1.65] text-gray-600 max-w-[540px] mx-auto lg:mx-0">
+                            {spotlight.subtitle || "Experienced Kuwait and GCC executives mentoring your next leaders through the real decisions of the role."}
+                        </p>
 
                         <div className="mt-5 lg:mt-6 flex flex-wrap items-center justify-center lg:justify-start gap-3">
                             <button
@@ -184,7 +179,7 @@ export default function HeroSpotlightBanner({ onActiveChange }) {
                                 onClick={handleCta}
                                 className="flex items-center justify-center gap-2 bg-[#f39300] hover:bg-[#dc8500] text-white font-poppins font-medium text-[13px] sm:text-[13.5px] px-4 sm:px-5 py-2 rounded-full whitespace-nowrap shadow-sm transition-colors duration-200 cursor-pointer"
                             >
-                                <span>{spotlight.ctaText || "Explore Program"}</span>
+                                <span>{spotlight.ctaText || "Request Program Details"}</span>
                                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
                                     <path d="M5 12h14M12 5l7 7-7 7" />
                                 </svg>
@@ -200,7 +195,7 @@ export default function HeroSpotlightBanner({ onActiveChange }) {
                                 }
                                 className="flex items-center justify-center gap-2 bg-white border-[1.5px] border-[#1e2554] hover:bg-[#1e2554] hover:text-white transition-colors duration-200 text-[#1e2554] font-poppins font-medium text-[13px] sm:text-[13.5px] px-4 sm:px-5 py-2 rounded-full whitespace-nowrap cursor-pointer"
                             >
-                                <span>Talk to a Leadership Advisor</span>
+                                <span>{spotlight.secondaryCtaText || "Talk to a Leadership Advisor"}</span>
                                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
                                     <path d="M5 12h14M12 5l7 7-7 7" />
                                 </svg>
@@ -230,15 +225,15 @@ export default function HeroSpotlightBanner({ onActiveChange }) {
                         </div>
 
                         {/* RIGHT BLUE LABELS overlapping right portrait edge */}
-                        <div className="absolute top-[125px] sm:top-[145px] lg:top-[150px] -translate-y-1/2 -right-8 sm:-right-12 lg:-right-14 flex flex-col gap-2 z-20">
+                        <div className="absolute top-[125px] sm:top-[145px] lg:top-[150px] -translate-y-1/2 -right-10 sm:-right-14 lg:-right-16 flex flex-col gap-2 z-20">
                             {[
-                                "ICF\nAccredited\nExcellence",
-                                "Human\nCentered\nApproach",
-                                "Proven\nRegional\nImpact",
+                                spotlight.navyTag1 || "Executive-Level\nMentors",
+                                spotlight.navyTag2 || "Confidential\nOne-to-One",
+                                spotlight.navyTag3 || "Kuwait & GCC\nExpertise",
                             ].map((text, i) => (
                                 <div
                                     key={i}
-                                    className="bg-[#0f1c80] text-white text-[10px] sm:text-[11px] font-poppins font-normal text-center px-2.5 sm:px-3 py-2 sm:py-2.5 rounded-[14px] sm:rounded-[16px] shadow-lg w-[82px] sm:w-[94px] leading-tight whitespace-pre-line"
+                                    className="bg-[#0f1c80] text-white text-[10px] sm:text-[11px] font-poppins font-normal text-center px-2.5 sm:px-3 py-2 sm:py-2.5 rounded-[14px] sm:rounded-[16px] shadow-lg w-[82px] sm:w-[94px] min-h-[58px] sm:min-h-[64px] flex items-center justify-center leading-tight whitespace-pre-line"
                                 >
                                     {text}
                                 </div>
@@ -250,26 +245,23 @@ export default function HeroSpotlightBanner({ onActiveChange }) {
                             {/* Left Orange Blocks */}
                             <div className="grid grid-rows-2 gap-2.5 sm:gap-3">
                                 <div className="bg-[#f39300] rounded-2xl p-4 sm:p-5 text-white flex flex-col justify-center items-center text-center shadow-sm">
-                                    <span className="font-spartan font-bold text-3xl sm:text-4xl leading-none">
-                                        2K+
+                                    <span className="font-spartan font-bold text-lg sm:text-xl leading-snug">
+                                        {spotlight.orangeCard1Title || "Choose. Prepare. Hand over."}
                                     </span>
-                                    <span className="font-poppins font-semibold text-[11px] sm:text-[12px] mt-1">
-                                        Certified Coaches
-                                    </span>
-                                    <span className="font-poppins text-white/90 text-[10px] sm:text-[11px] mt-1 leading-snug">
-                                        Empowering Growth Journeys
+                                    <span className="font-poppins text-white/95 text-[11px] sm:text-[12px] mt-1.5 leading-snug">
+                                        {spotlight.orangeCard1Subtitle || "A clear path to confident succession"}
                                     </span>
                                 </div>
 
-                                <div className="bg-[#f39300] rounded-2xl flex items-center justify-between px-4 sm:px-5 gap-2 text-white shadow-sm">
-                                    <p className="font-poppins font-semibold text-white leading-tight text-[12px] sm:text-[14px]">
-                                        future ready<br />Leaders
-                                    </p>
+                                <div className="bg-[#f39300] rounded-2xl p-4 sm:p-5 flex flex-col items-center justify-center text-center gap-2 text-white shadow-sm">
                                     <img
                                         src={heroNetworkImg}
                                         alt="Growth chart"
-                                        className="w-8 h-8 sm:w-10 sm:h-10 object-contain shrink-0"
+                                        className="w-7 h-7 sm:w-8 sm:h-8 object-contain shrink-0"
                                     />
+                                    <p className="font-poppins font-semibold text-white leading-tight text-[12px] sm:text-[14px]">
+                                        {spotlight.orangeCard2Text || "Successors ready to lead"}
+                                    </p>
                                 </div>
                             </div>
 
@@ -281,7 +273,7 @@ export default function HeroSpotlightBanner({ onActiveChange }) {
                                             <img
                                                 src={src}
                                                 alt={`${spotlight.title} ${index + 1}`}
-                                                className="block object-cover object-top w-full h-full"
+                                                className="block object-cover object-[center_15%] w-full h-full"
                                             />
                                         </div>
                                     ))}
@@ -295,15 +287,15 @@ export default function HeroSpotlightBanner({ onActiveChange }) {
                                 src={
                                     spotlight.bannerImage
                                         ? resolveAssetUrl(
-                                              spotlight.bannerImage.startsWith("/uploads/") &&
-                                                  !spotlight.bannerImage.startsWith("/uploads/images/")
-                                                  ? spotlight.bannerImage.replace("/uploads/", "/uploads/images/")
-                                                  : spotlight.bannerImage
-                                          )
+                                            spotlight.bannerImage.startsWith("/uploads/") &&
+                                                !spotlight.bannerImage.startsWith("/uploads/images/")
+                                                ? spotlight.bannerImage.replace("/uploads/", "/uploads/images/")
+                                                : spotlight.bannerImage
+                                        )
                                         : heroImg
                                 }
                                 alt="Diverse leadership team"
-                                className="object-cover object-top w-full h-full"
+                                className="object-cover object-[center_35%] w-full h-full"
                             />
                         </div>
                     </div>
@@ -313,7 +305,7 @@ export default function HeroSpotlightBanner({ onActiveChange }) {
                 <div className="mt-5 lg:mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
                     {[
                         {
-                            label: "Succession Planning",
+                            label: spotlight.bottomCardLabel || "Succession Mentoring",
                             isNew: true,
                             targetTab: "mentoring",
                             scrollToId: "executive-mentoring",

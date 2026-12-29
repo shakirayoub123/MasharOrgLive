@@ -16,9 +16,18 @@ exports.upsertAdminSpotlight = async (req, res) => {
             isActive,
             badge,
             title,
+            programName,
             subtitle,
             ctaText,
             ctaLink,
+            secondaryCtaText,
+            orangeCard1Title,
+            orangeCard1Subtitle,
+            orangeCard2Text,
+            navyTag1,
+            navyTag2,
+            navyTag3,
+            bottomCardLabel,
             startAt,
             endAt,
             showCountdown,
@@ -29,11 +38,20 @@ exports.upsertAdminSpotlight = async (req, res) => {
         if (!doc) doc = new HeroSpotlight();
 
         doc.isActive = isActive === true || isActive === "true";
-        doc.badge = (badge || "New Program").trim();
+        doc.badge = (badge || "New at Mashar. Who leads after you?").trim();
         doc.title = (title || "").trim();
+        doc.programName = (programName || "Choosing and Enabling Your Successor").trim();
         doc.subtitle = (subtitle || "").trim();
-        doc.ctaText = (ctaText || "Explore Program").trim();
+        doc.ctaText = (ctaText || "Request Program Details").trim();
         doc.ctaLink = (ctaLink || "/explorePrograms").trim();
+        doc.secondaryCtaText = (secondaryCtaText || "Talk to a Leadership Advisor").trim();
+        doc.orangeCard1Title = (orangeCard1Title || "Choose. Prepare. Hand over.").trim();
+        doc.orangeCard1Subtitle = (orangeCard1Subtitle || "A clear path to confident succession").trim();
+        doc.orangeCard2Text = (orangeCard2Text || "Successors ready to lead").trim();
+        doc.navyTag1 = (navyTag1 || "Executive-Level Mentors").trim();
+        doc.navyTag2 = (navyTag2 || "Confidential One-to-One").trim();
+        doc.navyTag3 = (navyTag3 || "Kuwait & GCC Expertise").trim();
+        doc.bottomCardLabel = (bottomCardLabel || "Succession Mentoring").trim();
         doc.startAt = startAt ? new Date(startAt) : null;
         doc.endAt = endAt ? new Date(endAt) : null;
         doc.showCountdown = showCountdown === true || showCountdown === "true";

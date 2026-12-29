@@ -31,11 +31,20 @@ export default function AdminHeroSpotlight() {
 
     const [form, setForm] = useState({
         isActive: false,
-        badge: "New Program",
-        title: "Executive Mentoring for Succession Planning",
-        subtitle: "Prepare senior leaders for broader executive roles with bilingual, ICF-accredited mentoring.",
-        ctaText: "Explore Program",
+        badge: "New at Mashar. Who leads after you?",
+        title: "Executive Leadership Mentoring for Succession Planning",
+        programName: "Choosing and Enabling Your Successor",
+        subtitle: "Experienced Kuwait and GCC executives mentoring your next leaders through the real decisions of the role.",
+        ctaText: "Request Program Details",
         ctaLink: "/explorePrograms#executive-mentoring",
+        secondaryCtaText: "Talk to a Leadership Advisor",
+        orangeCard1Title: "Choose. Prepare. Hand over.",
+        orangeCard1Subtitle: "A clear path to confident succession",
+        orangeCard2Text: "Successors ready to lead",
+        navyTag1: "Executive-Level Mentors",
+        navyTag2: "Confidential One-to-One",
+        navyTag3: "Kuwait & GCC Expertise",
+        bottomCardLabel: "Succession Mentoring",
         startAt: "",
         endAt: "",
         showCountdown: true,
@@ -61,11 +70,20 @@ export default function AdminHeroSpotlight() {
                 if (d) {
                     setForm({
                         isActive: !!d.isActive,
-                        badge: d.badge || "New Program",
+                        badge: d.badge || "New at Mashar. Who leads after you?",
                         title: d.title || "",
+                        programName: d.programName || "Choosing and Enabling Your Successor",
                         subtitle: d.subtitle || "",
-                        ctaText: d.ctaText || "Explore Program",
+                        ctaText: d.ctaText || "Request Program Details",
                         ctaLink: d.ctaLink || "/explorePrograms",
+                        secondaryCtaText: d.secondaryCtaText || "Talk to a Leadership Advisor",
+                        orangeCard1Title: d.orangeCard1Title || "Choose. Prepare. Hand over.",
+                        orangeCard1Subtitle: d.orangeCard1Subtitle || "A clear path to confident succession",
+                        orangeCard2Text: d.orangeCard2Text || "Successors ready to lead",
+                        navyTag1: d.navyTag1 || "Executive-Level Mentors",
+                        navyTag2: d.navyTag2 || "Confidential One-to-One",
+                        navyTag3: d.navyTag3 || "Kuwait & GCC Expertise",
+                        bottomCardLabel: d.bottomCardLabel || "Succession Mentoring",
                         startAt: toLocalInput(d.startAt),
                         endAt: toLocalInput(d.endAt),
                         showCountdown: d.showCountdown !== false,
@@ -141,9 +159,18 @@ export default function AdminHeroSpotlight() {
             fd.append("isActive", String(form.isActive));
             fd.append("badge", form.badge);
             fd.append("title", form.title);
+            fd.append("programName", form.programName);
             fd.append("subtitle", form.subtitle);
             fd.append("ctaText", form.ctaText);
             fd.append("ctaLink", form.ctaLink);
+            fd.append("secondaryCtaText", form.secondaryCtaText);
+            fd.append("orangeCard1Title", form.orangeCard1Title);
+            fd.append("orangeCard1Subtitle", form.orangeCard1Subtitle);
+            fd.append("orangeCard2Text", form.orangeCard2Text);
+            fd.append("navyTag1", form.navyTag1);
+            fd.append("navyTag2", form.navyTag2);
+            fd.append("navyTag3", form.navyTag3);
+            fd.append("bottomCardLabel", form.bottomCardLabel);
             fd.append("startAt", form.startAt ? new Date(form.startAt).toISOString() : "");
             fd.append("endAt", form.endAt ? new Date(form.endAt).toISOString() : "");
             fd.append("showCountdown", String(form.showCountdown));
@@ -264,6 +291,19 @@ export default function AdminHeroSpotlight() {
 
                 <div>
                     <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                        Program Name (own line)
+                    </label>
+                    <input
+                        type="text"
+                        value={form.programName}
+                        onChange={(e) => setForm((p) => ({ ...p, programName: e.target.value }))}
+                        placeholder="Choosing and Enabling Your Successor"
+                        className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                    />
+                </div>
+
+                <div>
+                    <label className="block text-xs font-semibold text-slate-700 mb-1.5">
                         Description / Subtitle
                     </label>
                     <textarea
@@ -275,22 +315,22 @@ export default function AdminHeroSpotlight() {
                     />
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                     <div>
                         <label className="block text-xs font-semibold text-slate-700 mb-1.5">
-                            Button Text
+                            Primary Button Text
                         </label>
                         <input
                             type="text"
                             value={form.ctaText}
                             onChange={(e) => setForm((p) => ({ ...p, ctaText: e.target.value }))}
-                            placeholder="Explore Program"
+                            placeholder="Request Program Details"
                             className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
                         />
                     </div>
                     <div>
                         <label className="block text-xs font-semibold text-slate-700 mb-1.5">
-                            Button Link
+                            Primary Button Link
                         </label>
                         <input
                             type="text"
@@ -299,6 +339,113 @@ export default function AdminHeroSpotlight() {
                             placeholder="/explorePrograms#executive-mentoring"
                             className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
                         />
+                    </div>
+                    <div>
+                        <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                            Secondary Button Text
+                        </label>
+                        <input
+                            type="text"
+                            value={form.secondaryCtaText}
+                            onChange={(e) => setForm((p) => ({ ...p, secondaryCtaText: e.target.value }))}
+                            placeholder="Talk to a Leadership Advisor"
+                            className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                        />
+                    </div>
+                </div>
+
+                {/* Cards & Tags */}
+                <div className="p-4 rounded-xl bg-amber-50/50 border border-amber-100 space-y-4">
+                    <div className="text-amber-900 font-bold text-sm">
+                        Visual Cards &amp; Navy Tags
+                    </div>
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div>
+                            <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                                Orange Card 1 Title
+                            </label>
+                            <input
+                                type="text"
+                                value={form.orangeCard1Title}
+                                onChange={(e) => setForm((p) => ({ ...p, orangeCard1Title: e.target.value }))}
+                                placeholder="Choose. Prepare. Hand over."
+                                className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                            />
+                        </div>
+                        <div>
+                            <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                                Orange Card 1 Subtitle
+                            </label>
+                            <input
+                                type="text"
+                                value={form.orangeCard1Subtitle}
+                                onChange={(e) => setForm((p) => ({ ...p, orangeCard1Subtitle: e.target.value }))}
+                                placeholder="A clear path to confident succession"
+                                className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                            />
+                        </div>
+                        <div>
+                            <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                                Orange Card 2 Text
+                            </label>
+                            <input
+                                type="text"
+                                value={form.orangeCard2Text}
+                                onChange={(e) => setForm((p) => ({ ...p, orangeCard2Text: e.target.value }))}
+                                placeholder="Successors ready to lead"
+                                className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                            />
+                        </div>
+                    </div>
+                    <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+                        <div>
+                            <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                                Navy Tag 1
+                            </label>
+                            <input
+                                type="text"
+                                value={form.navyTag1}
+                                onChange={(e) => setForm((p) => ({ ...p, navyTag1: e.target.value }))}
+                                placeholder="Executive-Level Mentors"
+                                className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                            />
+                        </div>
+                        <div>
+                            <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                                Navy Tag 2
+                            </label>
+                            <input
+                                type="text"
+                                value={form.navyTag2}
+                                onChange={(e) => setForm((p) => ({ ...p, navyTag2: e.target.value }))}
+                                placeholder="Confidential One-to-One"
+                                className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                            />
+                        </div>
+                        <div>
+                            <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                                Navy Tag 3
+                            </label>
+                            <input
+                                type="text"
+                                value={form.navyTag3}
+                                onChange={(e) => setForm((p) => ({ ...p, navyTag3: e.target.value }))}
+                                placeholder="Kuwait & GCC Expertise"
+                                className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                            />
+                        </div>
+                        <div>
+                            <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                                Bottom Card 1 Label
+                            </label>
+                            <input
+                                type="text"
+                                value={form.bottomCardLabel}
+                                onChange={(e) => setForm((p) => ({ ...p, bottomCardLabel: e.target.value }))}
+                                placeholder="Succession Mentoring"
+                                className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                            />
+                        </div>
                     </div>
                 </div>
 
