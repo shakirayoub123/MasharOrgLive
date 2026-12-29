@@ -42,7 +42,7 @@ export default function AdminHeroSpotlight() {
         orangeCard1Subtitle: "A clear path to confident succession",
         orangeCard2Text: "Successors ready to lead",
         navyTag1: "Executive-Level Mentors",
-        navyTag2: "Confidential One-to-One",
+        navyTag2: "Confidential One-to-One Sessions",
         navyTag3: "Kuwait & GCC Expertise",
         bottomCardLabel: "Succession Mentoring",
         startAt: "",

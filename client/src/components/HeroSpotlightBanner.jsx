@@ -78,6 +78,13 @@ export default function HeroSpotlightBanner({ onActiveChange }) {
         const link = spotlight.ctaLink || "/explorePrograms#executive-mentoring";
         if (link.startsWith("http")) {
             window.open(link, "_blank", "noopener,noreferrer");
+        } else if (link.includes("executive-mentoring") || link === "/explorePrograms") {
+            navigate("/explorePrograms", {
+                state: {
+                    targetTab: "mentoring",
+                    scrollToId: "executive-mentoring",
+                },
+            });
         } else {
             navigate(link);
             window.scrollTo(0, 0);
@@ -119,7 +126,7 @@ export default function HeroSpotlightBanner({ onActiveChange }) {
 
     return (
         <section
-            className="relative pt-10 sm:pt-12 lg:pt-14 pb-5 sm:pb-7 overflow-hidden"
+            className="relative pt-10 sm:pt-12 lg:pt-16 pb-5 sm:pb-7 overflow-hidden"
             style={{
                 background: "linear-gradient(135deg, #EEF1FF 0%, #F9FAFF 45%, #FFFDF8 70%, #FFF4E2 100%)",
             }}
@@ -130,7 +137,7 @@ export default function HeroSpotlightBanner({ onActiveChange }) {
                 <div className="grid grid-cols-1 lg:grid-cols-[1.15fr_1fr] gap-6 lg:gap-10 items-center">
                     {/* LEFT CONTENT */}
                     <div className="text-center lg:text-left">
-                        <div className="flex items-center justify-center lg:justify-start flex-wrap gap-2.5 mb-3 sm:mb-4">
+                        <div className="flex items-center justify-center lg:justify-start flex-wrap gap-2.5 mb-4 sm:mb-5">
                             {spotlight.badge && (() => {
                                 const dotIdx = spotlight.badge.indexOf(". ");
                                 const hasTwoParts = dotIdx !== -1;
@@ -164,16 +171,16 @@ export default function HeroSpotlightBanner({ onActiveChange }) {
 
                         <h1 className="font-spartan font-bold tracking-tight leading-[1.08] text-[30px] sm:text-[38px] md:text-[42px] lg:text-[42px] xl:text-[46px] text-[#222b60]">
                             <span>{spotlight.title || "Executive Leadership Mentoring for Succession Planning"}</span>
-                            <span className="block mt-1.5 text-[24px] sm:text-[30px] md:text-[34px] lg:text-[34px] xl:text-[38px] text-[#f39300]">
+                            <span className="block mt-2.5 text-[24px] sm:text-[30px] md:text-[34px] lg:text-[34px] xl:text-[38px] text-[#f39300]">
                                 {spotlight.programName || "Choosing and Enabling Your Successor"}
                             </span>
                         </h1>
 
-                        <p className="mt-3 md:mt-4 font-poppins text-[14px] sm:text-[15px] leading-[1.65] text-gray-600 max-w-[540px] mx-auto lg:mx-0">
+                        <p className="mt-4 md:mt-5 font-poppins text-[14px] sm:text-[15px] leading-[1.7] text-gray-600 max-w-[540px] mx-auto lg:mx-0">
                             {spotlight.subtitle || "Experienced Kuwait and GCC executives mentoring your next leaders through the real decisions of the role."}
                         </p>
 
-                        <div className="mt-5 lg:mt-6 flex flex-wrap items-center justify-center lg:justify-start gap-3">
+                        <div className="mt-6 lg:mt-7 flex flex-wrap items-center justify-center lg:justify-start gap-3">
                             <button
                                 type="button"
                                 onClick={handleCta}
@@ -228,7 +235,7 @@ export default function HeroSpotlightBanner({ onActiveChange }) {
                         <div className="absolute top-[125px] sm:top-[145px] lg:top-[150px] -translate-y-1/2 -right-10 sm:-right-14 lg:-right-16 flex flex-col gap-2 z-20">
                             {[
                                 spotlight.navyTag1 || "Executive-Level\nMentors",
-                                spotlight.navyTag2 || "Confidential\nOne-to-One",
+                                spotlight.navyTag2 || "Confidential\nOne-to-One\nSessions",
                                 spotlight.navyTag3 || "Kuwait & GCC\nExpertise",
                             ].map((text, i) => (
                                 <div
@@ -362,8 +369,13 @@ export default function HeroSpotlightBanner({ onActiveChange }) {
                                     },
                                 });
                             }}
-                            className="group bg-white hover:bg-[#fcfdff] border border-gray-100 hover:border-[#f39300]/40 rounded-2xl px-4 py-3.5 shadow-[0_2px_12px_rgba(15,28,128,0.04)] hover:shadow-md transition-all flex items-center justify-between gap-3 text-left cursor-pointer"
+                            className="relative group bg-white hover:bg-[#fcfdff] border border-gray-100 hover:border-[#f39300]/40 rounded-2xl px-4 py-3.5 shadow-[0_2px_12px_rgba(15,28,128,0.04)] hover:shadow-md transition-all flex items-center justify-between gap-3 text-left cursor-pointer"
                         >
+                            {card.isNew && (
+                                <span className="absolute -top-2 right-3 px-2 py-0.5 rounded-full bg-[#f39300] text-white font-poppins font-bold text-[9px] tracking-wider uppercase shadow-sm">
+                                    NEW
+                                </span>
+                            )}
                             <div className="flex items-center gap-3 min-w-0">
                                 <div className="w-10 h-10 rounded-xl bg-[#FFF4E0]/70 flex items-center justify-center shrink-0">
                                     {card.icon}
@@ -371,11 +383,6 @@ export default function HeroSpotlightBanner({ onActiveChange }) {
                                 <span className="font-poppins font-semibold text-[13.5px] text-[#222b60] truncate">
                                     {card.label}
                                 </span>
-                                {card.isNew && (
-                                    <span className="px-2 py-0.5 rounded-full bg-[#f39300] text-white font-poppins font-bold text-[9px] tracking-wider uppercase shrink-0">
-                                        NEW
-                                    </span>
-                                )}
                             </div>
                             <span className="text-[#f39300] font-bold group-hover:translate-x-0.5 transition-transform shrink-0">
                                 →

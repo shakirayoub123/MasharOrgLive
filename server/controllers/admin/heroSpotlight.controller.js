@@ -49,7 +49,7 @@ exports.upsertAdminSpotlight = async (req, res) => {
         doc.orangeCard1Subtitle = (orangeCard1Subtitle || "A clear path to confident succession").trim();
         doc.orangeCard2Text = (orangeCard2Text || "Successors ready to lead").trim();
         doc.navyTag1 = (navyTag1 || "Executive-Level Mentors").trim();
-        doc.navyTag2 = (navyTag2 || "Confidential One-to-One").trim();
+        doc.navyTag2 = (navyTag2 || "Confidential One-to-One Sessions").trim();
         doc.navyTag3 = (navyTag3 || "Kuwait & GCC Expertise").trim();
         doc.bottomCardLabel = (bottomCardLabel || "Succession Mentoring").trim();
         doc.startAt = startAt ? new Date(startAt) : null;

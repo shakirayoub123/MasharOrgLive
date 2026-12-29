@@ -14,7 +14,7 @@ const heroSpotlightSchema = new mongoose.Schema(
         orangeCard1Subtitle: { type: String, default: "A clear path to confident succession", trim: true },
         orangeCard2Text: { type: String, default: "Successors ready to lead", trim: true },
         navyTag1: { type: String, default: "Executive-Level Mentors", trim: true },
-        navyTag2: { type: String, default: "Confidential One-to-One", trim: true },
+        navyTag2: { type: String, default: "Confidential One-to-One Sessions", trim: true },
         navyTag3: { type: String, default: "Kuwait & GCC Expertise", trim: true },
         bottomCardLabel: { type: String, default: "Succession Mentoring", trim: true },
         imageUrl: { type: String, default: "" },
