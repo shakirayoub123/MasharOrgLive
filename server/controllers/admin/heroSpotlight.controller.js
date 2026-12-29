@@ -38,10 +38,36 @@ exports.upsertAdminSpotlight = async (req, res) => {
         doc.endAt = endAt ? new Date(endAt) : null;
         doc.showCountdown = showCountdown === true || showCountdown === "true";
 
-        if (req.file) {
-            doc.imageUrl = `/uploads/images/${req.file.filename}`;
-        } else if (removeImage === true || removeImage === "true") {
-            doc.imageUrl = "";
+        let keptImages = [];
+        if (req.body.existingImages) {
+            try {
+                const parsed = JSON.parse(req.body.existingImages);
+                if (Array.isArray(parsed)) keptImages = parsed.filter(Boolean);
+            } catch {
+                keptImages = [];
+            }
+        }
+
+        const uploadedFiles = Array.isArray(req.files?.image)
+            ? req.files.image.map((f) => `/uploads/images/${f.filename}`)
+            : Array.isArray(req.files)
+            ? req.files.map((f) => `/uploads/images/${f.filename}`)
+            : req.file
+            ? [`/uploads/images/${req.file.filename}`]
+            : [];
+
+        if (removeImage === true || removeImage === "true") {
+            doc.images = uploadedFiles;
+        } else if (req.body.existingImages !== undefined || uploadedFiles.length > 0) {
+            doc.images = [...keptImages, ...uploadedFiles];
+        }
+        doc.imageUrl = doc.images[0] || "";
+
+        const bannerFile = req.files?.cover_image?.[0];
+        if (bannerFile) {
+            doc.bannerImage = `/uploads/images/${bannerFile.filename}`;
+        } else if (req.body.removeBanner === true || req.body.removeBanner === "true") {
+            doc.bannerImage = "";
         }
 
         await doc.save();

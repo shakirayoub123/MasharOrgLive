@@ -232,6 +232,14 @@ router.get("/analytics", adminAuthMiddleware, analyticsCtrl.getTrafficOverview);
 // ✅ Hero Spotlight (scheduled promo banner)
 const heroSpotlightCtrl = require("../controllers/admin/heroSpotlight.controller");
 router.get("/hero-spotlight", adminAuthMiddleware, heroSpotlightCtrl.getAdminSpotlight);
-router.put("/hero-spotlight", adminAuthMiddleware, upload.single("image"), heroSpotlightCtrl.upsertAdminSpotlight);
+router.put(
+    "/hero-spotlight",
+    adminAuthMiddleware,
+    upload.fields([
+        { name: "image", maxCount: 10 },
+        { name: "cover_image", maxCount: 1 },
+    ]),
+    heroSpotlightCtrl.upsertAdminSpotlight
+);
 
 module.exports = router;

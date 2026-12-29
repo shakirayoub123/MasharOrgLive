@@ -1,9 +1,14 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
+import Slider from "react-slick";
+import "slick-carousel/slick/slick.css";
+import "slick-carousel/slick/slick-theme.css";
 import { useNavigate } from "react-router-dom";
-import { Clock, ArrowRight, Users, ShieldCheck, TrendingUp, Calendar, Rocket } from "lucide-react";
+import { Clock } from "lucide-react";
 import { resolveAssetUrl } from "../utils/baseUrl";
 import fallbackCourseImg from "../assets/NewCourse.png";
+import heroNetworkImg from "../assets/hero network.svg";
+import heroImg from "../assets/heroimg.jpg";
 
 function getRemaining(endAt) {
     if (!endAt) return null;
@@ -79,49 +84,86 @@ export default function HeroSpotlightBanner({ onActiveChange }) {
         }
     };
 
-    const imgSrc = spotlight.imageUrl
-        ? resolveAssetUrl(
-              spotlight.imageUrl.startsWith("/uploads/") &&
-                  !spotlight.imageUrl.startsWith("/uploads/images/")
-                  ? spotlight.imageUrl.replace("/uploads/", "/uploads/images/")
-                  : spotlight.imageUrl
-          )
-        : fallbackCourseImg;
+    const rawImages =
+        Array.isArray(spotlight.images) && spotlight.images.length > 0
+            ? spotlight.images
+            : spotlight.imageUrl
+            ? [spotlight.imageUrl]
+            : [];
+
+    const sliderImages =
+        rawImages.length > 0
+            ? rawImages.map((u) =>
+                  resolveAssetUrl(
+                      u.startsWith("/uploads/") && !u.startsWith("/uploads/images/")
+                          ? u.replace("/uploads/", "/uploads/images/")
+                          : u
+                  )
+              )
+            : [fallbackCourseImg];
+
+    const sliderSettings = {
+        dots: false,
+        infinite: sliderImages.length > 1,
+        speed: 800,
+        slidesToShow: 1,
+        slidesToScroll: 1,
+        autoplay: sliderImages.length > 1,
+        autoplaySpeed: 2500,
+        cssEase: "ease-in-out",
+        arrows: false,
+        pauseOnHover: false,
+    };
 
     const { first, second } = splitTitle(spotlight.title);
 
     return (
         <section
-            className="relative overflow-hidden pt-5 sm:pt-6 lg:pt-7 pb-6 sm:pb-8"
+            className="relative pt-3 sm:pt-4 lg:pt-5 pb-5 sm:pb-7 overflow-hidden"
             style={{
                 background: "linear-gradient(135deg, #EEF1FF 0%, #F9FAFF 45%, #FFFDF8 70%, #FFF4E2 100%)",
             }}
         >
             <div className="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-white to-transparent" />
-
-            <div className="max-w-[1380px] mx-auto px-6 md:px-10 lg:px-16">
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+            <div className="relative max-w-[1380px] mx-auto px-6 md:px-10 lg:px-16">
+                {/* Top Hero Row */}
+                <div className="grid grid-cols-1 lg:grid-cols-[1.15fr_1fr] gap-6 lg:gap-10 items-center">
                     {/* LEFT CONTENT */}
-                    <div className="lg:col-span-6 py-4 sm:py-6 flex flex-col justify-center relative z-10 text-center lg:text-left">
-                        {/* Badges row */}
+                    <div className="text-center lg:text-left">
                         <div className="flex items-center justify-center lg:justify-start flex-wrap gap-2.5 mb-3 sm:mb-4">
-                            {spotlight.badge && (
-                                <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-[#f39300]/30 bg-white/80 text-[#222b60] font-poppins font-medium text-[12px] sm:text-[13px]">
-                                    <Rocket size={13} className="text-[#f39300]" />
-                                    {spotlight.badge}
-                                </span>
-                            )}
+                            {spotlight.badge && (() => {
+                                const dotIdx = spotlight.badge.indexOf(". ");
+                                const hasTwoParts = dotIdx !== -1;
+                                const firstPart = hasTwoParts
+                                    ? spotlight.badge.slice(0, dotIdx + 1)
+                                    : spotlight.badge;
+                                const secondPart = hasTwoParts
+                                    ? spotlight.badge.slice(dotIdx + 2)
+                                    : "";
+                                return (
+                                    <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#f39300]/30 font-poppins text-[12px] sm:text-[13px] font-medium tracking-wide">
+                                        <span className="w-1.5 h-1.5 rounded-full bg-[#f39300]" />
+                                        <span>
+                                            <span className="text-[#222b60]">{firstPart}</span>
+                                            {secondPart && (
+                                                <span className="text-[#f39300]"> {secondPart}</span>
+                                            )}
+                                        </span>
+                                    </div>
+                                );
+                            })()}
                             {spotlight.showCountdown && remaining && (
-                                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-[#FFE4B0] text-[#222b60] font-poppins text-[12px] font-semibold shadow-sm">
+                                <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-[#FFE4B0] text-[#222b60] font-poppins text-[12px] font-semibold shadow-sm">
                                     <Clock size={12} className="text-[#f39300]" />
-                                    {remaining.days}d {remaining.hours}h {remaining.mins}m {remaining.secs}s
-                                </span>
+                                    <span>
+                                        {remaining.days}d {remaining.hours}h {remaining.mins}m {remaining.secs}s
+                                    </span>
+                                </div>
                             )}
                         </div>
 
-                        {/* Title */}
                         <h1 className="font-spartan font-bold tracking-tight leading-[1.08] text-[34px] sm:text-[42px] md:text-[46px] lg:text-[46px] xl:text-[52px] text-[#222b60]">
-                            {first}
+                            <span>{first}</span>
                             {second && (
                                 <>
                                     <br />
@@ -130,46 +172,22 @@ export default function HeroSpotlightBanner({ onActiveChange }) {
                             )}
                         </h1>
 
-                        {/* Subtitle */}
                         {spotlight.subtitle && (
                             <p className="mt-3 md:mt-4 font-poppins text-[14px] sm:text-[15px] leading-[1.65] text-gray-600 max-w-[540px] mx-auto lg:mx-0">
                                 {spotlight.subtitle}
                             </p>
                         )}
 
-                        {/* 3 Feature Pillars */}
-                        <div className="mt-5 flex flex-wrap items-center justify-center lg:justify-start gap-5 sm:gap-7">
-                            <div className="flex items-center gap-2.5 text-left">
-                                <Users size={20} className="text-[#f39300] shrink-0" />
-                                <span className="font-poppins font-semibold text-xs sm:text-[13px] text-[#222b60] leading-tight">
-                                    Build<br />Successors
-                                </span>
-                            </div>
-                            <div className="hidden sm:block w-px h-8 bg-[#D5D9EE]" />
-                            <div className="flex items-center gap-2.5 text-left">
-                                <ShieldCheck size={20} className="text-[#f39300] shrink-0" />
-                                <span className="font-poppins font-semibold text-xs sm:text-[13px] text-[#222b60] leading-tight">
-                                    Ensure<br />Continuity
-                                </span>
-                            </div>
-                            <div className="hidden sm:block w-px h-8 bg-[#D5D9EE]" />
-                            <div className="flex items-center gap-2.5 text-left">
-                                <TrendingUp size={20} className="text-[#f39300] shrink-0" />
-                                <span className="font-poppins font-semibold text-xs sm:text-[13px] text-[#222b60] leading-tight">
-                                    Strengthen<br />Leadership
-                                </span>
-                            </div>
-                        </div>
-
-                        {/* CTAs */}
-                        <div className="mt-6 flex flex-wrap items-center justify-center lg:justify-start gap-3.5">
+                        <div className="mt-5 lg:mt-6 flex flex-wrap items-center justify-center lg:justify-start gap-3">
                             <button
                                 type="button"
                                 onClick={handleCta}
-                                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#f39300] hover:bg-[#dc8500] text-white font-poppins font-semibold text-[13px] sm:text-[14px] shadow-md shadow-[#f39300]/25 transition-all cursor-pointer"
+                                className="flex items-center justify-center gap-2 bg-[#f39300] hover:bg-[#dc8500] text-white font-poppins font-medium text-[13px] sm:text-[13.5px] px-4 sm:px-5 py-2 rounded-full whitespace-nowrap shadow-sm transition-colors duration-200 cursor-pointer"
                             >
-                                {spotlight.ctaText || "View Program Details"}
-                                <ArrowRight size={15} />
+                                <span>{spotlight.ctaText || "Explore Program"}</span>
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
+                                    <path d="M5 12h14M12 5l7 7-7 7" />
+                                </svg>
                             </button>
                             <button
                                 type="button"
@@ -180,62 +198,196 @@ export default function HeroSpotlightBanner({ onActiveChange }) {
                                         "noopener,noreferrer"
                                     )
                                 }
-                                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white border border-[#222b60] hover:bg-[#222b60] hover:text-white text-[#222b60] font-poppins font-semibold text-[13px] sm:text-[14px] transition-all cursor-pointer"
+                                className="flex items-center justify-center gap-2 bg-white border-[1.5px] border-[#1e2554] hover:bg-[#1e2554] hover:text-white transition-colors duration-200 text-[#1e2554] font-poppins font-medium text-[13px] sm:text-[13.5px] px-4 sm:px-5 py-2 rounded-full whitespace-nowrap cursor-pointer"
                             >
-                                <Calendar size={15} />
-                                Talk to a Leadership Advisor
+                                <span>Talk to a Leadership Advisor</span>
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
+                                    <path d="M5 12h14M12 5l7 7-7 7" />
+                                </svg>
                             </button>
                         </div>
                     </div>
 
-                    {/* RIGHT IMAGE — CLEAN LEFT-EDGE BLEND (NO FRAME) */}
-                    <div className="lg:col-span-6 relative h-[280px] sm:h-[340px] lg:h-[420px] overflow-hidden">
-                        <img
-                            src={imgSrc}
-                            alt={spotlight.title}
-                            className="absolute inset-0 w-full h-full object-cover object-center"
-                        />
-                        <div
-                            className="hidden lg:block pointer-events-none absolute inset-y-0 left-0 w-32"
-                            style={{
-                                background:
-                                    "linear-gradient(to right, #F6F7FF 0%, rgba(246,247,255,0.65) 40%, transparent 100%)",
-                            }}
-                        />
+                    {/* RIGHT VISUAL MOSAIC */}
+                    <div className="relative w-full max-w-[540px] mx-auto lg:mx-0 lg:ml-auto">
+                        {/* CIRCULAR BADGE on left edge */}
+                        <div className="absolute -left-6 sm:-left-10 top-[105px] sm:top-[120px] flex items-center justify-center z-20 pointer-events-none">
+                            <div className="relative w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-[#0f1c80] border-[4px] sm:border-[5px] border-white shadow-xl flex items-center justify-center">
+                                <svg className="absolute inset-0 w-full h-full animate-spin-slow" viewBox="0 0 100 100">
+                                    <defs>
+                                        <path
+                                            id="spotlightInnerCirclePath"
+                                            d="M50,50 m-37,0 a37,37 0 1,1 74,0 a37,37 0 1,1 -74,0"
+                                        />
+                                    </defs>
+                                    <text fill="white" fontSize="8" fontWeight="600" letterSpacing="1.3">
+                                        <textPath href="#spotlightInnerCirclePath" startOffset="0%">
+                                            LEAD WITH PURPOSE • LEAD WITH PURPOSE •
+                                        </textPath>
+                                    </text>
+                                </svg>
+                            </div>
+                        </div>
+
+                        {/* RIGHT BLUE LABELS overlapping right portrait edge */}
+                        <div className="absolute top-[125px] sm:top-[145px] lg:top-[150px] -translate-y-1/2 -right-8 sm:-right-12 lg:-right-14 flex flex-col gap-2 z-20">
+                            {[
+                                "ICF\nAccredited\nExcellence",
+                                "Human\nCentered\nApproach",
+                                "Proven\nRegional\nImpact",
+                            ].map((text, i) => (
+                                <div
+                                    key={i}
+                                    className="bg-[#0f1c80] text-white text-[10px] sm:text-[11px] font-poppins font-normal text-center px-2.5 sm:px-3 py-2 sm:py-2.5 rounded-[14px] sm:rounded-[16px] shadow-lg w-[82px] sm:w-[94px] leading-tight whitespace-pre-line"
+                                >
+                                    {text}
+                                </div>
+                            ))}
+                        </div>
+
+                        {/* Top Grid: 2 Orange Blocks + Right Portrait Slider */}
+                        <div className="grid grid-cols-[0.78fr_1fr] gap-2.5 sm:gap-3 items-stretch">
+                            {/* Left Orange Blocks */}
+                            <div className="grid grid-rows-2 gap-2.5 sm:gap-3">
+                                <div className="bg-[#f39300] rounded-2xl p-4 sm:p-5 text-white flex flex-col justify-center items-center text-center shadow-sm">
+                                    <span className="font-spartan font-bold text-3xl sm:text-4xl leading-none">
+                                        2K+
+                                    </span>
+                                    <span className="font-poppins font-semibold text-[11px] sm:text-[12px] mt-1">
+                                        Certified Coaches
+                                    </span>
+                                    <span className="font-poppins text-white/90 text-[10px] sm:text-[11px] mt-1 leading-snug">
+                                        Empowering Growth Journeys
+                                    </span>
+                                </div>
+
+                                <div className="bg-[#f39300] rounded-2xl flex items-center justify-between px-4 sm:px-5 gap-2 text-white shadow-sm">
+                                    <p className="font-poppins font-semibold text-white leading-tight text-[12px] sm:text-[14px]">
+                                        future ready<br />Leaders
+                                    </p>
+                                    <img
+                                        src={heroNetworkImg}
+                                        alt="Growth chart"
+                                        className="w-8 h-8 sm:w-10 sm:h-10 object-contain shrink-0"
+                                    />
+                                </div>
+                            </div>
+
+                            {/* Right portrait slider */}
+                            <div className="rounded-2xl overflow-hidden border-2 border-[#f39300] bg-white h-[250px] sm:h-[290px] lg:h-[300px] min-w-0 shadow-sm [&_.slick-slider]:h-full [&_.slick-list]:h-full [&_.slick-track]:h-full [&_.slick-slide]:h-full [&_.slick-slide>div]:h-full">
+                                <Slider {...sliderSettings}>
+                                    {sliderImages.map((src, index) => (
+                                        <div key={index} className="h-full">
+                                            <img
+                                                src={src}
+                                                alt={`${spotlight.title} ${index + 1}`}
+                                                className="block object-cover object-top w-full h-full"
+                                            />
+                                        </div>
+                                    ))}
+                                </Slider>
+                            </div>
+                        </div>
+
+                        {/* Bottom wide team photo */}
+                        <div className="mt-2.5 sm:mt-3 rounded-2xl overflow-hidden h-[95px] sm:h-[115px] lg:h-[120px] shadow-sm">
+                            <img
+                                src={
+                                    spotlight.bannerImage
+                                        ? resolveAssetUrl(
+                                              spotlight.bannerImage.startsWith("/uploads/") &&
+                                                  !spotlight.bannerImage.startsWith("/uploads/images/")
+                                                  ? spotlight.bannerImage.replace("/uploads/", "/uploads/images/")
+                                                  : spotlight.bannerImage
+                                          )
+                                        : heroImg
+                                }
+                                alt="Diverse leadership team"
+                                className="object-cover object-top w-full h-full"
+                            />
+                        </div>
                     </div>
                 </div>
 
-                {/* 4-CARD QUICK LINKS BAR */}
-                <div className="relative z-10 mt-6 sm:mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+                {/* 4 PROGRAM CATEGORY CARDS */}
+                <div className="mt-5 lg:mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
                     {[
-                        { label: "Succession Planning", badge: "NEW", to: "/explorePrograms#executive-mentoring", Icon: Users },
-                        { label: "Coaching Certification", to: "/explorePrograms", Icon: ShieldCheck },
-                        { label: "Mentoring & Supervision", to: "/explorePrograms", Icon: Clock },
-                        { label: "Team Assessments", to: "/explorePrograms", Icon: TrendingUp },
+                        {
+                            label: "Succession Planning",
+                            isNew: true,
+                            targetTab: "mentoring",
+                            scrollToId: "executive-mentoring",
+                            icon: (
+                                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f39300" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+                                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                                    <circle cx="9" cy="7" r="4" />
+                                    <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                                    <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                                </svg>
+                            ),
+                        },
+                        {
+                            label: "Coaching Certification",
+                            targetTab: "coaching",
+                            icon: (
+                                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f39300" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+                                    <circle cx="12" cy="8" r="6" />
+                                    <path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11" />
+                                </svg>
+                            ),
+                        },
+                        {
+                            label: "Mentoring & Supervision",
+                            targetTab: "mentoring",
+                            icon: (
+                                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f39300" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+                                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                                </svg>
+                            ),
+                        },
+                        {
+                            label: "Team Assessments",
+                            targetTab: "assessment",
+                            icon: (
+                                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f39300" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+                                    <rect x="3" y="3" width="7" height="7" rx="1" />
+                                    <rect x="14" y="3" width="7" height="7" rx="1" />
+                                    <rect x="8.5" y="14" width="7" height="7" rx="1" />
+                                    <path d="M6.5 10v2a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1v-2" />
+                                    <line x1="12" y1="13" x2="12" y2="14" />
+                                </svg>
+                            ),
+                        },
                     ].map((card) => (
                         <button
                             key={card.label}
                             type="button"
                             onClick={() => {
-                                navigate(card.to);
-                                window.scrollTo(0, 0);
+                                navigate("/explorePrograms", {
+                                    state: {
+                                        targetTab: card.targetTab,
+                                        scrollToId: card.scrollToId,
+                                    },
+                                });
                             }}
                             className="group bg-white hover:bg-[#fcfdff] border border-gray-100 hover:border-[#f39300]/40 rounded-2xl px-4 py-3.5 shadow-[0_2px_12px_rgba(15,28,128,0.04)] hover:shadow-md transition-all flex items-center justify-between gap-3 text-left cursor-pointer"
                         >
                             <div className="flex items-center gap-3 min-w-0">
-                                <div className="w-9 h-9 rounded-xl bg-[#FFF4E0] text-[#f39300] flex items-center justify-center shrink-0">
-                                    <card.Icon size={18} />
+                                <div className="w-10 h-10 rounded-xl bg-[#FFF4E0]/70 flex items-center justify-center shrink-0">
+                                    {card.icon}
                                 </div>
-                                <span className="font-poppins font-semibold text-[13px] text-[#222b60] truncate">
+                                <span className="font-poppins font-semibold text-[13.5px] text-[#222b60] truncate">
                                     {card.label}
                                 </span>
-                                {card.badge && (
+                                {card.isNew && (
                                     <span className="px-2 py-0.5 rounded-full bg-[#f39300] text-white font-poppins font-bold text-[9px] tracking-wider uppercase shrink-0">
-                                        {card.badge}
+                                        NEW
                                     </span>
                                 )}
                             </div>
-                            <ArrowRight size={15} className="text-[#f39300] group-hover:translate-x-0.5 transition-transform shrink-0" />
+                            <span className="text-[#f39300] font-bold group-hover:translate-x-0.5 transition-transform shrink-0">
+                                →
+                            </span>
                         </button>
                     ))}
                 </div>

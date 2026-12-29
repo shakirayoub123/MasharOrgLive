@@ -9,6 +9,8 @@ const heroSpotlightSchema = new mongoose.Schema(
         ctaText: { type: String, default: "Explore Program", trim: true },
         ctaLink: { type: String, default: "/explorePrograms#executive-mentoring", trim: true },
         imageUrl: { type: String, default: "" },
+        images: { type: [String], default: [] },
+        bannerImage: { type: String, default: "" },
         startAt: { type: Date, default: null },
         endAt: { type: Date, default: null },
         showCountdown: { type: Boolean, default: true },

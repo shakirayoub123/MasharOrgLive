@@ -41,9 +41,11 @@ export default function AdminHeroSpotlight() {
         showCountdown: true,
         imageUrl: "",
     });
-    const [imageFile, setImageFile] = useState(null);
-    const [previewUrl, setPreviewUrl] = useState("");
-    const [removeImage, setRemoveImage] = useState(false);
+    const [existingImages, setExistingImages] = useState([]);
+    const [newFiles, setNewFiles] = useState([]); // [{ file, preview }]
+    const [bannerPreview, setBannerPreview] = useState("");
+    const [bannerFile, setBannerFile] = useState(null);
+    const [removeBanner, setRemoveBanner] = useState(false);
 
     useEffect(() => {
         if (!token) {
@@ -69,11 +71,23 @@ export default function AdminHeroSpotlight() {
                         showCountdown: d.showCountdown !== false,
                         imageUrl: d.imageUrl || "",
                     });
-                    if (d.imageUrl) {
-                        const fixed = d.imageUrl.startsWith("/uploads/") && !d.imageUrl.startsWith("/uploads/images/")
-                            ? d.imageUrl.replace("/uploads/", "/uploads/images/")
-                            : d.imageUrl;
-                        setPreviewUrl(resolveAssetUrl(fixed));
+                    const savedList = Array.isArray(d.images) && d.images.length > 0
+                        ? d.images
+                        : d.imageUrl
+                        ? [d.imageUrl]
+                        : [];
+                    setExistingImages(
+                        savedList.map((u) =>
+                            u.startsWith("/uploads/") && !u.startsWith("/uploads/images/")
+                                ? u.replace("/uploads/", "/uploads/images/")
+                                : u
+                        )
+                    );
+                    if (d.bannerImage) {
+                        const fixedBanner = d.bannerImage.startsWith("/uploads/") && !d.bannerImage.startsWith("/uploads/images/")
+                            ? d.bannerImage.replace("/uploads/", "/uploads/images/")
+                            : d.bannerImage;
+                        setBannerPreview(resolveAssetUrl(fixedBanner));
                     }
                 }
             })
@@ -82,17 +96,37 @@ export default function AdminHeroSpotlight() {
     }, [token]);
 
     const handleFile = (e) => {
-        const f = e.target.files?.[0];
-        if (!f) return;
-        setImageFile(f);
-        setRemoveImage(false);
-        setPreviewUrl(URL.createObjectURL(f));
+        const files = Array.from(e.target.files || []);
+        if (!files.length) return;
+        const added = files.map((file) => ({
+            file,
+            preview: URL.createObjectURL(file),
+        }));
+        setNewFiles((prev) => [...prev, ...added]);
+        e.target.value = "";
     };
 
-    const handleRemoveImage = () => {
-        setImageFile(null);
-        setPreviewUrl("");
-        setRemoveImage(true);
+    const handleRemoveExisting = (idx) => {
+        setExistingImages((prev) => prev.filter((_, i) => i !== idx));
+    };
+
+    const handleRemoveNew = (idx) => {
+        setNewFiles((prev) => prev.filter((_, i) => i !== idx));
+    };
+
+    const handleBannerFile = (e) => {
+        const f = e.target.files?.[0];
+        if (!f) return;
+        setBannerFile(f);
+        setRemoveBanner(false);
+        setBannerPreview(URL.createObjectURL(f));
+        e.target.value = "";
+    };
+
+    const handleRemoveBanner = () => {
+        setBannerFile(null);
+        setBannerPreview("");
+        setRemoveBanner(true);
     };
 
     const handleSave = async (e) => {
@@ -113,8 +147,11 @@ export default function AdminHeroSpotlight() {
             fd.append("startAt", form.startAt ? new Date(form.startAt).toISOString() : "");
             fd.append("endAt", form.endAt ? new Date(form.endAt).toISOString() : "");
             fd.append("showCountdown", String(form.showCountdown));
-            fd.append("removeImage", String(removeImage));
-            if (imageFile) fd.append("image", imageFile);
+            fd.append("existingImages", JSON.stringify(existingImages));
+            fd.append("removeImage", String(existingImages.length === 0 && newFiles.length === 0));
+            newFiles.forEach((item) => fd.append("image", item.file));
+            fd.append("removeBanner", String(removeBanner));
+            if (bannerFile) fd.append("cover_image", bannerFile);
 
             const res = await axios.put("/api/admin/hero-spotlight", fd, {
                 headers: {
@@ -123,9 +160,16 @@ export default function AdminHeroSpotlight() {
                 },
             });
             const d = res?.data?.data;
-            if (d?.imageUrl) setPreviewUrl(resolveAssetUrl(d.imageUrl));
-            setImageFile(null);
-            setRemoveImage(false);
+            const savedList = Array.isArray(d?.images) && d.images.length > 0
+                ? d.images
+                : d?.imageUrl
+                ? [d.imageUrl]
+                : [];
+            setExistingImages(savedList);
+            setNewFiles([]);
+            if (d?.bannerImage) setBannerPreview(resolveAssetUrl(d.bannerImage));
+            setBannerFile(null);
+            setRemoveBanner(false);
             toast.success("Hero Spotlight saved!");
         } catch (err) {
             toast.error(err?.response?.data?.message || "Failed to save Hero Spotlight");
@@ -301,27 +345,79 @@ export default function AdminHeroSpotlight() {
                     </label>
                 </div>
 
-                {/* Image Upload */}
+                {/* Multi-Image Upload */}
                 <div>
                     <label className="block text-xs font-semibold text-slate-700 mb-1.5">
-                        Spotlight Image (optional)
+                        Spotlight Slider Images (upload one or more)
+                    </label>
+                    <div className="space-y-3">
+                        <label className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-700 cursor-pointer">
+                            <Upload size={15} />
+                            Add Images
+                            <input type="file" accept="image/*" multiple hidden onChange={handleFile} />
+                        </label>
+                        {(existingImages.length > 0 || newFiles.length > 0) && (
+                            <div className="flex items-center gap-3 flex-wrap">
+                                {existingImages.map((url, idx) => (
+                                    <div key={`ex-${idx}`} className="relative group">
+                                        <img
+                                            src={resolveAssetUrl(url)}
+                                            alt={`Spotlight ${idx + 1}`}
+                                            className="w-20 h-20 rounded-xl object-cover border border-slate-200"
+                                        />
+                                        <button
+                                            type="button"
+                                            onClick={() => handleRemoveExisting(idx)}
+                                            className="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-rose-600 text-white flex items-center justify-center shadow hover:bg-rose-700"
+                                            title="Remove image"
+                                        >
+                                            <Trash2 size={12} />
+                                        </button>
+                                    </div>
+                                ))}
+                                {newFiles.map((item, idx) => (
+                                    <div key={`new-${idx}`} className="relative group">
+                                        <img
+                                            src={item.preview}
+                                            alt={`New spotlight ${idx + 1}`}
+                                            className="w-20 h-20 rounded-xl object-cover border-2 border-indigo-400"
+                                        />
+                                        <button
+                                            type="button"
+                                            onClick={() => handleRemoveNew(idx)}
+                                            className="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-rose-600 text-white flex items-center justify-center shadow hover:bg-rose-700"
+                                            title="Remove image"
+                                        >
+                                            <Trash2 size={12} />
+                                        </button>
+                                    </div>
+                                ))}
+                            </div>
+                        )}
+                    </div>
+                </div>
+
+                {/* Bottom Banner Image Upload */}
+                <div>
+                    <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                        Bottom Banner Image (optional — wide photo below slider)
                     </label>
                     <div className="flex items-center gap-4 flex-wrap">
                         <label className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-700 cursor-pointer">
                             <Upload size={15} />
-                            Upload Image
-                            <input type="file" accept="image/*" hidden onChange={handleFile} />
+                            Upload Banner Image
+                            <input type="file" accept="image/*" hidden onChange={handleBannerFile} />
                         </label>
-                        {previewUrl && (
+                        {bannerPreview && (
                             <div className="flex items-center gap-3">
                                 <img
-                                    src={previewUrl}
-                                    alt="Spotlight preview"
-                                    className="w-16 h-16 rounded-xl object-cover border border-slate-200"
+                                    src={bannerPreview}
+                                    alt="Banner preview"
+                                    className="w-36 h-16 rounded-xl object-cover border border-slate-200"
                                 />
                                 <button
                                     type="button"
-                                    onClick={handleRemoveImage}
+                                    onClick={handleRemoveBanner}
                                     className="inline-flex items-center gap-1 text-xs font-semibold text-rose-600 hover:text-rose-700"
                                 >
                                     <Trash2 size={14} />
