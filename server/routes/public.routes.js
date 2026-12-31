@@ -54,7 +54,7 @@ router.post("/partner/request", async (req, res) => {
         try {
             await sendMail(
                 "elise@mashar.org",
-                `New ${inquiryType === "join-team" ? "Team / Coach Application" : "Partner Request"}: ${firstName} ${lastName}`,
+                `New ${inquiryType === "join-team" ? "Join Our Network Application" : inquiryType === "mentor" ? "Become a Mentor Application" : "Become a Partner Request"}: ${firstName} ${lastName}`,
                 "new_partner_request",
                 {
                     full_name: `${firstName} ${lastName}`,

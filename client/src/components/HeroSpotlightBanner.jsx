@@ -289,7 +289,7 @@ export default function HeroSpotlightBanner({ onActiveChange }) {
                         </div>
 
                         {/* Bottom wide team photo */}
-                        <div className="mt-2.5 sm:mt-3 rounded-2xl overflow-hidden h-[95px] sm:h-[115px] lg:h-[120px] shadow-sm">
+                        <div className="mt-2.5 sm:mt-3 rounded-2xl overflow-hidden h-[120px] sm:h-[145px] lg:h-[155px] shadow-sm">
                             <img
                                 src={
                                     spotlight.bannerImage

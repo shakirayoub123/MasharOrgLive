@@ -222,14 +222,14 @@ export default function AdminSidebar({ collapsed, mobileOpen, closeMobile }) {
                     <Item
                         to="/admin/partner-requests?inquiryType=join-team"
                         icon={<GraduationCap size={20} />}
-                        label="Coach & Mentor Applications"
+                        label="Join Our Network"
                         collapsed={collapsed}
                         matchQuery
                     />
                     <Item
                         to="/admin/partner-requests?inquiryType=partner"
                         icon={<Handshake size={20} />}
-                        label="Partner Requests"
+                        label="Become a Partner"
                         collapsed={collapsed}
                         matchQuery
                     />

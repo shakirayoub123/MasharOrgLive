@@ -15,13 +15,13 @@ import { useAuth } from "../../context/AuthContext";
    clients having to toggle a filter themselves. */
 const INQUIRY_PRESETS = {
     "join-team": {
-        pill: "Coach & Mentor Applications",
-        title: "Coach & Mentor Applications",
+        pill: "Join Our Network",
+        title: "Join Our Network",
         subtitle: "Applications submitted through the Join Our Network form (Coaches & Mentors).",
     },
     partner: {
-        pill: "Partner Network Module",
-        title: "Partner & Organization Requests",
+        pill: "Become a Partner",
+        title: "Become a Partner",
         subtitle: "Requests submitted through the Become a Partner form (Partners & Organizations).",
     },
     all: {
